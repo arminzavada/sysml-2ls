@@ -81,7 +81,7 @@ import {
     type TransitionUsage,
     type Type,
     type VerificationCaseDefinition,
-} from "#generated/ast";
+} from "#generated/ast.js";
 import {
     SemantifyrConstructs,
     SemantifyrErrors,

@@ -8,8 +8,8 @@ import {
     type Expression,
     type Namespace,
     type TriggerInvocationExpression,
-} from "#generated/ast";
-import type { SemantifyrTick } from "./SemantifyrNameMap";
+} from "#generated/ast.js";
+import type { SemantifyrTick } from "./SemantifyrNameMap.js";
 
 const nanosecondsPerSecond = 1_000_000_000n;
 

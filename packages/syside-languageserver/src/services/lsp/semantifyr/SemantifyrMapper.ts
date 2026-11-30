@@ -1,15 +1,15 @@
 import { AstUtils } from "langium";
 import type { Range } from "vscode-languageserver";
-import { isVerificationCaseDefinition, type Namespace } from "#generated/ast";
-import { SemantifyrModelMapper, type SemantifyrMapping } from "./SemantifyrModelMapper";
-import { SemantifyrTraceGenerator } from "./SemantifyrTraceGenerator";
-import { readTraceInput, type SemantifyrTraceParameters } from "./SemantifyrTraceInput";
+import { isVerificationCaseDefinition, type Namespace } from "#generated/ast.js";
+import { SemantifyrModelMapper, type SemantifyrMapping } from "./SemantifyrModelMapper.js";
+import { SemantifyrTraceGenerator } from "./SemantifyrTraceGenerator.js";
+import { readTraceInput, type SemantifyrTraceParameters } from "./SemantifyrTraceInput.js";
 
-export type { SemantifyrMapping } from "./SemantifyrModelMapper";
-export type { SemantifyrNameMap } from "./SemantifyrNameMap";
-export type { SemantifyrTraceParameters } from "./SemantifyrTraceInput";
-export { SemantifyrTraceError } from "./SemantifyrTraceInput";
-export { semantifyrConstructTable } from "./SemantifyrConstructs";
+export type { SemantifyrMapping } from "./SemantifyrModelMapper.js";
+export type { SemantifyrNameMap } from "./SemantifyrNameMap.js";
+export type { SemantifyrTraceParameters } from "./SemantifyrTraceInput.js";
+export { SemantifyrTraceError } from "./SemantifyrTraceInput.js";
+export { semantifyrConstructTable } from "./SemantifyrConstructs.js";
 
 export const semantifyrFileExtension = ".semantifyr";
 

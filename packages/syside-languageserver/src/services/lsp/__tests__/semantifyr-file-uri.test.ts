@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { semantifyrFileUri } from "../semantifyr/SemantifyrMapper";
+import { semantifyrFileUri } from "../semantifyr/SemantifyrMapper.js";
 
 describe("semantifyrFileUri", () => {
     it("replaces the extension of the document", () => {

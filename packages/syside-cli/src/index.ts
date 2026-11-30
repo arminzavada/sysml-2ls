@@ -24,7 +24,7 @@ import {
     constructsAction,
     traceAction,
     validateAction,
-} from "./semantifyr-util";
+} from "./semantifyr-util.js";
 
 const program = new Command();
 

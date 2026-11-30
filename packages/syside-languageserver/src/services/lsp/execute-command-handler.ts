@@ -71,8 +71,8 @@ import {
     SemantifyrMapping,
     SemantifyrTraceParameters,
     SemantifyrVerificationCase,
-} from "./semantifyr/SemantifyrMapper";
-import { upsertTextFile } from "../../utils/file-utils";
+} from "./semantifyr/SemantifyrMapper.js";
+import { upsertTextFile } from "../../utils/file-utils.js";
 
 type EditorCommand<T> = (
     editor: RegisterTextEditorCommandsRequest.Parameters,

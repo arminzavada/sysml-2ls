@@ -16,20 +16,20 @@ import {
     type StateUsage,
     type TransitionUsage,
     type Type,
-} from "#generated/ast";
+} from "#generated/ast.js";
 import {
     isLibraryFeature,
     resolveElementPath,
     transitionSource,
     transitionTarget,
-} from "./SemantifyrElementPath";
-import { hashModelText, type SemantifyrNameEntry } from "./SemantifyrNameMap";
+} from "./SemantifyrElementPath.js";
+import { hashModelText, type SemantifyrNameEntry } from "./SemantifyrNameMap.js";
 import {
     SemantifyrTraceError,
     type SemantifyrReportCall,
     type SemantifyrReportValue,
     type SemantifyrTraceInput,
-} from "./SemantifyrTraceInput";
+} from "./SemantifyrTraceInput.js";
 
 const root = "root";
 

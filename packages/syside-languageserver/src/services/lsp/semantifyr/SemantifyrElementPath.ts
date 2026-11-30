@@ -11,7 +11,7 @@ import {
     type Membership,
     type Namespace,
     type TransitionUsage,
-} from "#generated/ast";
+} from "#generated/ast.js";
 
 // the elements an element owns, through the memberships that own them, in document order
 export function ownedElements(owner: AstNode): Element[] {

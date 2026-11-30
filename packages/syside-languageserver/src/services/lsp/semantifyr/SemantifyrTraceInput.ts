@@ -1,4 +1,4 @@
-import type { SemantifyrNameMap } from "./SemantifyrNameMap";
+import type { SemantifyrNameMap } from "./SemantifyrNameMap.js";
 
 export type SemantifyrReportValue =
     | boolean
