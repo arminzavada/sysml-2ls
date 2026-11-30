@@ -55,7 +55,7 @@
     },
     "scripts": {
         "clean": "shx rm -rf dist lib coverage *.tsbuildinfo gen syntaxes/kerml.tmLanguage.json syntaxes/sysml.tmLanguage.json",
-        "grammar": "langium generate",
+        "grammar": "langium generate && node scripts/textmate-literals.mjs",
         "grammar:watch": "langium generate --watch",
         "typecheck": "pnpm grammar && tsc -b tsconfig.test.json",
         "typecheck:watch": "tsc -b tsconfig.test.json --watch",

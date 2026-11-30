@@ -9,6 +9,9 @@
       "include": "#comments"
     },
     {
+      "include": "#literals"
+    },
+    {
       "name": "keyword.control.kerml",
       "match": "\\b(specialization|subclassifier|multiplicity|redefinition|conjugation|differences|interaction|specializes|classifier|conjugates|dependency|disjoining|intersects|references|succession|composite|conjugate|connector|featuring|inverting|metaclass|namespace|nonunique|predicate|protected|redefines|abstract|behavior|datatype|disjoint|featured|function|language|metadata|standard|binding|comment|crosses|default|derived|feature|hastype|implies|inverse|library|ordered|package|portion|private|subsets|subtype|chains|filter|import|istype|locale|member|public|return|struct|subset|typing|unions|about|alias|assoc|class|const|false|first|inout|typed|bool|else|expr|flow|from|meta|null|step|then|true|type|all|and|doc|end|for|inv|new|not|out|rep|var|xor|as|by|if|in|of|or|to)\\b"
     }
@@ -40,6 +43,31 @@
           },
           "end": "(?=$)",
           "name": "comment.line.kerml"
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.kerml",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "string.quoted.double.kerml",
+          "begin": "\"",
+          "end": "\""
+        },
+        {
+          "name": "entity.name.quoted.kerml",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.kerml"
+            }
+          ]
         }
       ]
     }

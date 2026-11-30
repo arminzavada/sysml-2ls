@@ -9,6 +9,9 @@
       "include": "#comments"
     },
     {
+      "include": "#literals"
+    },
+    {
       "name": "keyword.control.sysml",
       "match": "\\b(verification|requirement|specializes|stakeholder|allocation|connection|constraint|dependency|individual|occurrence|references|succession|transition|attribute|interface|nonunique|objective|protected|redefines|rendering|terminate|timeslice|variation|viewpoint|abstract|allocate|analysis|constant|language|metadata|parallel|snapshot|standard|binding|comment|concern|connect|crosses|default|defined|derived|exhibit|hastype|implies|include|library|message|ordered|package|perform|private|require|satisfy|subject|subsets|variant|accept|action|assert|assign|assume|decide|expose|filter|import|istype|locale|public|render|return|verify|about|actor|after|alias|entry|event|false|first|frame|inout|merge|state|until|while|bind|calc|case|else|enum|exit|flow|fork|from|item|join|loop|meta|null|part|port|send|then|true|view|when|all|and|def|doc|end|for|new|not|out|ref|rep|use|via|xor|as|at|by|do|if|in|of|or|to)\\b"
     }
@@ -40,6 +43,31 @@
           },
           "end": "(?=$)",
           "name": "comment.line.sysml"
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.sysml",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "string.quoted.double.sysml",
+          "begin": "\"",
+          "end": "\""
+        },
+        {
+          "name": "entity.name.quoted.sysml",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.sysml"
+            }
+          ]
         }
       ]
     }
