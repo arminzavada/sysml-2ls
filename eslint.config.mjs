@@ -12,7 +12,6 @@ export default defineConfig(
         "**/out/**",
         "**/dist/**",
         "**/scripts/**",
-        "**/coverage/**",
         "**/node_modules/**",
         "**/syntaxes/**",
         "**/*.cjs",

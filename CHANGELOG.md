@@ -42,7 +42,7 @@
   don't false-positive).
 - Added an integration test that loads the
   [Semantifyr](https://github.com/ftsrg/semantifyr) `TestModels`
-  (9 SysML files at
+  (12 SysML files at
   `packages/syside-languageserver/src/__tests__/resources/semantifyr-models/`)
   against the full stdlib, asserting zero parse / linking / validation errors.
 - Standard library advanced to upstream `2026-09`; language conformance to
@@ -73,21 +73,21 @@
 
 ### Toolchain
 
-- **Langium**: `1.2.0` → `4.2.4` (via four major hops, each in its own commit).
-- **TypeScript**: `5.1.3` → `5.8.3`.
-- **Test runner**: Jest 29 → **Vitest 3** (drops the per-package
+- **Langium**: `1.2.0` → `4.4.0` (via four major hops, each in its own commit).
+- **TypeScript**: `5.1.3` → `6.0.3`.
+- **Test runner**: Jest 29 → **Vitest 5** (drops the per-package
   `jest.config.cjs` files and the `lodash-es` resolver workaround).
-- **ESLint**: 8 → 9 with the flat-config migration (`eslint.config.mjs`);
+- **ESLint**: 8 → 10 with the flat-config migration (`eslint.config.mjs`);
   legacy `.eslintrc.json` and `tsconfig.eslint.json` retired.
   `typescript-eslint` v8 meta-package.
 - **`@types/node`**: 14 (legacy pin) → 22 LTS.
 - **Module system**: workspace-wide ESM. Every package declares
   `"type": "module"`; all relative imports include `.js` extensions;
   no remaining `.cjs` shims (the patches script remains pure ESM).
-- **Other deps refreshed**: Prettier `3.3` → `3.8`, esbuild `0.17` → `0.25`,
-  chevrotain `9.1` → `12.0`, `vscode-languageserver` line aligned to `9.x`,
+- **Other deps refreshed**: Prettier `3.3` → `3.9`, esbuild `0.17` → `0.28`,
+  chevrotain `9.1` → `13.2`, `vscode-languageserver` line aligned to `10.x`,
   plus 20+ other deps brought current.
-- `@types/node` engines requirement raised to `>=20.11.0`.
+- Node.js engines requirement raised to `>=22.13.0`.
 - Each Langium upgrade hop retired one or more workarounds: vendored
   `parser-builder-base.ts` (1→2), `assignWithoutOverride` CST patch (2→3),
   `documentPhaseListeners` shim (2→3). No new workarounds were introduced.
@@ -99,10 +99,11 @@
   `0.9.1`. Continuing development under community maintenance.
 - Removed the upstream deprecation notice and the GitLab CI/mirroring
   infrastructure; the repository is now GitHub-hosted.
-- Removed the upstream release/publishing pipeline (`gh-release.mjs`,
+- Replaced the upstream release/publishing pipeline (`gh-release.mjs`,
   `prepare-release.mjs`, `publish.mjs`, marketplace publish scripts and
-  related devDeps). The fork is not currently published; local packaging
-  via `pnpm vscode:package` still works.
+  related devDeps) with `.github/workflows/release.yml`, which attaches the
+  CLI and the VSIX to a GitHub release on a `v*` tag; local packaging via
+  `pnpm vscode:package` still works.
 - Cleaned up developer lifecycle scripts: dropped `prepare` (no more
   full build on `pnpm install`), `prepack`/`postpack` (no `npm pack`
   workflow), the `tstrace` debug helper, `build:clean` / `test:watch`

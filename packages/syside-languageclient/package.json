@@ -25,7 +25,7 @@
     ],
     "main": "./lib/index.js",
     "scripts": {
-        "clean": "shx rm -rf lib coverage *.tsbuildinfo",
+        "clean": "shx rm -rf lib *.tsbuildinfo",
         "typecheck": "tsc -b tsconfig.test.json",
         "typecheck:watch": "tsc -b tsconfig.test.json --watch",
         "lint": "eslint src --max-warnings 0",

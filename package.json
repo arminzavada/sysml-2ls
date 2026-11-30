@@ -18,7 +18,7 @@
     "type": "module",
     "scripts": {
         "postinstall": "node ./scripts/clone-sysml-release.mjs",
-        "clean": "pnpm -r clean && shx rm -rf coverage lib *.tsbuildinfo",
+        "clean": "pnpm -r clean && shx rm -rf lib *.tsbuildinfo",
         "typecheck": "pnpm -r typecheck",
         "lint": "eslint packages --max-warnings 0",
         "lint:fix": "pnpm lint --fix",
@@ -28,17 +28,14 @@
         "build": "pnpm check && pnpm assemble && pnpm bundle",
         "build:watch": "pnpm -r --parallel build:watch",
         "test": "vitest run",
-        "test:ci": "vitest run --coverage --reporter=default --reporter=junit --outputFile=junit.xml",
         "vscode:package": "pnpm -F syside-languageserver assemble && pnpm -F syside-languageclient assemble && pnpm --dir packages/syside-vscode vscode:package",
         "cli": "pnpm -F syside-languageserver assemble && pnpm -F syside-cli bundle",
-        "grammar:watch": "pnpm --dir packages/syside-languageserver grammar:watch",
         "clone-stdlib": "node ./scripts/clone-sysml-release.mjs"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@types/fs-extra": "^11.0.4",
         "@types/node": "~22.20.5",
-        "@vitest/coverage-v8": "^5.0.5",
         "@vitest/expect": "^5.0.5",
         "commander": "^15.0.0",
         "concurrently": "^10.0.6",
