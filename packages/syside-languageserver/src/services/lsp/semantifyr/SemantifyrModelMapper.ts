@@ -53,6 +53,7 @@ import {
     isSubjectMembership,
     isSubsetting,
     isSuccessionAsUsage,
+    isTerminateActionUsage,
     isTransitionUsage,
     isTriggerInvocationExpression,
     isUsage,
@@ -88,7 +89,7 @@ import {
     type SemantifyrConstruct,
     type SemantifyrConstructId,
     type SemantifyrErrorId,
-} from "./SemantifyrConstructs";
+} from "./SemantifyrConstructs.js";
 import {
     elementPath,
     isEntryAction,
@@ -96,12 +97,12 @@ import {
     ownedElements,
     transitionSource,
     transitionTarget,
-} from "./SemantifyrElementPath";
+} from "./SemantifyrElementPath.js";
 import {
     hashModelText,
     type SemantifyrNameEntry,
     type SemantifyrNameMap,
-} from "./SemantifyrNameMap";
+} from "./SemantifyrNameMap.js";
 import {
     caseMembers,
     compositeMembers,
@@ -111,13 +112,13 @@ import {
     requirementMembers,
     stateMembers,
     transitionMembers,
-} from "./SemantifyrOxsts";
+} from "./SemantifyrOxsts.js";
 import {
     computeTick,
     durationArgument,
     literalDuration,
     type TickNormalization,
-} from "./SemantifyrTick";
+} from "./SemantifyrTick.js";
 
 export const modelPackage = "semantifyr::sysml::model";
 
@@ -686,6 +687,9 @@ export class SemantifyrModelMapper {
 
     private mapPartUsage(parent: OxstsNode, part: PartUsage): void {
         this.checkUsage(part);
+        if (part.isIndividual || part.portionKind !== undefined) {
+            this.refuse(part, "partUsagePortion");
+        }
         const types = typings(part);
         if (types.length > 1) {
             this.refuse(part, "multipleTypings");
@@ -1217,6 +1221,12 @@ export class SemantifyrModelMapper {
         return referenced(value.expression.targetRef);
     }
 
+    private refuseCreation(value: Element | undefined): void {
+        if (isConstructorExpression(value) && typings(value).some(isPartDefinition)) {
+            this.refuse(value, "partCreationDestruction");
+        }
+    }
+
     private itemOf(
         feature: Element | undefined,
         at: AstNode,
@@ -1319,6 +1329,7 @@ export class SemantifyrModelMapper {
                 this.refuse(action.receiver, "sendTo");
             }
             const value = valueOf(action.payload?.target as Element);
+            this.refuseCreation(value);
             if (!isConstructorExpression(value)) {
                 this.refuse(action.payload ?? action, "sendPayload");
             }
@@ -1339,6 +1350,7 @@ export class SemantifyrModelMapper {
             return;
         }
         if (isAssignmentActionUsage(action)) {
+            this.refuseCreation(valueOf(action.assignedValue?.target as Element));
             const parts = action.targetMember?.targetRef?.parts ?? [];
             const target = parts.at(-1)?.ref;
             if (parts.length > 1 && isAttributeUsage(target)) {
@@ -1392,6 +1404,9 @@ export class SemantifyrModelMapper {
                 });
             }
             return;
+        }
+        if (isTerminateActionUsage(action)) {
+            this.refuse(action, "partCreationDestruction");
         }
         if (isAcceptActionUsage(action) || isControlNode(action)) {
             this.refuse(action, "actionAcceptOrControl");

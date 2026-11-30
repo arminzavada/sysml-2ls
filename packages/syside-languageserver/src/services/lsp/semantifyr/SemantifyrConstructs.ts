@@ -64,6 +64,14 @@ export const SemantifyrConstructs = {
         "Part usage typed by one part definition",
         "a fixed tree of parts alive for the whole run, reacting concurrently in the step"
     ),
+    partUsagePortion: unsupported(
+        "Individual, snapshot, or timeslice part usage",
+        "Semantifyr's parts are alive for the whole run, so it does not support a part that lives for a portion of it"
+    ),
+    partCreationDestruction: unsupported(
+        "Creation of a part with `new X()` of a part definition, destruction of a part with `terminate`",
+        "Semantifyr's part tree is fixed, so it does not create or destroy parts"
+    ),
     partUsageUntyped: unsupported(
         "Part usage not typed by a part definition",
         "Semantifyr requires a part to be typed by a part definition"
@@ -326,7 +334,7 @@ export const SemantifyrConstructs = {
         "Semantifyr does not support accept actions inside actions and control nodes"
     ),
     actionOther: unsupported(
-        "Other action: if, loops, `perform` by reference, terminate, `then done`",
+        "Other action: if, loops, `perform` by reference, `then done`",
         "Semantifyr does not support this action"
     ),
     regionsAssignOne: warned(

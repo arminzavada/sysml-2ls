@@ -176,6 +176,36 @@ const cases: ConstructCase[] = [
         emits: "contains machine: Machine subsets parts",
     },
     {
+        construct: "partUsagePortion",
+        model: `${machine("")}\npart def Plant { individual part machine : Machine; }`,
+        located: "individual part machine : Machine;",
+    },
+    {
+        construct: "partUsagePortion",
+        model: `${machine("")}\npart def Plant { snapshot part machine : Machine; }`,
+        located: "snapshot part machine : Machine;",
+    },
+    {
+        construct: "partUsagePortion",
+        model: `${machine("")}\npart def Plant { timeslice part machine : Machine; }`,
+        located: "timeslice part machine : Machine;",
+    },
+    {
+        construct: "partCreationDestruction",
+        model: machine("", "transition first Idle do send new Machine() via input then Idle;"),
+        located: "new Machine()",
+    },
+    {
+        construct: "partCreationDestruction",
+        model: machine("", "transition first Idle do assign count := new Machine() then Idle;"),
+        located: "new Machine()",
+    },
+    {
+        construct: "partCreationDestruction",
+        model: machine("", "state Busy { entry action { terminate; } }"),
+        located: "terminate;",
+    },
+    {
         construct: "partUsageUntyped",
         model: `${machine("")}\npart def Plant { part machine; }`,
         located: "part machine;",
