@@ -31,6 +31,8 @@ const options = {
     sourcemap,
 };
 
+fs.cpSync("src/sysmlv2-validator", "dist/sysmlv2-validator", { recursive: true });
+
 if (watch) {
     const ctx = await esbuild.context(options);
     await ctx.watch();

@@ -70,7 +70,7 @@ async function collectLibraryFiles(dir: string): Promise<URI[]> {
     return collected;
 }
 
-function checkInputs(fileNames: string[], stdlibPath: string, workspace?: string): void {
+export function checkInputs(fileNames: string[], stdlibPath: string, workspace?: string): void {
     for (const fileName of fileNames) {
         if (!SysMLExtensions.some((ext) => fileName.endsWith(ext))) {
             console.error(
@@ -98,11 +98,11 @@ function checkInputs(fileNames: string[], stdlibPath: string, workspace?: string
     }
 }
 
-function workspaceOf(fileName: string, workspace: string | undefined): string {
+export function workspaceOf(fileName: string, workspace: string | undefined): string {
     return path.resolve(workspace ?? path.dirname(fileName));
 }
 
-async function loadStandardLibrary(stdlibPath: string): Promise<SysMLSharedServices> {
+export async function loadStandardLibrary(stdlibPath: string): Promise<SysMLSharedServices> {
     const services = createSysMLServices(SysMLNodeFileSystem, {
         standardLibraryPath: stdlibPath,
         standardLibrary: true,
@@ -128,7 +128,7 @@ async function loadStandardLibrary(stdlibPath: string): Promise<SysMLSharedServi
     return services;
 }
 
-async function buildWorkspace(
+export async function buildWorkspace(
     services: SysMLSharedServices,
     directory: string,
     fileNames: string[]
@@ -219,7 +219,7 @@ async function loadModel(
     return { model: rootNode, shared: services };
 }
 
-async function writeOutput(outputFile: string, content: string): Promise<void> {
+export async function writeOutput(outputFile: string, content: string): Promise<void> {
     await fsp.mkdir(path.dirname(outputFile), { recursive: true });
     await fsp.writeFile(outputFile, content);
 }
