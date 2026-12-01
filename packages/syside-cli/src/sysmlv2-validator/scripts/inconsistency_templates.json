@@ -1,0 +1,67 @@
+{
+  "P1_PackageLevelStructuralUsage": {
+    "severity": "Warning",
+    "reference": "SysML v2 Common Pitfalls Part 1",
+    "params": ["Package", "Usage"],
+    "template": "The package {Package} contains the top-level structural usage {Usage}.{reference_suffix}"
+  },
+  "P2_MsgEndDirectlyOnPart": {
+    "severity": "Warning",
+    "reference": "SysML v2 Common Pitfalls Part 2",
+    "params": ["Flow", "End", "Part"],
+    "template": "The message or flow {Flow} has an endpoint {End} that is directly bound to the part {Part} instead of an explicit event occurrence.{reference_suffix}"
+  },
+  "P2_MsgHasNonEventEnd": {
+    "severity": "Warning",
+    "reference": "SysML v2 Common Pitfalls Part 2",
+    "params": ["Flow", "End"],
+    "template": "The message or flow {Flow} has an endpoint {End} that does not resolve to an explicit event occurrence.{reference_suffix}"
+  },
+  "P3_SubsettingUsageNoExplicitMultiplicity": {
+    "severity": "Warning",
+    "reference": "SysML v2 Common Pitfalls Part 3",
+    "params": ["SubsettingUsage", "SubsettedUsage"],
+    "template": "The subsetting usage {SubsettingUsage} subsets {SubsettedUsage} but has no explicit multiplicity range.{reference_suffix}"
+  },
+  "P4_ThenTrapStarFromSingleSource": {
+    "severity": "Warning",
+    "reference": "SysML v2 Common Pitfalls Part 4",
+    "params": ["Container", "SourceAction"],
+    "template": "In {Container}, the source action {SourceAction} branches directly to multiple sink actions. This may indicate the 'then' trap caused by shorthand succession source resolution.{reference_suffix}"
+  },
+  "MultipleOutgoingOnNonControlNode": {
+    "severity": "Warning",
+    "params": ["Container", "SourceNode"],
+    "template": "In {Container}, the node {SourceNode} has multiple outgoing successions even though it is not a decision or fork node.{reference_suffix}"
+  },
+  "MultipleIncomingOnNonControlNode": {
+    "severity": "Warning",
+    "params": ["Container", "TargetNode"],
+    "template": "In {Container}, the node {TargetNode} has multiple incoming successions even though it is not a merge or join node.{reference_suffix}"
+  },
+  "IdentifiedStartNode": {
+    "severity": "Info",
+    "params": ["Container", "Node"],
+    "template": "In {Container}, the node {Node} was identified as a likely start node based on the local succession topology and containment pattern.{reference_suffix}"
+  },
+  "IdentifiedDoneNode": {
+    "severity": "Info",
+    "params": ["Container", "Node"],
+    "template": "In {Container}, the node {Node} was identified as a likely done node based on the local succession topology and containment pattern.{reference_suffix}"
+  },
+  "SuccessionUsageHasNoExplicitEndMultiplicity": {
+  "severity": "Warning",
+  "params": ["Succession"],
+  "template": "The succession {Succession} has no explicit end multiplicities. This means the model relies entirely on the current default multiplicities, which may differ from what modelers intuitively expect, consider specifying both ends explicitly.{reference_suffix}"
+},
+"SuccessionUsageHasOneEndWithoutExplicitMultiplicity": {
+  "severity": "Warning",
+  "params": ["Succession"],
+  "template": "The succession {Succession} has one end without explicit multiplicity. Consider specifying both succession end multiplicities explicitly instead of relying on the current defaults.{reference_suffix}"
+},
+"LiteralIntegerWithValueZero": {
+  "severity": "Info",
+  "params": ["Literal"],
+  "template": "{Literal} has a value of zero. This pattern is only a placeholder.{reference_suffix}"
+}
+}

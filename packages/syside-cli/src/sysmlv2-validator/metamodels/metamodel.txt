@@ -1,0 +1,1177 @@
+% Metamodel
+
+class AcceptActionUsage extends ActionUsage {
+  Expression[0..1] payloadArgument
+  ReferenceUsage[0..1] payloadParameter
+  Expression[0..1] receiverArgument
+}
+
+class ActionDefinition extends Behavior, OccurrenceDefinition {
+  ActionUsage[0..*] action
+}
+
+class ActionUsage extends OccurrenceUsage, Step {
+  Behavior[0..*] actionDefinition
+}
+
+class ActorMembership extends ParameterMembership {
+  PartUsage[0..1] ownedActorParameter
+}
+
+class AllocationDefinition extends ConnectionDefinition {
+  AllocationUsage[0..*] allocation
+}
+
+class AllocationUsage extends ConnectionUsage {
+  AllocationDefinition[0..*] allocationDefinition
+}
+
+class AnalysisCaseDefinition extends CaseDefinition {
+  Expression[0..1] resultExpression
+}
+
+class AnalysisCaseUsage extends CaseUsage {
+  AnalysisCaseDefinition[0..1] analysisCaseDefinition
+  Expression[0..1] resultExpression
+}
+
+class AnnotatingElement extends Element {
+  Element[0..*] annotatedElement
+  Annotation[0..*] annotation
+  Annotation[0..*] ownedAnnotatingRelationship
+  Annotation[0..1] owningAnnotatingRelationship
+}
+
+class Annotation extends Relationship {
+  Element[0..1] annotatedElement
+  AnnotatingElement[0..1] annotatingElement
+  AnnotatingElement[0..1] ownedAnnotatingElement
+  Element[0..1] owningAnnotatedElement
+  AnnotatingElement[0..1] owningAnnotatingElement
+}
+
+class AssertConstraintUsage extends ConstraintUsage, Invariant {
+  ConstraintUsage[0..1] assertedConstraint
+}
+
+class AssignmentActionUsage extends ActionUsage {
+  Feature[0..1] referent
+  Expression[0..1] targetArgument
+  Expression[0..1] valueExpression
+}
+
+class Association extends Classifier, Relationship {
+  Feature[0..*] associationEnd
+  Type[0..*] relatedType
+  Type[0..1] sourceType
+  Type[0..*] targetType
+}
+
+class AssociationStructure extends Association, Structure.
+
+class AttributeDefinition extends DataType, Definition.
+
+class AttributeUsage extends Usage {
+  DataType[0..*] attributeDefinition
+}
+
+class Behavior extends Class {
+  Feature[0..*] parameter
+  Step[0..*] step
+}
+
+class BindingConnector extends Connector.
+
+class BindingConnectorAsUsage extends BindingConnector, ConnectorAsUsage.
+
+class BooleanExpression extends Expression {
+  Predicate[0..1] predicate
+}
+
+class CalculationDefinition extends ActionDefinition, Function {
+  CalculationUsage[0..*] calculation
+}
+
+class CalculationUsage extends ActionUsage, Expression {
+  Function[0..1] calculationDefinition
+}
+
+class CaseDefinition extends CalculationDefinition {
+  PartUsage[0..*] actorParameter
+  RequirementUsage[0..1] objectiveRequirement
+  Usage[0..1] subjectParameter
+}
+
+class CaseUsage extends CalculationUsage {
+  PartUsage[0..*] actorParameter
+  CaseDefinition[0..1] caseDefinition
+  RequirementUsage[0..1] objectiveRequirement
+  Usage[0..1] subjectParameter
+}
+
+class Class extends Classifier.
+
+class Classifier extends Type {
+  Subclassification[0..*] ownedSubclassification
+}
+
+class CollectExpression extends OperatorExpression.
+
+class Comment extends AnnotatingElement.
+
+class ConcernDefinition extends RequirementDefinition.
+
+class ConcernUsage extends RequirementUsage {
+  ConcernDefinition[0..1] concernDefinition
+}
+
+class ConjugatedPortDefinition extends PortDefinition {
+  PortDefinition[0..1] originalPortDefinition
+  PortConjugation[0..1] ownedPortConjugator
+}
+
+class ConjugatedPortTyping extends FeatureTyping {
+  ConjugatedPortDefinition[0..1] conjugatedPortDefinition
+  PortDefinition[0..1] portDefinition
+}
+
+class Conjugation extends Relationship {
+  Type[0..1] conjugatedType
+  Type[0..1] originalType
+  Type[0..1] owningType
+}
+
+class ConnectionDefinition extends AssociationStructure, PartDefinition {
+  Usage[0..*] connectionEnd
+}
+
+class ConnectionUsage extends ConnectorAsUsage, PartUsage {
+  AssociationStructure[0..*] connectionDefinition
+}
+
+class Connector extends Feature, Relationship {
+  Association[0..*] association
+  Feature[0..*] connectorEnd
+  Type[0..1] defaultFeaturingType
+  Feature[0..*] relatedFeature
+  Feature[0..1] sourceFeature
+  Feature[0..*] targetFeature
+}
+
+class ConnectorAsUsage extends Connector, Usage.
+
+class ConstraintDefinition extends OccurrenceDefinition, Predicate.
+
+class ConstraintUsage extends BooleanExpression, OccurrenceUsage {
+  Predicate[0..1] constraintDefinition
+}
+
+class ConstructorExpression extends InstantiationExpression.
+
+class ControlNode extends ActionUsage.
+
+class CrossSubsetting extends Subsetting {
+  Feature[0..1] crossedFeature
+  Feature[0..1] crossingFeature
+}
+
+class DataType extends Classifier.
+
+class DecisionNode extends ControlNode.
+
+class Definition extends Classifier {
+  Usage[0..*] directedUsage
+  ActionUsage[0..*] ownedAction
+  AllocationUsage[0..*] ownedAllocation
+  AnalysisCaseUsage[0..*] ownedAnalysisCase
+  AttributeUsage[0..*] ownedAttribute
+  CalculationUsage[0..*] ownedCalculation
+  CaseUsage[0..*] ownedCase
+  ConcernUsage[0..*] ownedConcern
+  ConnectorAsUsage[0..*] ownedConnection
+  ConstraintUsage[0..*] ownedConstraint
+  EnumerationUsage[0..*] ownedEnumeration
+  FlowUsage[0..*] ownedFlow
+  InterfaceUsage[0..*] ownedInterface
+  ItemUsage[0..*] ownedItem
+  MetadataUsage[0..*] ownedMetadata
+  OccurrenceUsage[0..*] ownedOccurrence
+  PartUsage[0..*] ownedPart
+  PortUsage[0..*] ownedPort
+  ReferenceUsage[0..*] ownedReference
+  RenderingUsage[0..*] ownedRendering
+  RequirementUsage[0..*] ownedRequirement
+  StateUsage[0..*] ownedState
+  TransitionUsage[0..*] ownedTransition
+  Usage[0..*] ownedUsage
+  UseCaseUsage[0..*] ownedUseCase
+  VerificationCaseUsage[0..*] ownedVerificationCase
+  ViewUsage[0..*] ownedView
+  ViewpointUsage[0..*] ownedViewpoint
+  Usage[0..*] usage
+  Usage[0..*] variant
+  VariantMembership[0..*] variantMembership
+}
+
+class Dependency extends Relationship {
+  Element[0..*] client
+  Element[0..*] supplier
+}
+
+class Differencing extends Relationship {
+  Type[0..1] differencingType
+  Type[0..1] typeDifferenced
+}
+
+class Disjoining extends Relationship {
+  Type[0..1] disjoiningType
+  Type[0..1] owningType
+  Type[0..1] typeDisjoined
+}
+
+class Documentation extends Comment {
+  Element[0..1] documentedElement
+}
+
+class Element {
+  Documentation[0..*] documentation
+  Annotation[0..*] ownedAnnotation
+  Element[0..*] ownedElement opposite owner
+  Relationship[0..*] ownedRelationship
+  Element[0..1] owner opposite ownedElement
+  OwningMembership[0..1] owningMembership
+  Namespace[0..1] owningNamespace
+  Relationship[0..1] owningRelationship
+  TextualRepresentation[0..*] textualRepresentation
+}
+
+class ElementFilterMembership extends OwningMembership {
+  Expression[0..1] condition
+}
+
+class EndFeatureMembership extends FeatureMembership.
+
+class EnumerationDefinition extends AttributeDefinition {
+  EnumerationUsage[0..*] enumeratedValue
+}
+
+class EnumerationUsage extends AttributeUsage {
+  EnumerationDefinition[0..1] enumerationDefinition
+}
+
+class EventOccurrenceUsage extends OccurrenceUsage {
+  OccurrenceUsage[0..1] eventOccurrence
+}
+
+class ExhibitStateUsage extends PerformActionUsage, StateUsage {
+  StateUsage[0..1] exhibitedState
+}
+
+class Expose extends Import.
+
+class Expression extends Step {
+  Function[0..1] function
+  Feature[0..1] result
+}
+
+class Feature extends Type {
+  Feature[0..*] chainingFeature
+  Feature[0..1] crossFeature
+  Type[0..1] endOwningType
+  Feature[0..1] featureTarget
+  Type[0..*] featuringType
+  CrossSubsetting[0..1] ownedCrossSubsetting
+  FeatureChaining[0..*] ownedFeatureChaining
+  FeatureInverting[0..*] ownedFeatureInverting
+  Redefinition[0..*] ownedRedefinition
+  ReferenceSubsetting[0..1] ownedReferenceSubsetting
+  Subsetting[0..*] ownedSubsetting
+  TypeFeaturing[0..*] ownedTypeFeaturing
+  FeatureTyping[0..*] ownedTyping
+  FeatureMembership[0..1] owningFeatureMembership
+  Type[0..1] owningType
+  Type[0..*] type
+}
+
+class FeatureChainExpression extends OperatorExpression {
+  Feature[0..1] targetFeature
+}
+
+class FeatureChaining extends Relationship {
+  Feature[0..1] chainingFeature
+  Feature[0..1] featureChained
+}
+
+class FeatureInverting extends Relationship {
+  Feature[0..1] featureInverted
+  Feature[0..1] invertingFeature
+  Feature[0..1] owningFeature
+}
+
+class FeatureMembership extends OwningMembership {
+  Feature[0..1] ownedMemberFeature
+  Type[0..1] owningType
+}
+
+class FeatureReferenceExpression extends Expression {
+  Feature[0..1] referent
+}
+
+class FeatureTyping extends Specialization {
+  Feature[0..1] owningFeature
+  Type[0..1] type
+  Feature[0..1] typedFeature
+}
+
+class FeatureValue extends OwningMembership {
+  Feature[0..1] featureWithValue
+  Expression[0..1] value
+}
+
+class Flow extends Connector, Step {
+  FlowEnd[0..*] flowEnd
+  Interaction[0..*] interaction
+  PayloadFeature[0..1] payloadFeature
+  Classifier[0..*] payloadType
+  Feature[0..1] sourceOutputFeature
+  Feature[0..1] targetInputFeature
+}
+
+class FlowDefinition extends ActionDefinition, Interaction {
+  Usage[0..*] flowEnd
+}
+
+class FlowEnd extends Feature.
+
+class FlowUsage extends ActionUsage, ConnectorAsUsage, Flow {
+  Interaction[0..*] flowDefinition
+}
+
+class ForLoopActionUsage extends LoopActionUsage {
+  ReferenceUsage[0..1] loopVariable
+  Expression[0..1] seqArgument
+}
+
+class ForkNode extends ControlNode.
+
+class FramedConcernMembership extends RequirementConstraintMembership {
+  ConcernUsage[0..1] ownedConcern
+  ConcernUsage[0..1] referencedConcern
+}
+
+class Function extends Behavior {
+  Expression[0..*] expression
+  Feature[0..1] result
+}
+
+class IfActionUsage extends ActionUsage {
+  ActionUsage[0..1] elseAction
+  Expression[0..1] ifArgument
+  ActionUsage[0..1] thenAction
+}
+
+class Import extends Relationship {
+  Namespace[0..1] importOwningNamespace
+  Element[0..1] importedElement
+}
+
+class IncludeUseCaseUsage extends PerformActionUsage, UseCaseUsage {
+  UseCaseUsage[0..1] useCaseIncluded
+}
+
+class IndexExpression extends OperatorExpression.
+
+class InstantiationExpression extends Expression {
+  Expression[0..*] argument
+  Type[0..1] instantiatedType
+}
+
+class Interaction extends Association, Behavior.
+
+class InterfaceDefinition extends ConnectionDefinition {
+  PortUsage[0..*] interfaceEnd
+}
+
+class InterfaceUsage extends ConnectionUsage {
+  InterfaceDefinition[0..*] interfaceDefinition
+}
+
+class Intersecting extends Relationship {
+  Type[0..1] intersectingType
+  Type[0..1] typeIntersected
+}
+
+class Invariant extends BooleanExpression.
+
+class InvocationExpression extends InstantiationExpression.
+
+class ItemDefinition extends OccurrenceDefinition, Structure.
+
+class ItemUsage extends OccurrenceUsage {
+  Structure[0..*] itemDefinition
+}
+
+class JoinNode extends ControlNode.
+
+class LibraryPackage extends Package.
+
+class LiteralBoolean extends LiteralExpression.
+
+class LiteralExpression extends Expression {
+  string value
+}
+
+class LiteralInfinity extends LiteralExpression.
+
+class LiteralInteger extends LiteralExpression.
+
+class LiteralRational extends LiteralExpression.
+
+class LiteralString extends LiteralExpression.
+
+class LoopActionUsage extends ActionUsage {
+  ActionUsage[0..1] bodyAction
+}
+
+class Membership extends Relationship {
+  Element[0..1] memberElement
+  Namespace[0..1] membershipOwningNamespace
+}
+
+class MembershipExpose extends Expose, MembershipImport.
+
+class MembershipImport extends Import {
+  Membership[0..1] importedMembership
+}
+
+class MergeNode extends ControlNode.
+
+class Metaclass extends Structure.
+
+class MetadataAccessExpression extends Expression {
+  Element[0..1] referencedElement
+}
+
+class MetadataDefinition extends ItemDefinition, Metaclass.
+
+class MetadataFeature extends AnnotatingElement, Feature {
+  Metaclass[0..1] metaclass
+}
+
+class MetadataUsage extends ItemUsage, MetadataFeature {
+  Metaclass[0..1] metadataDefinition
+}
+
+class Multiplicity extends Feature.
+
+class MultiplicityRange extends Multiplicity {
+  Expression[0..*] bound
+  Expression[0..1] lowerBound
+  Expression[0..1] upperBound
+}
+
+class Namespace extends Element {
+  Membership[0..*] importedMembership
+  Element[0..*] member
+  Membership[0..*] membership
+  Import[0..*] ownedImport
+  Element[0..*] ownedMember
+  Membership[0..*] ownedMembership
+}
+
+class NamespaceExpose extends Expose, NamespaceImport.
+
+class NamespaceImport extends Import {
+  Namespace[0..1] importedNamespace
+}
+
+class NullExpression extends Expression.
+
+class ObjectiveMembership extends FeatureMembership {
+  RequirementUsage[0..1] ownedObjectiveRequirement
+}
+
+class OccurrenceDefinition extends Class, Definition.
+
+class OccurrenceUsage extends Usage {
+  OccurrenceDefinition[0..1] individualDefinition
+  Class[0..*] occurrenceDefinition
+}
+
+class OperatorExpression extends InvocationExpression.
+
+class OwningMembership extends Membership {
+  Element[0..1] ownedMemberElement
+}
+
+class Package extends Namespace {
+  Expression[0..*] filterCondition
+}
+
+class ParameterMembership extends FeatureMembership {
+  Feature[0..1] ownedMemberParameter
+}
+
+class PartDefinition extends ItemDefinition.
+
+class PartUsage extends ItemUsage {
+  PartDefinition[0..*] partDefinition
+}
+
+class PayloadFeature extends Feature.
+
+class PerformActionUsage extends ActionUsage, EventOccurrenceUsage {
+  ActionUsage[0..1] performedAction
+}
+
+class PortConjugation extends Conjugation {
+  ConjugatedPortDefinition[0..1] conjugatedPortDefinition
+  PortDefinition[0..1] originalPortDefinition
+}
+
+class PortDefinition extends OccurrenceDefinition, Structure {
+  ConjugatedPortDefinition[0..1] conjugatedPortDefinition
+}
+
+class PortUsage extends OccurrenceUsage {
+  PortDefinition[0..*] portDefinition
+}
+
+class Predicate extends Function.
+
+class Redefinition extends Subsetting {
+  Feature[0..1] redefinedFeature
+  Feature[0..1] redefiningFeature
+}
+
+class ReferenceSubsetting extends Subsetting {
+  Feature[0..1] referencedFeature
+  Feature[0..1] referencingFeature
+}
+
+class ReferenceUsage extends Usage.
+
+class Relationship extends Element {
+  Element[0..*] ownedRelatedElement
+  Element[0..1] owningRelatedElement
+  Element[0..*] relatedElement
+  Element[0..*] source
+  Element[0..*] target
+}
+
+class RenderingDefinition extends PartDefinition {
+  RenderingUsage[0..*] rendering
+}
+
+class RenderingUsage extends PartUsage {
+  RenderingDefinition[0..1] renderingDefinition
+}
+
+class RequirementConstraintMembership extends FeatureMembership {
+  ConstraintUsage[0..1] ownedConstraint
+  ConstraintUsage[0..1] referencedConstraint
+}
+
+class RequirementDefinition extends ConstraintDefinition {
+  PartUsage[0..*] actorParameter
+  ConstraintUsage[0..*] assumedConstraint
+  ConcernUsage[0..*] framedConcern
+  ConstraintUsage[0..*] requiredConstraint
+  PartUsage[0..*] stakeholderParameter
+  Usage[0..1] subjectParameter
+}
+
+class RequirementUsage extends ConstraintUsage {
+  PartUsage[0..*] actorParameter
+  ConstraintUsage[0..*] assumedConstraint
+  ConcernUsage[0..*] framedConcern
+  ConstraintUsage[0..*] requiredConstraint
+  RequirementDefinition[0..1] requirementDefinition
+  PartUsage[0..*] stakeholderParameter
+  Usage[0..1] subjectParameter
+}
+
+class RequirementVerificationMembership extends RequirementConstraintMembership {
+  RequirementUsage[0..1] ownedRequirement
+  RequirementUsage[0..1] verifiedRequirement
+}
+
+class ResultExpressionMembership extends FeatureMembership {
+  Expression[0..1] ownedResultExpression
+}
+
+class ReturnParameterMembership extends ParameterMembership.
+
+class SatisfyRequirementUsage extends AssertConstraintUsage, RequirementUsage {
+  RequirementUsage[0..1] satisfiedRequirement
+  Feature[0..1] satisfyingFeature
+}
+
+class SelectExpression extends OperatorExpression.
+
+class SendActionUsage extends ActionUsage {
+  Expression[0..1] payloadArgument
+  Expression[0..1] receiverArgument
+  Expression[0..1] senderArgument
+}
+
+class Specialization extends Relationship {
+  Type[0..1] general
+  Type[0..1] owningType
+  Type[0..1] specific
+}
+
+class StakeholderMembership extends ParameterMembership {
+  PartUsage[0..1] ownedStakeholderParameter
+}
+
+class StateDefinition extends ActionDefinition {
+  ActionUsage[0..1] doAction
+  ActionUsage[0..1] entryAction
+  ActionUsage[0..1] exitAction
+  StateUsage[0..*] state
+}
+
+class StateSubactionMembership extends FeatureMembership {
+  ActionUsage[0..1] action
+}
+
+class StateUsage extends ActionUsage {
+  ActionUsage[0..1] doAction
+  ActionUsage[0..1] entryAction
+  ActionUsage[0..1] exitAction
+  Behavior[0..*] stateDefinition
+}
+
+class Step extends Feature {
+  Behavior[0..*] behavior
+  Feature[0..*] parameter
+}
+
+class Structure extends Class.
+
+class Subclassification extends Specialization {
+  Classifier[0..1] owningClassifier
+  Classifier[0..1] subclassifier
+  Classifier[0..1] superclassifier
+}
+
+class SubjectMembership extends ParameterMembership {
+  Usage[0..1] ownedSubjectParameter
+}
+
+class Subsetting extends Specialization {
+  Feature[0..1] owningFeature
+  Feature[0..1] subsettedFeature
+  Feature[0..1] subsettingFeature
+}
+
+class Succession extends Connector.
+
+class SuccessionAsUsage extends ConnectorAsUsage, Succession.
+
+class SuccessionFlow extends Flow, Succession.
+
+class SuccessionFlowUsage extends FlowUsage, SuccessionFlow.
+
+class TerminateActionUsage extends ActionUsage {
+  Expression[0..1] terminatedOccurrenceArgument
+}
+
+class TextualRepresentation extends AnnotatingElement {
+  Element[0..1] representedElement
+}
+
+class TransitionFeatureMembership extends FeatureMembership {
+  Step[0..1] transitionFeature
+}
+
+class TransitionUsage extends ActionUsage {
+  ActionUsage[0..*] effectAction
+  Expression[0..*] guardExpression
+  ActionUsage[0..1] source
+  Succession[0..1] succession
+  ActionUsage[0..1] target
+  AcceptActionUsage[0..*] triggerAction
+}
+
+class TriggerInvocationExpression extends InvocationExpression.
+
+class Type extends Namespace {
+  Type[0..*] differencingType
+  Feature[0..*] directedFeature
+  Feature[0..*] endFeature
+  Feature[0..*] feature
+  FeatureMembership[0..*] featureMembership
+  Feature[0..*] inheritedFeature
+  Membership[0..*] inheritedMembership
+  Feature[0..*] input
+  Type[0..*] intersectingType
+  Multiplicity[0..1] multiplicity
+  Feature[0..*] output
+  Conjugation[0..1] ownedConjugator
+  Differencing[0..*] ownedDifferencing
+  Disjoining[0..*] ownedDisjoining
+  Feature[0..*] ownedEndFeature
+  Feature[0..*] ownedFeature
+  FeatureMembership[0..*] ownedFeatureMembership
+  Intersecting[0..*] ownedIntersecting
+  Specialization[0..*] ownedSpecialization
+  Unioning[0..*] ownedUnioning
+  Type[0..*] unioningType
+}
+
+class TypeFeaturing extends Relationship {
+  Feature[0..1] featureOfType
+  Type[0..1] featuringType
+  Feature[0..1] owningFeatureOfType
+}
+
+class Unioning extends Relationship {
+  Type[0..1] typeUnioned
+  Type[0..1] unioningType
+}
+
+class Usage extends Feature {
+  Classifier[0..*] definition
+  Usage[0..*] directedUsage
+  ActionUsage[0..*] nestedAction
+  AllocationUsage[0..*] nestedAllocation
+  AnalysisCaseUsage[0..*] nestedAnalysisCase
+  AttributeUsage[0..*] nestedAttribute
+  CalculationUsage[0..*] nestedCalculation
+  CaseUsage[0..*] nestedCase
+  ConcernUsage[0..*] nestedConcern
+  ConnectorAsUsage[0..*] nestedConnection
+  ConstraintUsage[0..*] nestedConstraint
+  EnumerationUsage[0..*] nestedEnumeration
+  FlowUsage[0..*] nestedFlow
+  InterfaceUsage[0..*] nestedInterface
+  ItemUsage[0..*] nestedItem
+  MetadataUsage[0..*] nestedMetadata
+  OccurrenceUsage[0..*] nestedOccurrence
+  PartUsage[0..*] nestedPart
+  PortUsage[0..*] nestedPort
+  ReferenceUsage[0..*] nestedReference
+  RenderingUsage[0..*] nestedRendering
+  RequirementUsage[0..*] nestedRequirement
+  StateUsage[0..*] nestedState
+  TransitionUsage[0..*] nestedTransition
+  Usage[0..*] nestedUsage
+  UseCaseUsage[0..*] nestedUseCase
+  VerificationCaseUsage[0..*] nestedVerificationCase
+  ViewUsage[0..*] nestedView
+  ViewpointUsage[0..*] nestedViewpoint
+  Definition[0..1] owningDefinition
+  Usage[0..1] owningUsage
+  Usage[0..*] usage
+  Usage[0..*] variant
+  VariantMembership[0..*] variantMembership
+}
+
+class UseCaseDefinition extends CaseDefinition {
+  UseCaseUsage[0..*] includedUseCase
+}
+
+class UseCaseUsage extends CaseUsage {
+  UseCaseUsage[0..*] includedUseCase
+  UseCaseDefinition[0..1] useCaseDefinition
+}
+
+class VariantMembership extends OwningMembership {
+  Usage[0..1] ownedVariantUsage
+}
+
+class VerificationCaseDefinition extends CaseDefinition {
+  RequirementUsage[0..*] verifiedRequirement
+}
+
+class VerificationCaseUsage extends CaseUsage {
+  VerificationCaseDefinition[0..1] verificationCaseDefinition
+  RequirementUsage[0..*] verifiedRequirement
+}
+
+class ViewDefinition extends PartDefinition {
+  ViewpointUsage[0..*] satisfiedViewpoint
+  ViewUsage[0..*] view
+  Expression[0..*] viewCondition
+  RenderingUsage[0..1] viewRendering
+}
+
+class ViewRenderingMembership extends FeatureMembership {
+  RenderingUsage[0..1] ownedRendering
+  RenderingUsage[0..1] referencedRendering
+}
+
+class ViewUsage extends PartUsage {
+  Element[0..*] exposedElement
+  ViewpointUsage[0..*] satisfiedViewpoint
+  Expression[0..*] viewCondition
+  ViewDefinition[0..1] viewDefinition
+  RenderingUsage[0..1] viewRendering
+}
+
+class ViewpointDefinition extends RequirementDefinition {
+  PartUsage[0..*] viewpointStakeholder
+}
+
+class ViewpointUsage extends RequirementUsage {
+  ViewpointDefinition[0..1] viewpointDefinition
+  PartUsage[0..*] viewpointStakeholder
+}
+
+class WhileLoopActionUsage extends LoopActionUsage {
+  Expression[0..1] untilArgument
+  Expression[0..1] whileArgument
+}
+
+% Default assumptions for all references:
+
+default !AcceptActionUsage::payloadArgument(*, *).
+default !AcceptActionUsage::payloadParameter(*, *).
+default !AcceptActionUsage::receiverArgument(*, *).
+default !ActionDefinition::action(*, *).
+default !ActionUsage::actionDefinition(*, *).
+default !ActorMembership::ownedActorParameter(*, *).
+default !AllocationDefinition::allocation(*, *).
+default !AllocationUsage::allocationDefinition(*, *).
+default !AnalysisCaseDefinition::resultExpression(*, *).
+default !AnalysisCaseUsage::analysisCaseDefinition(*, *).
+default !AnalysisCaseUsage::resultExpression(*, *).
+default !AnnotatingElement::annotatedElement(*, *).
+default !AnnotatingElement::annotation(*, *).
+default !AnnotatingElement::ownedAnnotatingRelationship(*, *).
+default !AnnotatingElement::owningAnnotatingRelationship(*, *).
+default !Annotation::annotatedElement(*, *).
+default !Annotation::annotatingElement(*, *).
+default !Annotation::ownedAnnotatingElement(*, *).
+default !Annotation::owningAnnotatedElement(*, *).
+default !Annotation::owningAnnotatingElement(*, *).
+default !AssertConstraintUsage::assertedConstraint(*, *).
+default !AssignmentActionUsage::referent(*, *).
+default !AssignmentActionUsage::targetArgument(*, *).
+default !AssignmentActionUsage::valueExpression(*, *).
+default !Association::associationEnd(*, *).
+default !Association::relatedType(*, *).
+default !Association::sourceType(*, *).
+default !Association::targetType(*, *).
+default !AttributeUsage::attributeDefinition(*, *).
+default !Behavior::parameter(*, *).
+default !Behavior::step(*, *).
+default !BooleanExpression::predicate(*, *).
+default !CalculationDefinition::calculation(*, *).
+default !CalculationUsage::calculationDefinition(*, *).
+default !CaseDefinition::actorParameter(*, *).
+default !CaseDefinition::objectiveRequirement(*, *).
+default !CaseDefinition::subjectParameter(*, *).
+default !CaseUsage::actorParameter(*, *).
+default !CaseUsage::caseDefinition(*, *).
+default !CaseUsage::objectiveRequirement(*, *).
+default !CaseUsage::subjectParameter(*, *).
+default !Classifier::ownedSubclassification(*, *).
+default !ConcernUsage::concernDefinition(*, *).
+default !ConjugatedPortDefinition::originalPortDefinition(*, *).
+default !ConjugatedPortDefinition::ownedPortConjugator(*, *).
+default !ConjugatedPortTyping::conjugatedPortDefinition(*, *).
+default !ConjugatedPortTyping::portDefinition(*, *).
+default !Conjugation::conjugatedType(*, *).
+default !Conjugation::originalType(*, *).
+default !Conjugation::owningType(*, *).
+default !ConnectionDefinition::connectionEnd(*, *).
+default !ConnectionUsage::connectionDefinition(*, *).
+default !Connector::association(*, *).
+default !Connector::connectorEnd(*, *).
+default !Connector::defaultFeaturingType(*, *).
+default !Connector::relatedFeature(*, *).
+default !Connector::sourceFeature(*, *).
+default !Connector::targetFeature(*, *).
+default !ConstraintUsage::constraintDefinition(*, *).
+default !CrossSubsetting::crossedFeature(*, *).
+default !CrossSubsetting::crossingFeature(*, *).
+default !Definition::directedUsage(*, *).
+default !Definition::ownedAction(*, *).
+default !Definition::ownedAllocation(*, *).
+default !Definition::ownedAnalysisCase(*, *).
+default !Definition::ownedAttribute(*, *).
+default !Definition::ownedCalculation(*, *).
+default !Definition::ownedCase(*, *).
+default !Definition::ownedConcern(*, *).
+default !Definition::ownedConnection(*, *).
+default !Definition::ownedConstraint(*, *).
+default !Definition::ownedEnumeration(*, *).
+default !Definition::ownedFlow(*, *).
+default !Definition::ownedInterface(*, *).
+default !Definition::ownedItem(*, *).
+default !Definition::ownedMetadata(*, *).
+default !Definition::ownedOccurrence(*, *).
+default !Definition::ownedPart(*, *).
+default !Definition::ownedPort(*, *).
+default !Definition::ownedReference(*, *).
+default !Definition::ownedRendering(*, *).
+default !Definition::ownedRequirement(*, *).
+default !Definition::ownedState(*, *).
+default !Definition::ownedTransition(*, *).
+default !Definition::ownedUsage(*, *).
+default !Definition::ownedUseCase(*, *).
+default !Definition::ownedVerificationCase(*, *).
+default !Definition::ownedView(*, *).
+default !Definition::ownedViewpoint(*, *).
+default !Definition::usage(*, *).
+default !Definition::variant(*, *).
+default !Definition::variantMembership(*, *).
+default !Dependency::client(*, *).
+default !Dependency::supplier(*, *).
+default !Differencing::differencingType(*, *).
+default !Differencing::typeDifferenced(*, *).
+default !Disjoining::disjoiningType(*, *).
+default !Disjoining::owningType(*, *).
+default !Disjoining::typeDisjoined(*, *).
+default !Documentation::documentedElement(*, *).
+default !Element::documentation(*, *).
+default !Element::ownedAnnotation(*, *).
+default !Element::ownedRelationship(*, *).
+default !Element::owningMembership(*, *).
+default !Element::owningNamespace(*, *).
+default !Element::owningRelationship(*, *).
+default !Element::textualRepresentation(*, *).
+default !ElementFilterMembership::condition(*, *).
+default !EnumerationDefinition::enumeratedValue(*, *).
+default !EnumerationUsage::enumerationDefinition(*, *).
+default !EventOccurrenceUsage::eventOccurrence(*, *).
+default !ExhibitStateUsage::exhibitedState(*, *).
+default !Expression::function(*, *).
+default !Expression::result(*, *).
+default !Feature::chainingFeature(*, *).
+default !Feature::crossFeature(*, *).
+default !Feature::endOwningType(*, *).
+default !Feature::featureTarget(*, *).
+default !Feature::featuringType(*, *).
+default !Feature::ownedCrossSubsetting(*, *).
+default !Feature::ownedFeatureChaining(*, *).
+default !Feature::ownedFeatureInverting(*, *).
+default !Feature::ownedRedefinition(*, *).
+default !Feature::ownedReferenceSubsetting(*, *).
+default !Feature::ownedSubsetting(*, *).
+default !Feature::ownedTypeFeaturing(*, *).
+default !Feature::ownedTyping(*, *).
+default !Feature::owningFeatureMembership(*, *).
+default !Feature::owningType(*, *).
+default !Feature::type(*, *).
+default !FeatureChainExpression::targetFeature(*, *).
+default !FeatureChaining::chainingFeature(*, *).
+default !FeatureChaining::featureChained(*, *).
+default !FeatureInverting::featureInverted(*, *).
+default !FeatureInverting::invertingFeature(*, *).
+default !FeatureInverting::owningFeature(*, *).
+default !FeatureMembership::ownedMemberFeature(*, *).
+default !FeatureMembership::owningType(*, *).
+default !FeatureReferenceExpression::referent(*, *).
+default !FeatureTyping::owningFeature(*, *).
+default !FeatureTyping::type(*, *).
+default !FeatureTyping::typedFeature(*, *).
+default !FeatureValue::featureWithValue(*, *).
+default !FeatureValue::value(*, *).
+default !Flow::flowEnd(*, *).
+default !Flow::interaction(*, *).
+default !Flow::payloadFeature(*, *).
+default !Flow::payloadType(*, *).
+default !Flow::sourceOutputFeature(*, *).
+default !Flow::targetInputFeature(*, *).
+default !FlowDefinition::flowEnd(*, *).
+default !FlowUsage::flowDefinition(*, *).
+default !ForLoopActionUsage::loopVariable(*, *).
+default !ForLoopActionUsage::seqArgument(*, *).
+default !FramedConcernMembership::ownedConcern(*, *).
+default !FramedConcernMembership::referencedConcern(*, *).
+default !Function::expression(*, *).
+default !Function::result(*, *).
+default !IfActionUsage::elseAction(*, *).
+default !IfActionUsage::ifArgument(*, *).
+default !IfActionUsage::thenAction(*, *).
+default !Import::importOwningNamespace(*, *).
+default !Import::importedElement(*, *).
+default !IncludeUseCaseUsage::useCaseIncluded(*, *).
+default !InstantiationExpression::argument(*, *).
+default !InstantiationExpression::instantiatedType(*, *).
+default !InterfaceDefinition::interfaceEnd(*, *).
+default !InterfaceUsage::interfaceDefinition(*, *).
+default !Intersecting::intersectingType(*, *).
+default !Intersecting::typeIntersected(*, *).
+default !ItemUsage::itemDefinition(*, *).
+default !LoopActionUsage::bodyAction(*, *).
+default !Membership::memberElement(*, *).
+default !Membership::membershipOwningNamespace(*, *).
+default !MembershipImport::importedMembership(*, *).
+default !MetadataAccessExpression::referencedElement(*, *).
+default !MetadataFeature::metaclass(*, *).
+default !MetadataUsage::metadataDefinition(*, *).
+default !MultiplicityRange::bound(*, *).
+default !MultiplicityRange::lowerBound(*, *).
+default !MultiplicityRange::upperBound(*, *).
+default !Namespace::importedMembership(*, *).
+default !Namespace::member(*, *).
+default !Namespace::membership(*, *).
+default !Namespace::ownedImport(*, *).
+default !Namespace::ownedMember(*, *).
+default !Namespace::ownedMembership(*, *).
+default !NamespaceImport::importedNamespace(*, *).
+default !ObjectiveMembership::ownedObjectiveRequirement(*, *).
+default !OccurrenceUsage::individualDefinition(*, *).
+default !OccurrenceUsage::occurrenceDefinition(*, *).
+default !OwningMembership::ownedMemberElement(*, *).
+default !Package::filterCondition(*, *).
+default !ParameterMembership::ownedMemberParameter(*, *).
+default !PartUsage::partDefinition(*, *).
+default !PerformActionUsage::performedAction(*, *).
+default !PortConjugation::conjugatedPortDefinition(*, *).
+default !PortConjugation::originalPortDefinition(*, *).
+default !PortDefinition::conjugatedPortDefinition(*, *).
+default !PortUsage::portDefinition(*, *).
+default !Redefinition::redefinedFeature(*, *).
+default !Redefinition::redefiningFeature(*, *).
+default !ReferenceSubsetting::referencedFeature(*, *).
+default !ReferenceSubsetting::referencingFeature(*, *).
+default !Relationship::ownedRelatedElement(*, *).
+default !Relationship::owningRelatedElement(*, *).
+default !Relationship::relatedElement(*, *).
+default !Relationship::source(*, *).
+default !Relationship::target(*, *).
+default !RenderingDefinition::rendering(*, *).
+default !RenderingUsage::renderingDefinition(*, *).
+default !RequirementConstraintMembership::ownedConstraint(*, *).
+default !RequirementConstraintMembership::referencedConstraint(*, *).
+default !RequirementDefinition::actorParameter(*, *).
+default !RequirementDefinition::assumedConstraint(*, *).
+default !RequirementDefinition::framedConcern(*, *).
+default !RequirementDefinition::requiredConstraint(*, *).
+default !RequirementDefinition::stakeholderParameter(*, *).
+default !RequirementDefinition::subjectParameter(*, *).
+default !RequirementUsage::actorParameter(*, *).
+default !RequirementUsage::assumedConstraint(*, *).
+default !RequirementUsage::framedConcern(*, *).
+default !RequirementUsage::requiredConstraint(*, *).
+default !RequirementUsage::requirementDefinition(*, *).
+default !RequirementUsage::stakeholderParameter(*, *).
+default !RequirementUsage::subjectParameter(*, *).
+default !RequirementVerificationMembership::ownedRequirement(*, *).
+default !RequirementVerificationMembership::verifiedRequirement(*, *).
+default !ResultExpressionMembership::ownedResultExpression(*, *).
+default !SatisfyRequirementUsage::satisfiedRequirement(*, *).
+default !SatisfyRequirementUsage::satisfyingFeature(*, *).
+default !SendActionUsage::payloadArgument(*, *).
+default !SendActionUsage::receiverArgument(*, *).
+default !SendActionUsage::senderArgument(*, *).
+default !Specialization::general(*, *).
+default !Specialization::owningType(*, *).
+default !Specialization::specific(*, *).
+default !StakeholderMembership::ownedStakeholderParameter(*, *).
+default !StateDefinition::doAction(*, *).
+default !StateDefinition::entryAction(*, *).
+default !StateDefinition::exitAction(*, *).
+default !StateDefinition::state(*, *).
+default !StateSubactionMembership::action(*, *).
+default !StateUsage::doAction(*, *).
+default !StateUsage::entryAction(*, *).
+default !StateUsage::exitAction(*, *).
+default !StateUsage::stateDefinition(*, *).
+default !Step::behavior(*, *).
+default !Step::parameter(*, *).
+default !Subclassification::owningClassifier(*, *).
+default !Subclassification::subclassifier(*, *).
+default !Subclassification::superclassifier(*, *).
+default !SubjectMembership::ownedSubjectParameter(*, *).
+default !Subsetting::owningFeature(*, *).
+default !Subsetting::subsettedFeature(*, *).
+default !Subsetting::subsettingFeature(*, *).
+default !TerminateActionUsage::terminatedOccurrenceArgument(*, *).
+default !TextualRepresentation::representedElement(*, *).
+default !TransitionFeatureMembership::transitionFeature(*, *).
+default !TransitionUsage::effectAction(*, *).
+default !TransitionUsage::guardExpression(*, *).
+default !TransitionUsage::source(*, *).
+default !TransitionUsage::succession(*, *).
+default !TransitionUsage::target(*, *).
+default !TransitionUsage::triggerAction(*, *).
+default !Type::differencingType(*, *).
+default !Type::directedFeature(*, *).
+default !Type::endFeature(*, *).
+default !Type::feature(*, *).
+default !Type::featureMembership(*, *).
+default !Type::inheritedFeature(*, *).
+default !Type::inheritedMembership(*, *).
+default !Type::input(*, *).
+default !Type::intersectingType(*, *).
+default !Type::multiplicity(*, *).
+default !Type::output(*, *).
+default !Type::ownedConjugator(*, *).
+default !Type::ownedDifferencing(*, *).
+default !Type::ownedDisjoining(*, *).
+default !Type::ownedEndFeature(*, *).
+default !Type::ownedFeature(*, *).
+default !Type::ownedFeatureMembership(*, *).
+default !Type::ownedIntersecting(*, *).
+default !Type::ownedSpecialization(*, *).
+default !Type::ownedUnioning(*, *).
+default !Type::unioningType(*, *).
+default !TypeFeaturing::featureOfType(*, *).
+default !TypeFeaturing::featuringType(*, *).
+default !TypeFeaturing::owningFeatureOfType(*, *).
+default !Unioning::typeUnioned(*, *).
+default !Unioning::unioningType(*, *).
+default !Usage::definition(*, *).
+default !Usage::directedUsage(*, *).
+default !Usage::nestedAction(*, *).
+default !Usage::nestedAllocation(*, *).
+default !Usage::nestedAnalysisCase(*, *).
+default !Usage::nestedAttribute(*, *).
+default !Usage::nestedCalculation(*, *).
+default !Usage::nestedCase(*, *).
+default !Usage::nestedConcern(*, *).
+default !Usage::nestedConnection(*, *).
+default !Usage::nestedConstraint(*, *).
+default !Usage::nestedEnumeration(*, *).
+default !Usage::nestedFlow(*, *).
+default !Usage::nestedInterface(*, *).
+default !Usage::nestedItem(*, *).
+default !Usage::nestedMetadata(*, *).
+default !Usage::nestedOccurrence(*, *).
+default !Usage::nestedPart(*, *).
+default !Usage::nestedPort(*, *).
+default !Usage::nestedReference(*, *).
+default !Usage::nestedRendering(*, *).
+default !Usage::nestedRequirement(*, *).
+default !Usage::nestedState(*, *).
+default !Usage::nestedTransition(*, *).
+default !Usage::nestedUsage(*, *).
+default !Usage::nestedUseCase(*, *).
+default !Usage::nestedVerificationCase(*, *).
+default !Usage::nestedView(*, *).
+default !Usage::nestedViewpoint(*, *).
+default !Usage::owningDefinition(*, *).
+default !Usage::owningUsage(*, *).
+default !Usage::usage(*, *).
+default !Usage::variant(*, *).
+default !Usage::variantMembership(*, *).
+default !UseCaseDefinition::includedUseCase(*, *).
+default !UseCaseUsage::includedUseCase(*, *).
+default !UseCaseUsage::useCaseDefinition(*, *).
+default !VariantMembership::ownedVariantUsage(*, *).
+default !VerificationCaseDefinition::verifiedRequirement(*, *).
+default !VerificationCaseUsage::verificationCaseDefinition(*, *).
+default !VerificationCaseUsage::verifiedRequirement(*, *).
+default !ViewDefinition::satisfiedViewpoint(*, *).
+default !ViewDefinition::view(*, *).
+default !ViewDefinition::viewCondition(*, *).
+default !ViewDefinition::viewRendering(*, *).
+default !ViewRenderingMembership::ownedRendering(*, *).
+default !ViewRenderingMembership::referencedRendering(*, *).
+default !ViewUsage::exposedElement(*, *).
+default !ViewUsage::satisfiedViewpoint(*, *).
+default !ViewUsage::viewCondition(*, *).
+default !ViewUsage::viewDefinition(*, *).
+default !ViewUsage::viewRendering(*, *).
+default !ViewpointDefinition::viewpointStakeholder(*, *).
+default !ViewpointUsage::viewpointDefinition(*, *).
+default !ViewpointUsage::viewpointStakeholder(*, *).
+default !WhileLoopActionUsage::untilArgument(*, *).
+default !WhileLoopActionUsage::whileArgument(*, *).

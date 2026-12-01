@@ -65,7 +65,7 @@ async function collectLibraryFiles(dir: string): Promise<URI[]> {
     return collected;
 }
 
-function checkInputs(fileNames: string[], stdlibPath: string): void {
+export function checkInputs(fileNames: string[], stdlibPath: string): void {
     for (const fileName of fileNames) {
         if (!SysMLExtensions.some((ext) => fileName.endsWith(ext))) {
             console.error(
@@ -86,7 +86,7 @@ function checkInputs(fileNames: string[], stdlibPath: string): void {
     }
 }
 
-async function loadStandardLibrary(stdlibPath: string): Promise<SysMLSharedServices> {
+export async function loadStandardLibrary(stdlibPath: string): Promise<SysMLSharedServices> {
     const services = createSysMLServices(SysMLNodeFileSystem, {
         standardLibraryPath: stdlibPath,
         standardLibrary: true,
@@ -112,9 +112,8 @@ async function loadStandardLibrary(stdlibPath: string): Promise<SysMLSharedServi
     return services;
 }
 
-async function buildWorkspace(
+export async function buildWorkspace(
     services: SysMLSharedServices,
-    directory: string,
     fileNames: string[]
 ): Promise<(ast.Namespace | undefined)[]> {
     const documents = services.workspace.LangiumDocuments;
@@ -133,9 +132,16 @@ async function buildWorkspace(
     index.invalidate(previous);
 
     const modelPaths = fileNames.map((fileName) => path.resolve(fileName));
-    const workspaceUris = (await collectLibraryFiles(directory)).filter(
-        (uri) => !modelPaths.includes(uri.fsPath)
+    const directories = Array.from(
+        new Set(
+            modelPaths.map((modelPath) => {
+                return path.dirname(modelPath);
+            })
+        )
     );
+    const workspaceUris = (await Promise.all(directories.map(collectLibraryFiles)))
+        .flat()
+        .filter((uri) => !modelPaths.includes(uri.fsPath));
     if (workspaceUris.length > 0) {
         const workspaceDocs = await Promise.all(
             workspaceUris.map((uri) => documents.getOrCreateDocument(uri))
@@ -194,14 +200,12 @@ async function loadModel(fileName: string, stdlibArgument: string): Promise<Load
     const stdlibPath = path.resolve(stdlibArgument);
     checkInputs([fileName], stdlibPath);
     const services = await loadStandardLibrary(stdlibPath);
-    const [rootNode] = await buildWorkspace(services, path.dirname(path.resolve(fileName)), [
-        fileName,
-    ]);
+    const [rootNode] = await buildWorkspace(services, [fileName]);
     if (!rootNode) process.exit(1);
     return { model: rootNode, shared: services };
 }
 
-async function writeOutput(outputFile: string, content: string): Promise<void> {
+export async function writeOutput(outputFile: string, content: string): Promise<void> {
     await fsp.mkdir(path.dirname(outputFile), { recursive: true });
     await fsp.writeFile(outputFile, content);
 }
@@ -246,10 +250,9 @@ async function compileModels(stdlibArgument: string, models: [string, string][])
     }
 
     let failed = false;
-    for (const [directory, members] of workspaces) {
+    for (const members of workspaces.values()) {
         const rootNodes = await buildWorkspace(
             services,
-            directory,
             members.map(([fileName]) => fileName)
         );
         for (const [modelIndex, [fileName, outputFile]] of members.entries()) {

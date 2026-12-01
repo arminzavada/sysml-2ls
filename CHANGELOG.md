@@ -124,6 +124,7 @@
 - See [docs/maintenance/](docs/maintenance/) for the upgrade notes from the
   2026-03 cycle, including the per-phase result docs.
 - Added the CLI command `trace`, which turns a Semantifyr `trace.json` into a SysML v2 trace model of the verified system, resolving each traced instance through the inverse of the Semantifyr mapper's stable names.
+- Added the CLI command `check-patterns`, a TypeScript port of the [SysML v2 Validator](https://github.com/ftsrg/sysmlv2-validator): it maps the resolved model onto the validator's Refinery metamodel, checks the validator's patterns with Refinery's command line, and prints the findings as JSON, each element located in the source.
 
 ## 0.9.1 (upstream final)
 

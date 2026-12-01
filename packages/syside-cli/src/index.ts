@@ -25,6 +25,7 @@ import {
     traceAction,
     validateAction,
 } from "./semantifyr-util.js";
+import { checkPatternsAction } from "./refinery-util.js";
 
 const program = new Command();
 
@@ -103,6 +104,35 @@ program
     .argument("<standard library path>", `The path to the standard library root directory`)
     .description("Validate a SysML file without translating it")
     .action(validateAction);
+
+program
+    .command("check-patterns")
+    .argument("<standard library path>", `The path to the standard library root directory`)
+    .argument(
+        "<model files...>",
+        `The files to check, in the workspace of their directories. possible file extensions: ${SysMLExtensions.join(", ")}`
+    )
+    .addOption(
+        new Option(
+            "-r, --refinery <executable>",
+            "Refinery's command line, refinery-generator-cli"
+        ).env("REFINERY_CLI")
+    )
+    .addOption(
+        new Option(
+            "-p, --pattern <name>",
+            "A validation pattern file to check, by name with or without its extension; repeat it for several"
+        )
+            .argParser((name: string, names: string[]) => {
+                return [...names, name];
+            })
+            .default([], "every one")
+    )
+    .option("-o, --output <file>", "Output file path (default: standard output)")
+    .description(
+        "Check the SysML v2 Validator's patterns on SysML models with Refinery and print the findings as JSON"
+    )
+    .action(checkPatternsAction);
 
 program.parseAsync(process.argv).catch((err) => {
     console.error(err);

@@ -28,6 +28,7 @@
         "build": "pnpm check && pnpm assemble && pnpm bundle",
         "build:watch": "pnpm -r --parallel build:watch",
         "test": "vitest run",
+        "test:refinery": "vitest run --config vitest.refinery.config.ts",
         "vscode:package": "pnpm -F syside-languageserver assemble && pnpm -F syside-languageclient assemble && pnpm --dir packages/syside-vscode vscode:package",
         "cli": "pnpm -F syside-languageserver assemble && pnpm -F syside-cli bundle",
         "clone-stdlib": "node ./scripts/clone-sysml-release.mjs"

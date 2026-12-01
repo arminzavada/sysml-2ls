@@ -1,0 +1,6 @@
+SysML v2 Validator
+Copyright Contributors to the SysML v2 Validator project
+
+The files in this directory are copied unchanged, at their original paths, from the SysML v2 Validator (https://github.com/ftsrg/sysmlv2-validator, commit 9fd637c47f7ce92673f7df86e944a1570538a9ad), developed at the Critical Systems Research Group (ftsrg) of the Budapest University of Technology and Economics by Ádám László Tóth and Levente Bajczi. They are licensed under the Apache License, Version 2.0, in LICENSE beside this file.
+
+refinery-mapping.ts and refinery-util.ts in the directory above port the validator's model_transformer.py, build_refinery_problem.py, validation_pattern_utils.py, check_with_refinery.py, and inconsistency_interpreter.py to TypeScript, changed to read the model sysml-2ls resolves in place of a SysML v2 API server and to run Refinery's command line in place of its Docker image.

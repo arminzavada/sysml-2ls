@@ -27,13 +27,14 @@ pnpm run vscode:package
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 cp packages/syside-cli/dist/cli.cjs packages/syside-cli/dist/LICENSE "$staging/"
+cp -R packages/syside-cli/dist/sysmlv2-validator "$staging/"
 cp -R SysML-v2-Release/sysml.library "$staging/"
 find "$staging/sysml.library" -type f ! -name '*.sysml' ! -name '*.kerml' -delete
 find "$staging/sysml.library" -type d -empty -delete
 cp SysML-v2-Release/LICENSE "$staging/sysml.library/LICENSE.EPLv2"
 
 tar --sort=name --owner=0 --group=0 --numeric-owner --mode=go-w --mtime="@$(git log -1 --format=%ct)" \
-    -C "$staging" -cf - cli.cjs LICENSE sysml.library | gzip -n > "$output/syside-cli-$version.tar.gz"
+    -C "$staging" -cf - cli.cjs LICENSE sysml.library sysmlv2-validator | gzip -n > "$output/syside-cli-$version.tar.gz"
 cp packages/syside-vscode/*.vsix "$output/syside-vscode-$version.vsix"
 
 cd "$output"

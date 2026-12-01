@@ -94,7 +94,7 @@ the resulting `.vsix` manually (`code --install-extension <file>.vsix`) or
 run the extension from the source tree using the launch configurations in
 [.vscode/](.vscode/).
 
-Pushing a `v<version>` tag, with `<version>` equal to the version in `packages/syside-cli/package.json` and `packages/syside-vscode/package.json`, makes the release workflow build `syside-cli-<version>.tar.gz` (the CLI and the standard library), `syside-vscode-<version>.vsix` and `SHA256SUMS` with `scripts/release.sh` and attach them to a GitHub release.
+Pushing a `v<version>` tag, with `<version>` equal to the version in `packages/syside-cli/package.json` and `packages/syside-vscode/package.json`, makes the release workflow build `syside-cli-<version>.tar.gz` (the CLI, the SysML v2 Validator files it reads, and the standard library), `syside-vscode-<version>.vsix` and `SHA256SUMS` with `scripts/release.sh` and attach them to a GitHub release.
 
 ## Repository layout
 
@@ -129,6 +129,8 @@ under EPL v2.0 by its original authors at
 [Systems-Modeling/SysML-v2-Release](https://github.com/Systems-Modeling/SysML-v2-Release).
 When packaged into a `.vsix`, the relevant portions of that library are
 bundled alongside the extension under the same EPL v2.0 terms.
+
+The files in `packages/syside-cli/src/sysmlv2-validator/` are copied from the [SysML v2 Validator](https://github.com/ftsrg/sysmlv2-validator) and distributed under the Apache License 2.0; see the `NOTICE` and `LICENSE` beside them.
 
 SysML is a trademark of the Object Management Group (OMG).
 
