@@ -116,6 +116,15 @@ function object(fields: Record<string, Check>, optional: readonly string[] = [])
     };
 }
 
+function record(value: Check): Check {
+    return (candidate, location) => {
+        object({})(candidate, location);
+        for (const [key, member] of Object.entries(candidate as Record<string, unknown>)) {
+            value(member, `${location}["${key}"]`);
+        }
+    };
+}
+
 function array(element: Check): Check {
     return (value, location) => {
         if (!Array.isArray(value)) {
@@ -158,12 +167,21 @@ const checks: Record<"report" | "nameMap", Check> = {
         },
         ["trace"]
     ),
-    nameMap: object({
-        modelHash: string,
-        package: string,
-        tick: object({ value: string, unit: string }),
-        entries: array(object({ sysml: string, oxsts: string, type: string }, ["type"])),
-    }),
+    nameMap: object(
+        {
+            modelHash: string,
+            package: string,
+            tick: object({ value: string, unit: string }),
+            entries: array(
+                object({ sysml: string, oxsts: string, type: string, document: string }, [
+                    "type",
+                    "document",
+                ])
+            ),
+            documents: record(string),
+        },
+        ["documents"]
+    ),
 };
 
 const verdicts: Record<string, "pass" | "fail"> = {

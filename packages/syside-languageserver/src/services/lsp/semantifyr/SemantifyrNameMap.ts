@@ -7,6 +7,7 @@ export interface SemantifyrNameEntry {
     sysml: string;
     oxsts: string;
     type?: string;
+    document?: string;
 }
 
 export interface SemantifyrNameMap {
@@ -14,6 +15,7 @@ export interface SemantifyrNameMap {
     package: string;
     tick: SemantifyrTick;
     entries: SemantifyrNameEntry[];
+    documents?: Record<string, string>;
 }
 
 const offset = 0xcbf29ce484222325n;

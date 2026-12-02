@@ -28,12 +28,16 @@ function warned(construct: SemantifyrConstruct): SemantifyrConstruct {
 }
 
 export const SemantifyrConstructs = {
-    package: planned(
+    package: conformant(
         "Package",
-        "Semantifyr requires the model's elements at the top level of the file"
+        "walked into, its elements translated where a check reaches them"
+    ),
+    unreached: conformant(
+        "Element no verification case of the file reaches through references: use cases, scenarios, trace links, requirements nobody verifies, definitions nobody checks",
+        "not translated, so nothing in it is refused; the file's top-level part, port, item and state definitions are always reached"
     ),
     import: conformant("Import", "names are resolved by SysIDE"),
-    alias: unsupported("Alias", "Semantifyr does not support aliases"),
+    alias: conformant("Alias", "a reference through it names its element"),
     annotation: conformant("Comment, documentation and metadata", "not translated"),
     builtinCalculation: extension(
         "The calculation definitions `isStateActive`, `mustAlways` and `eventually`",
@@ -118,8 +122,12 @@ export const SemantifyrConstructs = {
         "Semantifyr does not support this member of a part definition"
     ),
     connection: unsupported(
-        "Connection, interface and allocation usages",
-        "Semantifyr does not support connections, interfaces and allocations"
+        "Connection and interface usages",
+        "Semantifyr does not support connections and interfaces"
+    ),
+    partTraceLink: conformant(
+        "`satisfy`, `allocate` and dependencies in a part definition",
+        "not translated: trace links, which a check verifies rather than assumes"
     ),
     portDefinition: conformant("Port definition"),
     portItem: abstracted(
@@ -397,8 +405,13 @@ export const SemantifyrConstructs = {
         "checked when there is no `verify`"
     ),
     verify: conformant("`verify requirement { require constraint { ... } }`"),
-    verifyReference: conformant("`verify r;` of a top-level requirement usage"),
-    requirementUsage: conformant("Top-level requirement usage", "translated where it is verified"),
+    verifyReference: conformant(
+        "`verify r;` of a requirement usage at the top level or in a package, of any file"
+    ),
+    requirementUsage: conformant(
+        "Requirement usage at the top level or in a package",
+        "translated where it is verified"
+    ),
     requireSecond: planned(
         "Second `require constraint` of a requirement",
         "Semantifyr supports one required constraint per requirement"

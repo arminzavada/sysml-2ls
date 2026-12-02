@@ -1,7 +1,10 @@
 import { AstUtils, type AstNode } from "langium";
 import {
     isActionUsage,
+    isElementReference,
     isFeatureTyping,
+    isOwningMembership,
+    isPackage,
     isPartUsage,
     isSendActionUsage,
     isStateSubactionMembership,
@@ -24,6 +27,7 @@ import {
     transitionTarget,
 } from "./SemantifyrElementPath.js";
 import { hashModelText, type SemantifyrNameEntry } from "./SemantifyrNameMap.js";
+import { documentPath, reach } from "./SemantifyrReach.js";
 import {
     SemantifyrTraceError,
     type SemantifyrReportCall,
@@ -202,6 +206,8 @@ export class SemantifyrTraceGenerator {
     private readonly calls: Located[][];
     private readonly elapsed: Fraction[];
     private readonly doneSteps = new Map<StateInstance, number>();
+    private readonly roots = new Map<string, Namespace>();
+    private readonly imports = new Set<string>();
 
     constructor(
         private readonly model: Namespace,
@@ -214,13 +220,30 @@ export class SemantifyrTraceGenerator {
                 `${input.nameMap.modelHash} does not match the model's ${modelHash}, the model changed after it was translated`
             );
         }
+        for (const document of reach(model).documents.slice(1)) {
+            this.roots.set(documentPath(model, document), document.parseResult.value as Namespace);
+        }
+        for (const [path, hash] of Object.entries(input.nameMap.documents ?? {})) {
+            const root = this.roots.get(path);
+            const location = `names.json.documents["${path}"]`;
+            if (!root) {
+                throw new SemantifyrTraceError(location, `'${path}' is no file the model reaches`);
+            }
+            const documentHash = hashModelText(AstUtils.getDocument(root).textDocument.getText());
+            if (documentHash !== hash) {
+                throw new SemantifyrTraceError(
+                    location,
+                    `${hash} does not match the file's ${documentHash}, the file changed after the model was translated`
+                );
+            }
+        }
         for (const entry of input.nameMap.entries) {
             this.byOxsts.set(entry.oxsts, entry);
         }
         const caseEntry = input.nameMap.entries.find((entry) => {
             return (
                 `${input.nameMap.package}::${entry.oxsts}` === input.verificationCase &&
-                isVerificationCaseDefinition(resolveElementPath(model, entry.sysml))
+                isVerificationCaseDefinition(this.resolve(entry))
             );
         });
         if (!caseEntry) {
@@ -265,8 +288,13 @@ export class SemantifyrTraceGenerator {
         });
     }
 
+    private resolve(entry: SemantifyrNameEntry): Element | undefined {
+        const root = entry.document === undefined ? this.model : this.roots.get(entry.document);
+        return root ? resolveElementPath(root, entry.sysml.replace(/\[\d+\]$/, "")) : undefined;
+    }
+
     private element(entry: SemantifyrNameEntry, location = "names.json.entries"): Element {
-        const element = resolveElementPath(this.model, entry.sysml.replace(/\[\d+\]$/, ""));
+        const element = this.resolve(entry);
         if (!element) {
             throw new SemantifyrTraceError(
                 location,
@@ -523,7 +551,7 @@ export class SemantifyrTraceGenerator {
                 if (
                     owner &&
                     !owner.parent &&
-                    isLibraryFeature(target, "done", this.model) &&
+                    isLibraryFeature(target, "done", transition) &&
                     !this.doneSteps.has(owner)
                 ) {
                     this.doneSteps.set(owner, step);
@@ -641,7 +669,7 @@ export class SemantifyrTraceGenerator {
             "end"
         );
         const targetElement = transitionTarget(transition);
-        const isDone = isLibraryFeature(targetElement, "done", this.model);
+        const isDone = isLibraryFeature(targetElement, "done", transition);
         const target = isDone
             ? undefined
             : this.spanAt(this.instanceOf(targetElement, ownerState.part), step, "start");
@@ -818,10 +846,17 @@ export class SemantifyrTraceGenerator {
                 {
                     text: `package ${caseName}Trace`,
                     members: [
-                        "private import Occurrences::HappensJustBefore;",
-                        "private import Time::DurationOf;",
-                        `private import SI::${tick.unit};`,
-                        "private import VerificationCases::VerdictKind;",
+                        ...[
+                            "Occurrences::HappensJustBefore",
+                            "Time::DurationOf",
+                            `SI::${tick.unit}`,
+                            "VerificationCases::VerdictKind",
+                            ...[...this.imports].sort().filter((name) => {
+                                return name !== `SI::${tick.unit}`;
+                            }),
+                        ].map((name) => {
+                            return `private import ${name};`;
+                        }),
                         "",
                         witness,
                         "",
@@ -972,10 +1007,11 @@ export class SemantifyrTraceGenerator {
                 : `transition ${firing.name} [1]`;
         const members: Line[] = [`first ${this.occurrenceReference(firing.source, firing.owner)}`];
         if (transition.accepter) {
-            members.push(text(transition.accepter));
+            members.push(this.copied(transition.accepter));
         }
-        if (transition.guard) {
-            members.push(text(transition.guard));
+        // the firing of a named transition subsets it and so has its guard, which a copy would redefine and SysIDE refuses
+        if (transition.guard && transition.declaredName === undefined) {
+            members.push(this.copied(transition.guard));
         }
         if (firing.sends.length > 0) {
             members.push({ text: "do action", members: this.renderSends(firing.sends, 1) });
@@ -1035,13 +1071,37 @@ export class SemantifyrTraceGenerator {
         });
     }
 
-    private itemName(send: SendActionUsage): string {
+    // a package's member is visible in the model through the model's imports, which the trace does not have
+    private imported(element: Element | undefined, name: string | undefined): void {
+        if (
+            element &&
+            name &&
+            isOwningMembership(element.$container) &&
+            isPackage(element.$container.$container)
+        ) {
+            this.imports.add(`${element.$container.$container.$meta.qualifiedName}::${name}`);
+        }
+    }
+
+    private copied(node: AstNode): string {
+        for (const reference of AstUtils.streamAst(node).filter(isElementReference)) {
+            this.imported(reference.parts[0]?.ref, reference.parts[0]?.$refText);
+        }
+        return text(node);
+    }
+
+    private item(send: SendActionUsage): Element | undefined {
         const value = (send.payload?.target as { value?: { target?: Element } } | undefined)?.value
             ?.target;
-        return (value ? typeOf(value) : undefined)?.declaredName ?? "Item";
+        return value ? typeOf(value) : undefined;
+    }
+
+    private itemName(send: SendActionUsage): string {
+        return this.item(send)?.declaredName ?? "Item";
     }
 
     private sendText(send: SendActionUsage): string {
+        this.imported(this.item(send), this.itemName(send));
         return `send new ${this.itemName(send)}() via ${text(send.sender)}`;
     }
 }

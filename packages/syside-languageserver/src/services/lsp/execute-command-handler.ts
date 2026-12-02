@@ -527,7 +527,8 @@ export class SysMLExecuteCommandHandler extends AbstractExecuteCommandHandler {
         const mapping = mapSysMLNamespaceToSemantifyr(rootNode);
         if (mapping.oxsts === undefined) {
             const messages = mapping.diagnostics.map((diagnostic) => {
-                return `line ${diagnostic.range.start.line + 1}: ${diagnostic.message}`;
+                const file = diagnostic.uri === undefined ? "" : `${diagnostic.uri} `;
+                return `${file}line ${diagnostic.range.start.line + 1}: ${diagnostic.message}`;
             });
             this.connection.window.showErrorMessage(messages.join("; "));
             return;

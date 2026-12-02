@@ -33,14 +33,19 @@ import {
     semantifyrConstructTable,
     SysMLBuildOptions,
     SysMLSharedServices,
+    type SemantifyrDiagnostic,
 } from "syside-languageserver";
 import { SysMLNodeFileSystem } from "syside-languageserver/node.js";
 
-interface OutputOptions extends CommandOptions {
+interface WorkspaceOptions extends CommandOptions {
+    workspace?: string;
+}
+
+interface OutputOptions extends WorkspaceOptions {
     output?: string;
 }
 
-interface BatchOptions extends CommandOptions {
+interface BatchOptions extends WorkspaceOptions {
     outputDirectory?: string;
 }
 
@@ -65,7 +70,7 @@ async function collectLibraryFiles(dir: string): Promise<URI[]> {
     return collected;
 }
 
-function checkInputs(fileNames: string[], stdlibPath: string): void {
+function checkInputs(fileNames: string[], stdlibPath: string, workspace?: string): void {
     for (const fileName of fileNames) {
         if (!SysMLExtensions.some((ext) => fileName.endsWith(ext))) {
             console.error(
@@ -84,6 +89,17 @@ function checkInputs(fileNames: string[], stdlibPath: string): void {
         console.error(chalk.red(`Standard library path ${stdlibPath} doesn't exist.`));
         process.exit(1);
     }
+    if (
+        workspace !== undefined &&
+        !fs.statSync(workspace, { throwIfNoEntry: false })?.isDirectory()
+    ) {
+        console.error(chalk.red(`Workspace ${workspace} is no directory.`));
+        process.exit(1);
+    }
+}
+
+function workspaceOf(fileName: string, workspace: string | undefined): string {
+    return path.resolve(workspace ?? path.dirname(fileName));
 }
 
 async function loadStandardLibrary(stdlibPath: string): Promise<SysMLSharedServices> {
@@ -190,13 +206,15 @@ interface LoadedModel {
     shared: SysMLSharedServices;
 }
 
-async function loadModel(fileName: string, stdlibArgument: string): Promise<LoadedModel> {
+async function loadModel(
+    fileName: string,
+    stdlibArgument: string,
+    workspace: string | undefined
+): Promise<LoadedModel> {
     const stdlibPath = path.resolve(stdlibArgument);
-    checkInputs([fileName], stdlibPath);
+    checkInputs([fileName], stdlibPath, workspace);
     const services = await loadStandardLibrary(stdlibPath);
-    const [rootNode] = await buildWorkspace(services, path.dirname(path.resolve(fileName)), [
-        fileName,
-    ]);
+    const [rootNode] = await buildWorkspace(services, workspaceOf(fileName, workspace), [fileName]);
     if (!rootNode) process.exit(1);
     return { model: rootNode, shared: services };
 }
@@ -213,12 +231,13 @@ export function nameMapPath(outputFile: string): string {
     );
 }
 
-function printDiagnostics(fileName: string, diagnostics: Diagnostic[]): void {
+function printDiagnostics(fileName: string, diagnostics: SemantifyrDiagnostic[]): void {
     for (const diagnostic of diagnostics) {
         const kind = diagnostic.severity === 1 ? "error" : "warning";
+        const file = diagnostic.uri === undefined ? fileName : URI.parse(diagnostic.uri).fsPath;
         console.error(
             (diagnostic.severity === 1 ? chalk.red : chalk.yellow)(
-                `${fileName}:${diagnostic.range.start.line + 1}:${diagnostic.range.start.character + 1}: ${kind}: ${diagnostic.message}`
+                `${file}:${diagnostic.range.start.line + 1}:${diagnostic.range.start.character + 1}: ${kind}: ${diagnostic.message}`
             )
         );
     }
@@ -231,17 +250,22 @@ export function defaultOutput(fileName: string): string {
     );
 }
 
-async function compileModels(stdlibArgument: string, models: [string, string][]): Promise<void> {
+async function compileModels(
+    stdlibArgument: string,
+    models: [string, string][],
+    workspace: string | undefined
+): Promise<void> {
     const stdlibPath = path.resolve(stdlibArgument);
     checkInputs(
         models.map(([fileName]) => fileName),
-        stdlibPath
+        stdlibPath,
+        workspace
     );
     const services = await loadStandardLibrary(stdlibPath);
 
     const workspaces = new Map<string, [string, string][]>();
     for (const model of models) {
-        const directory = path.dirname(path.resolve(model[0]));
+        const directory = workspaceOf(model[0], workspace);
         workspaces.set(directory, [...(workspaces.get(directory) ?? []), model]);
     }
 
@@ -281,7 +305,11 @@ export const compileAction = async (
     stdlibPath: string,
     options: OutputOptions
 ): Promise<void> => {
-    await compileModels(stdlibPath, [[fileName, options.output ?? defaultOutput(fileName)]]);
+    await compileModels(
+        stdlibPath,
+        [[fileName, options.output ?? defaultOutput(fileName)]],
+        options.workspace
+    );
 };
 
 export const compileBatchAction = async (
@@ -300,11 +328,15 @@ export const compileBatchAction = async (
         console.error(chalk.red("Two inputs would be compiled into the same output file."));
         process.exit(1);
     }
-    await compileModels(stdlibPath, models);
+    await compileModels(stdlibPath, models, options.workspace);
 };
 
-export const validateAction = async (fileName: string, stdlibPath: string): Promise<void> => {
-    await loadModel(fileName, stdlibPath);
+export const validateAction = async (
+    fileName: string,
+    stdlibPath: string,
+    options: WorkspaceOptions = {}
+): Promise<void> => {
+    await loadModel(fileName, stdlibPath, options.workspace);
     console.log(chalk.green(`Validated ${fileName}`));
 };
 
@@ -328,7 +360,7 @@ export const traceAction = async (
         report: await read(reportFile),
         nameMap: await read(nameMapFile),
     };
-    const { model, shared } = await loadModel(fileName, stdlibPath);
+    const { model, shared } = await loadModel(fileName, stdlibPath, options.workspace);
     const sysmlTrace = mapSemantifyrTraceToSysML(model, parameters);
 
     const outputFile = options.output ?? path.join(path.dirname(reportFile), "trace.sysml");

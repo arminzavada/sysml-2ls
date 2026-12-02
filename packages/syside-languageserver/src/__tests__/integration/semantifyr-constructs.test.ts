@@ -117,8 +117,13 @@ const errorCases: ErrorCase[] = [
 const cases: ConstructCase[] = [
     {
         construct: "package",
-        model: "package Wrapped;",
-        located: "package Wrapped;",
+        model: `package Wrapped {\n${checked("mustAlways(machine.count >= 0)")}\n}`,
+        emits: "class Machine : Part",
+    },
+    {
+        construct: "unreached",
+        model: `${machine("")}\npackage Elsewhere { part def Unchecked { action def Work; } use case def CrossStreet; }`,
+        emits: "class Machine : Part",
     },
     {
         construct: "import",
@@ -127,8 +132,8 @@ const cases: ConstructCase[] = [
     },
     {
         construct: "alias",
-        model: `${header}\nalias Other for Signal;`,
-        located: "alias Other for Signal;",
+        model: `${machine("")}\nalias Other for Feed;\npart def Plant { port feed : Other; }`,
+        emits: "contains feed: Feed subsets ports",
     },
     {
         construct: "annotation",
@@ -142,22 +147,22 @@ const cases: ConstructCase[] = [
     },
     {
         construct: "calculation",
-        model: `${machine("")}\ncalc def twice { in x : Integer; return : Integer; }`,
+        model: `${machine("", "transition first Idle if twice(count) > 0 then Idle;")}\ncalc def twice { in x : Integer; return : Integer; }`,
         located: "calc def twice { in x : Integer; return : Integer; }",
     },
     {
         construct: "topLevelUsage",
-        model: `${machine("")}\npart machine : Machine;`,
+        model: `${machine("")}\npart machine : Machine;\npart def Plant { part copy :> machine; }`,
         located: "part machine : Machine;",
     },
     {
         construct: "topLevelDefinition",
-        model: `${machine("")}\naction def Work;`,
+        model: `${machine("", "state Busy { entry action work : Work; }")}\naction def Work;`,
         located: "action def Work;",
     },
     {
         construct: "enumerationDefinition",
-        model: `${machine("")}\nenum def Colour { enum red; enum green; }`,
+        model: `${machine("attribute colour : Colour;")}\nenum def Colour { enum red; enum green; }`,
         located: "enum def Colour { enum red; enum green; }",
     },
     {
@@ -269,6 +274,11 @@ const cases: ConstructCase[] = [
         construct: "connection",
         model: `${machine("")}\npart def Plant { part a : Machine; part b : Machine; connect a.input to b.input; }`,
         located: "connect a.input to b.input;",
+    },
+    {
+        construct: "partTraceLink",
+        model: `${machine("satisfy positive by self; allocate input to count; dependency input to count;")}\nrequirement positive;`,
+        emits: "class Machine : Part",
     },
     {
         construct: "portDefinition",
