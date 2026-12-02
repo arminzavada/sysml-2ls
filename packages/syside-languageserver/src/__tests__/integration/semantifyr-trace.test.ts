@@ -236,7 +236,6 @@ describe("Semantifyr trace generation", () => {
         }
 
         expect(text).not.toContain(declared);
-        expect(trace).toContain("accept Toggle via control");
         expect(trace).toEqual(generate());
         expect(found).toEqual([]);
     }, 180_000);

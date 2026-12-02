@@ -93,7 +93,7 @@ export const SemantifyrConstructs = {
         "Semantifyr supports one typing per usage"
     ),
     usageSpecialization: unsupported(
-        "Part, attribute or state usage subsetting or redefining another feature, port usage subsetting another feature or redefining anything but one port of a supertype",
+        "Part, attribute, or state usage subsetting or redefining another feature, port usage subsetting another feature or redefining anything but one port of a supertype",
         "Semantifyr does not support subsetting or redefinition here"
     ),
     usageBody: unsupported(
