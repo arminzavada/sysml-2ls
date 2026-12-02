@@ -168,6 +168,50 @@ describe("the translation of a model spread over packages and files", () => {
         ]);
     });
 
+    it("translates the supertype of another file that a checked part definition specializes", async () => {
+        const file = path.join(
+            modelRoot,
+            "functional-analysis",
+            "CrossStreetBlockVerification.sysml"
+        );
+        const uri = URI.file(file);
+        const document = shared.workspace.LangiumDocumentFactory.fromString(
+            `package CrossStreetBlockVerification {
+                private import ScalarValues::Boolean;
+
+                part def CrossStreetBlock :> SignalSystem::SignalSystem {
+                    attribute observed : Boolean := false;
+                }
+
+                verification def CheckBlock {
+                    subject block : CrossStreetBlock;
+                    objective {
+                        require constraint { block.observed or not block.observed }
+                    }
+                }
+            }`,
+            uri
+        );
+        shared.workspace.LangiumDocuments.addDocument(document);
+        await shared.workspace.DocumentBuilder.build([document], <SysMLBuildOptions>{
+            validation: false,
+            standalone: false,
+        });
+        documents.push(document);
+        const { oxsts, nameMap, diagnostics } = translate(file);
+        documents.pop();
+        shared.workspace.LangiumDocuments.deleteDocument(uri);
+        shared.workspace.IndexManager.remove(uri);
+        const lines = oxsts?.split("\n").map((line) => {
+            return line.trim().replace(/ \{$/, "");
+        });
+
+        expect(diagnostics).toEqual([]);
+        expect(lines).toContain("class CrossStreetBlock : SignalSystem");
+        expect(lines).toContain("class SignalSystem : Part");
+        expect(Object.keys(nameMap!.documents!)).toContain("../definitions/SignalSystem.sysml");
+    });
+
     it("generates the trace of a check whose system lives in another file, which SysIDE validates", async () => {
         const report = JSON.parse(
             await fs.readFile(

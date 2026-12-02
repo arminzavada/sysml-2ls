@@ -203,6 +203,43 @@ describe("Semantifyr trace generation", () => {
         expect(found).toEqual([]);
     }, 180_000);
 
+    it("traces a part through the ports and the behaviour it inherits, in a trace SysIDE validates", async () => {
+        const declared = "part def TrafficLightController {";
+        const text = (
+            await fs.readFile(path.join(modelsRoot, "crossroads.sysml"), "utf-8")
+        ).replace(
+            declared,
+            "part def TrafficLightController :> TrafficLight;\n\npart def TrafficLight {"
+        );
+        const modelUri = URI.file(path.join(modelsRoot, "etc", "inherited.sysml"));
+        const traceUri = URI.file(path.join(modelsRoot, "etc", "inherited.trace.sysml"));
+        const model = shared.workspace.LangiumDocumentFactory.fromString(text, modelUri);
+        shared.workspace.LangiumDocuments.addDocument(model);
+        await shared.workspace.DocumentBuilder.build([model], <SysMLBuildOptions>{
+            validation: false,
+            standalone: false,
+        });
+        const trace = mapSemantifyrTraceToSysML(model.parseResult.value as Namespace, {
+            report: structuredClone(reference.report),
+            nameMap: mapSysMLNamespaceToSemantifyr(model.parseResult.value as Namespace).nameMap,
+        });
+        const document = shared.workspace.LangiumDocumentFactory.fromString(trace, traceUri);
+        shared.workspace.LangiumDocuments.addDocument(document);
+        await shared.workspace.DocumentBuilder.build([document], <SysMLBuildOptions>{
+            validation: true,
+            standalone: false,
+        });
+        const found = errors(document);
+        for (const uri of [modelUri, traceUri]) {
+            shared.workspace.LangiumDocuments.deleteDocument(uri);
+            shared.workspace.IndexManager.remove(uri);
+        }
+
+        expect(text).not.toContain(declared);
+        expect(trace).toEqual(generate());
+        expect(found).toEqual([]);
+    }, 180_000);
+
     it("takes the verdict from the report", () => {
         const report = { ...structuredClone(reference.report), result: { verdict: "Passed" } };
 

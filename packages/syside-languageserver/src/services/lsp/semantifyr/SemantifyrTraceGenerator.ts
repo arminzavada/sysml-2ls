@@ -321,6 +321,19 @@ export class SemantifyrTraceGenerator {
         });
     }
 
+    // a class and the classes it inherits from, which the class entries name as their types
+    private lineage(className: string): string[] {
+        const chain: string[] = [];
+        for (
+            let current: string | undefined = className;
+            current !== undefined && !chain.includes(current);
+            current = this.byOxsts.get(current)?.type
+        ) {
+            chain.push(current);
+        }
+        return chain;
+    }
+
     private buildPart(path: string, entry: SemantifyrNameEntry): PartInstance {
         const index = /\[(\d+)\]$/.exec(entry.sysml)?.[1];
         const part: PartInstance = {
@@ -329,10 +342,16 @@ export class SemantifyrTraceGenerator {
             index: index === undefined ? undefined : Number(index),
             children: [],
         };
-        const type = entry.type!;
-        for (const member of this.members(type)) {
+        // a redefinition takes the place of the member it redefines
+        const members = new Map<string, SemantifyrNameEntry>();
+        for (const scope of this.lineage(entry.type!).reverse()) {
+            for (const member of this.members(scope)) {
+                members.set(member.oxsts.slice(scope.length + 1), member);
+            }
+        }
+        for (const [name, member] of members) {
             const element = this.element(member);
-            const memberPath = `${path}.${member.oxsts.slice(type.length + 1)}`;
+            const memberPath = `${path}.${name}`;
             if (isPartUsage(element) && member.type !== undefined) {
                 part.children.push(this.buildPart(memberPath, member));
             } else if (isStateUsage(element) && !part.machine) {
@@ -407,7 +426,10 @@ export class SemantifyrTraceGenerator {
                 );
             }
             element = this.element(entry, location);
-            scopes = entry.type === undefined ? [entry.oxsts] : [entry.oxsts, entry.type];
+            scopes =
+                entry.type === undefined
+                    ? [entry.oxsts]
+                    : [entry.oxsts, ...this.lineage(entry.type)];
             prefixes.push(`${prefixes.at(-1)}.${segment}`);
         }
         return { element, prefixes };

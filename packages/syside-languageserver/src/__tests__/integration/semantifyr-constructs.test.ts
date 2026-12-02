@@ -171,9 +171,29 @@ const cases: ConstructCase[] = [
         emits: "class Machine : Part",
     },
     {
+        construct: "partSpecialization",
+        model: `
+${machine("")}
+part def Special :> Machine;
+`,
+        emits: "class Special : Machine",
+    },
+    {
+        construct: "partSpecializationSeveral",
+        model: `
+${machine("")}
+part def Plant;
+part def Special :> Machine, Plant;
+`,
+        located: "Plant",
+    },
+    {
         construct: "definitionSpecialization",
-        model: `${machine("")}\npart def Special :> Machine;`,
-        located: "Machine",
+        model: `
+${machine("")}
+port def Special :> Feed;
+`,
+        located: "Feed",
     },
     {
         construct: "partUsage",
@@ -306,6 +326,26 @@ const cases: ConstructCase[] = [
         emits: "contains input: Feed subsets ports",
     },
     {
+        construct: "portRedefinition",
+        model: `
+${machine("")}
+part def Special :> Machine {
+    port :>> input;
+}
+`,
+        emits: "redefine contains input: Feed",
+    },
+    {
+        construct: "portRedefinitionOther",
+        model: `
+${machine("")}
+part def Special :> Machine {
+    port :>> input : ~Feed;
+}
+`,
+        located: "port :>> input : ~Feed;",
+    },
+    {
         construct: "portConjugation",
         model: machine("port output : ~Feed;"),
         emits: "contains output: ConjugatedFeed subsets ports",
@@ -349,6 +389,36 @@ const cases: ConstructCase[] = [
         construct: "binding",
         model: `${machine("")}\npart def Plant { port feed : Feed; part machine : Machine; bind feed = machine.input; }`,
         emits: "refers feed: Feed subsets ports = machine.input",
+    },
+    {
+        construct: "bindingInherited",
+        model: `
+${machine("")}
+part def Plant {
+    port feed : Feed;
+    part machine : Machine;
+}
+part def Special :> Plant {
+    bind feed = machine.input;
+}
+`,
+        emits: "redefine refers feed: Feed = machine.input",
+    },
+    {
+        construct: "bindingRebound",
+        model: `
+${machine("")}
+part def Plant {
+    port feed : Feed;
+    part machine : Machine;
+    bind feed = machine.input;
+}
+part def Special :> Plant {
+    part other : Machine;
+    bind feed = other.input;
+}
+`,
+        located: "bind feed = other.input;",
     },
     {
         construct: "bindingOther",
@@ -977,6 +1047,73 @@ describe("the SysML constructs of the translation", () => {
             "initial2: start -> On",
         ]);
         expect((await translate(named)).oxsts).toEqual((await translate(shorthand)).oxsts);
+    });
+
+    it("reaches the ports, parts and attributes a part definition inherits as its own", async () => {
+        const model = `
+${header}
+part def Base {
+    port input : Feed;
+    port output : ~Feed;
+    attribute count : Integer := 0;
+}
+part def Machine :> Base {
+    exhibit state Behaviour {
+        entry; then Idle;
+        state Idle;
+        transition first Idle accept Signal via input do action {
+            assign count := count + 1;
+            send new Signal() via output;
+        } then Idle;
+    }
+}
+part def Plant {
+    part upstream : Machine;
+    part downstream : Machine;
+}
+part def Line :> Plant {
+    flow from upstream.output to downstream.input;
+}
+`;
+        const { oxsts, diagnostics } = await translate(model);
+        const lines = (oxsts ?? "").split("\n").map((line) => {
+            return line.trim().replace(/ \{$/, "");
+        });
+
+        expect(diagnostics).toEqual([]);
+        expect(lines).toEqual(
+            expect.arrayContaining([
+                "redefine refers viaPort: Port = input",
+                "redefine refers viaPort: Port = output",
+                "redefine refers attribute: Attribute = count",
+                "redefine refers source: Port = upstream.output",
+                "redefine refers target: Port = downstream.input",
+            ])
+        );
+    });
+
+    it("emits the exhibited states of a part definition and of its supertype as written", async () => {
+        const model = `
+${header}
+part def Base {
+    exhibit state Supervising;
+}
+part def Machine :> Base {
+    exhibit state Working;
+}
+`;
+        const { oxsts, diagnostics } = await translate(model);
+        const lines = (oxsts ?? "").split("\n").map((line) => {
+            return line.trim().replace(/ \{$/, "");
+        });
+
+        expect(diagnostics).toEqual([]);
+        expect(lines).toEqual(
+            expect.arrayContaining([
+                "contains Supervising: ExhibitedState subsets exhibitState",
+                "contains Working: ExhibitedState subsets exhibitState",
+            ])
+        );
     });
 
     it("skips a member other than a transition between the state usage and a transition without `first`", async () => {
