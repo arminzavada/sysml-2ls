@@ -1092,6 +1092,31 @@ part def Line :> Plant {
         );
     });
 
+    it("renames a part named children or parent, also in a part definition that specializes another", async () => {
+        const model = `
+part def Leaf;
+part def Base {
+    part parent : Leaf;
+}
+part def Special :> Base {
+    part children : Leaf;
+}
+`;
+        const { oxsts, diagnostics } = await translate(model);
+        const lines = (oxsts ?? "").split("\n").map((line) => {
+            return line.trim();
+        });
+
+        expect(diagnostics).toEqual([]);
+        expect(lines).toEqual(
+            expect.arrayContaining([
+                "contains parent_1: Leaf subsets parts",
+                "contains children_1: Leaf subsets parts",
+            ])
+        );
+        expect(lines.join("\n")).not.toMatch(/contains (parent|children):/);
+    });
+
     it("emits the exhibited states of a part definition and of its supertype as written", async () => {
         const model = `
 ${header}
