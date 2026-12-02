@@ -974,7 +974,8 @@ export class SemantifyrTraceGenerator {
         if (transition.accepter) {
             members.push(text(transition.accepter));
         }
-        if (transition.guard) {
+        // the firing of a named transition subsets it and so has its guard, which a copy would redefine and SysIDE refuses
+        if (transition.guard && transition.declaredName === undefined) {
             members.push(text(transition.guard));
         }
         if (firing.sends.length > 0) {

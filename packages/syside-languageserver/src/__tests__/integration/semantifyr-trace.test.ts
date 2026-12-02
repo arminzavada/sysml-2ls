@@ -8,7 +8,10 @@ import type { Diagnostic } from "vscode-languageserver";
 import type { SysMLSharedServices } from "../../services/services.js";
 import type { SysMLBuildOptions } from "../../services/shared/workspace/document-builder.js";
 import { setupServicesWithStdlib } from "./stdlib-fixture.js";
-import { mapSemantifyrTraceToSysML } from "../../services/lsp/semantifyr/SemantifyrMapper.js";
+import {
+    mapSemantifyrTraceToSysML,
+    mapSysMLNamespaceToSemantifyr,
+} from "../../services/lsp/semantifyr/SemantifyrMapper.js";
 import type {
     SemantifyrReport,
     SemantifyrReportTrace,
@@ -150,6 +153,55 @@ describe("Semantifyr trace generation", () => {
         expect(text).not.toContain(written);
         expect(trace).toEqual(generate());
     });
+
+    it("names the firing of a named, guarded transition after it, in a trace SysIDE validates", async () => {
+        const written = "transition first BothYellow accept after 1[s] do action {";
+        const text = (await fs.readFile(path.join(modelsRoot, "crossroads.sysml"), "utf-8"))
+            .replace(
+                "private import SI::s;",
+                "private import SI::s;\nprivate import ScalarValues::Integer;"
+            )
+            .replace(
+                "part def CentralController {",
+                "part def CentralController {\n    attribute cycles : Integer := 0;"
+            )
+            .replace(
+                written,
+                "transition toBothRed first BothYellow accept after 1[s] if cycles >= 0 do action {"
+            );
+        const modelUri = URI.file(path.join(modelsRoot, "etc", "guarded.sysml"));
+        const traceUri = URI.file(path.join(modelsRoot, "etc", "guarded.trace.sysml"));
+        const model = shared.workspace.LangiumDocumentFactory.fromString(text, modelUri);
+        shared.workspace.LangiumDocuments.addDocument(model);
+        await shared.workspace.DocumentBuilder.build([model], <SysMLBuildOptions>{
+            validation: false,
+            standalone: false,
+        });
+        const report = JSON.parse(
+            JSON.stringify(reference.report)
+                .replaceAll("Operating.transition1", "Operating.toBothRed")
+                .replaceAll("Operating.transition2", "Operating.transition1")
+        ) as SemantifyrReport;
+        const trace = mapSemantifyrTraceToSysML(model.parseResult.value as Namespace, {
+            report,
+            nameMap: mapSysMLNamespaceToSemantifyr(model.parseResult.value as Namespace).nameMap,
+        });
+        const document = shared.workspace.LangiumDocumentFactory.fromString(trace, traceUri);
+        shared.workspace.LangiumDocuments.addDocument(document);
+        await shared.workspace.DocumentBuilder.build([document], <SysMLBuildOptions>{
+            validation: true,
+            standalone: false,
+        });
+        const found = errors(document);
+        for (const uri of [modelUri, traceUri]) {
+            shared.workspace.LangiumDocuments.deleteDocument(uri);
+            shared.workspace.IndexManager.remove(uri);
+        }
+
+        expect(text).not.toContain(written);
+        expect(trace).toContain("transition toBothRed1 [1] :> toBothRed");
+        expect(found).toEqual([]);
+    }, 180_000);
 
     it("takes the verdict from the report", () => {
         const report = { ...structuredClone(reference.report), result: { verdict: "Passed" } };
