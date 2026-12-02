@@ -16,6 +16,16 @@ describe("the names the semantic library reserves", () => {
         expect(new NameScope(members).claim(name, "element")).toBe(`${name}_1`);
     });
 
+    it.each(["children", "parent"])("rename an element named %s", (name) => {
+        expect(new NameScope([]).claim(name, "element")).toBe(`${name}_1`);
+    });
+
+    it("rename a state named enclosingState", () => {
+        expect(new NameScope(stateMembers).claim("enclosingState", "state")).toBe(
+            "enclosingState_1"
+        );
+    });
+
     it("keep a class name the library no longer declares", () => {
         expect(
             new NameScope(libraryClasses).claim("ConstraintReferenceExpression", "element")

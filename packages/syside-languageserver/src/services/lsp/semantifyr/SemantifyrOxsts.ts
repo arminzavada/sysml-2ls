@@ -157,7 +157,7 @@ export const stateMembers = [
     "isActive",
     "isInnerStateActive",
     "outgoingTransitions",
-    "parent",
+    "enclosingState",
     "performOutgoing",
     "performing",
     "sendTimeSignals",
@@ -182,6 +182,8 @@ export const transitionMembers = [
     "to",
 ];
 
+export const anythingMembers = ["children", "parent"];
+
 export const compositeMembers = ["children"];
 
 export const requirementMembers = [
@@ -200,7 +202,7 @@ export class NameScope {
     private readonly used: Set<string>;
 
     constructor(reserved: readonly string[]) {
-        this.used = new Set([...keywords, ...reserved]);
+        this.used = new Set([...keywords, ...anythingMembers, ...reserved]);
     }
 
     claim(name: string | undefined, fallback: string): string {
