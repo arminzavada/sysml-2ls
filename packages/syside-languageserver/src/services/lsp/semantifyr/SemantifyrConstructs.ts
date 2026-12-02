@@ -207,9 +207,13 @@ export const SemantifyrConstructs = {
         "A part's plain `state`",
         "performed as the part's exhibited state, where SysML v2 performs only exhibited states"
     ),
-    exhibitStateSecond: planned(
-        "Second exhibited state of a part",
-        "Semantifyr supports one exhibited state per part"
+    exhibitStateSeveral: abstracted(
+        "Several exhibited states of a part",
+        "each a subsetter of the library's exhibited state, which the library refuses"
+    ),
+    partStateSecond: planned(
+        "A plain state of a part beside another state of it",
+        "Semantifyr supports one plain state, and only when the part exhibits no state"
     ),
     stateDefinition: conformant("State definition"),
     stateUsage: conformant("State usage in a state"),

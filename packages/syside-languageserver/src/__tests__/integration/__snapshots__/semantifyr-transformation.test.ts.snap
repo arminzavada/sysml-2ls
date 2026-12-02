@@ -100,7 +100,7 @@ class EngineStateMachine : Part {
         }
     }
     contains control: Control subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Off: State subsets states
         contains PoweringUp: State subsets states
         contains Startup: State subsets states
@@ -516,7 +516,7 @@ class ConjugatedEnvironmentPort : ConjugatedPort
 
 class AutonomousVehicle : Part {
     contains environment: EnvironmentPort subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains HumanMode: State subsets states
         contains AutonomousMode: ParallelState subsets states {
             contains AutonomousDriving: State subsets states {
@@ -1060,7 +1060,7 @@ class GroundStation : Part {
             redefine refers value: int = 0
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains Operation: State subsets states {
             redefine contains entryAction: SendItemAction {
@@ -1149,7 +1149,7 @@ class Spacecraft : Part {
             redefine refers value: int = 100
         }
     }
-    contains Behaviour: ExhibitedParallelState redefines exhibitState {
+    contains Behaviour: ExhibitedParallelState subsets exhibitState {
         contains Communication: State subsets states {
             contains WaitingPing: State subsets states
             contains Transmitting: ParallelState subsets states {
@@ -2222,7 +2222,7 @@ class CentralController : Part {
     contains control: ConjugatedCentralControl subsets ports
     contains controlA: CentralControl subsets ports
     contains controlB: CentralControl subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Operating: State subsets states {
             contains BothYellow: State subsets states
             contains BothRed: State subsets states
@@ -2373,7 +2373,7 @@ class CentralController : Part {
 class TrafficLightController : Part {
     contains control: ConjugatedCentralControl subsets ports
     contains lightControl: LightControl subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Normal: State subsets states {
             contains Yellow: State subsets states {
                 redefine contains entryAction: SendItemAction {
@@ -3101,7 +3101,7 @@ class AccessController : Part {
         }
     }
     contains accessPort: AccessPort subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Locked: State subsets states
         contains Checking: State subsets states
         contains Unlocked: State subsets states
@@ -3359,7 +3359,7 @@ class ConjugatedFeed : ConjugatedPort
 
 class Producer : Part {
     contains output: Feed subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains SentOldest: State subsets states
         contains SentMiddle: State subsets states
@@ -3403,7 +3403,7 @@ class Producer : Part {
 
 class Consumer : Part {
     contains input: ConjugatedFeed subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains FirstWait: State subsets states
         contains SecondWait: State subsets states
@@ -3599,7 +3599,7 @@ class ConjugatedBarrierCommands : ConjugatedPort
 class Track : Part {
     contains sensors: ConjugatedSensors subsets ports
     contains controller: TrackReports subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Free: State subsets states
         contains Approaching: State subsets states
         contains Near: State subsets states
@@ -3659,7 +3659,7 @@ class Controller : Part {
     contains trackA: ConjugatedTrackReports subsets ports
     contains trackB: ConjugatedTrackReports subsets ports
     contains barrier: BarrierCommands subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains TrainPresent: State subsets states
         contains initial1: Transition subsets transitions {
@@ -3727,7 +3727,7 @@ class Controller : Part {
 
 class Barrier : Part {
     contains controller: ConjugatedBarrierCommands subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Up: State subsets states
         contains Down: State subsets states
         contains initial1: Transition subsets transitions {
@@ -3901,7 +3901,7 @@ class Orion_Master_SM : Part {
             redefine refers value: bool = false
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Closed: State subsets states
         contains Connecting: State subsets states
         contains Connected: ParallelState subsets states {
@@ -4182,7 +4182,7 @@ class Orion_Slave_SM : Part {
     contains Send_StateMachine_Port: StateMachine_Interface_For_Orion subsets ports
     contains Process_StateMachine_Port: StateMachine_Interface_For_Orion subsets ports
     contains Handle_StateMachine_Port: StateMachine_Interface_For_Orion subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Closed: State subsets states
         contains Connecting: State subsets states
         contains Connected: ParallelState subsets states {
@@ -4648,7 +4648,7 @@ class PowerManager : Part {
         }
     }
     contains alertPort: AlertPort subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains On: State subsets states {
             redefine contains entryAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -4968,7 +4968,7 @@ class EntryActionModel : Part {
             redefine refers value: bool = false
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains S1: State subsets states {
             redefine contains entryAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -4993,7 +4993,7 @@ class ExitActionModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains S1: State subsets states {
             redefine contains exitAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -5027,7 +5027,7 @@ class TransitionDoActionModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains S1: State subsets states
         contains S2: State subsets states
         contains initial1: Transition subsets transitions {
@@ -5054,7 +5054,7 @@ class TransitionDoActionModel : Part {
 }
 
 class HierarchicalEntryModel : Part {
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             contains Inner: State subsets states
             contains initial1: Transition subsets transitions {
@@ -5076,7 +5076,7 @@ class HierarchicalExitModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             redefine contains exitAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -5120,7 +5120,7 @@ class TransitionPriorityModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             contains Inner: State subsets states
             contains InnerDone: State subsets states
@@ -5171,7 +5171,7 @@ class TransitionPriorityModel : Part {
 
 class ParallelRegionsModel : Part {
     contains input: PortFG subsets ports
-    contains Behaviour: ExhibitedParallelState redefines exhibitState {
+    contains Behaviour: ExhibitedParallelState subsets exhibitState {
         contains R1: State subsets states {
             contains A: State subsets states
             contains B: State subsets states
@@ -5208,7 +5208,7 @@ class ParallelRegionsModel : Part {
 }
 
 class TimeoutTransitionModel : Part {
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Waiting: State subsets states
         contains Done: State subsets states
         contains initial1: Transition subsets transitions {
@@ -5231,7 +5231,7 @@ class GuardedTransitionModel : Part {
             redefine refers value: int = 0
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Counting: State subsets states
         contains Done: State subsets states
         contains initial1: Transition subsets transitions {
@@ -5284,7 +5284,7 @@ class GuardedTransitionModel : Part {
 
 class SenderPartModel : Part {
     contains output: PortMOut subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains Sent: State subsets states
         contains initial1: Transition subsets transitions {
@@ -5311,7 +5311,7 @@ class ReceiverPartModel : Part {
         }
     }
     contains input: ConjugatedPortMOut subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains Got: State subsets states {
             redefine contains entryAction: CompositeAction {
@@ -5369,7 +5369,7 @@ class CrossHierarchyTransitionModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             redefine contains exitAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -5460,7 +5460,7 @@ class ExitActionOrderModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             redefine contains exitAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -5570,7 +5570,7 @@ class EntryActionOrderModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Source: State subsets states
         contains Target: State subsets states {
             redefine contains entryAction: CompositeAction {
@@ -5660,7 +5660,7 @@ class EntryActionOrderModel : Part {
 
 class ParallelStateExitModel : Part {
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             contains R1: State subsets states {
                 contains R1On: State subsets states
@@ -5695,7 +5695,7 @@ class ParallelStateExitModel : Part {
 
 class ParallelNestedInSequentialModel : Part {
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             contains Inner: ParallelState subsets states {
                 contains P1: State subsets states {
@@ -5740,7 +5740,7 @@ class SpontaneousTransitionModel : Part {
             redefine refers value: bool = false
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains S1: State subsets states
         contains S2: State subsets states
         contains initial1: Transition subsets transitions {
@@ -5773,7 +5773,7 @@ class GuardedSpontaneousTransitionModel : Part {
             redefine refers value: int = 0
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Incrementing: State subsets states
         contains Done: State subsets states
         contains initial1: Transition subsets transitions {
@@ -5831,7 +5831,7 @@ class ParallelStateRegionExitModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             redefine contains exitAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -5884,7 +5884,7 @@ class ParallelRegionExitActionModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             contains R1: State subsets states {
                 redefine contains exitAction: CompositeAction {
@@ -5968,7 +5968,7 @@ class ExhibitedStateEntryActionModel : Part {
             redefine refers value: bool = false
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         redefine contains entryAction: CompositeAction {
             contains assignment1: AssignmentAction subsets children {
                 redefine refers attribute: Attribute = entered
@@ -6001,7 +6001,7 @@ class ParallelExitOrderModel : Part {
         }
     }
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             redefine contains exitAction: CompositeAction {
                 contains assignment1: AssignmentAction subsets children {
@@ -6169,7 +6169,7 @@ class RegionEntryActionModel : Part {
             redefine refers value: bool = false
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             contains R1: State subsets states {
                 redefine contains entryAction: CompositeAction {
@@ -6203,7 +6203,7 @@ class RegionEntryActionModel : Part {
 
 class SharedItemModel : Part {
     contains input: PortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             contains R1: State subsets states {
                 contains A: State subsets states
@@ -6255,7 +6255,7 @@ class SharedItemModel : Part {
 
 class InitSenderModel : Part {
     contains output: PortMOut subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Sending: State subsets states {
             redefine contains entryAction: CompositeAction {
                 contains send1: SendItemAction subsets children {
@@ -6282,7 +6282,7 @@ class InitSendModel : Part {
 
 class LateReceiverModel : Part {
     contains input: ConjugatedPortMOut subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains Waiting: State subsets states
         contains Ready: State subsets states
@@ -6331,7 +6331,7 @@ class ExhibitedDoneModel : Part {
             redefine refers value: bool = false
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         redefine contains exitAction: CompositeAction {
             contains assignment1: AssignmentAction subsets children {
                 redefine refers attribute: Attribute = exited
@@ -6369,7 +6369,7 @@ class CrossRegionEntryModel : Part {
             redefine refers value: int = 0
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains Running: ParallelState subsets states {
             redefine contains entryAction: AssignmentAction {
@@ -6518,7 +6518,7 @@ class DerivedAttributeModel : Part {
             }
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Counting: State subsets states
         contains initial1: Transition subsets transitions {
             redefine refers from: StateNode = start
@@ -6564,7 +6564,7 @@ class UnvaluedAttributeModel : Part {
 
 class DoubleSenderModel : Part {
     contains output: PortEFOut subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains Sent: State subsets states {
             redefine contains entryAction: SendItemAction {
@@ -6591,7 +6591,7 @@ class DoubleSenderModel : Part {
 
 class SlotReceiverModel : Part {
     contains input: ConjugatedPortEFOut subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Waiting: State subsets states
         contains GotE: State subsets states
         contains GotF: State subsets states
@@ -8358,7 +8358,7 @@ class GroundStation : Part {
             redefine refers value: int = 0
         }
     }
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Idle: State subsets states
         contains Operation: State subsets states {
             redefine contains entryAction: SendItemAction {
@@ -8447,7 +8447,7 @@ class Spacecraft : Part {
             redefine refers value: int = 100
         }
     }
-    contains Behaviour: ExhibitedParallelState redefines exhibitState {
+    contains Behaviour: ExhibitedParallelState subsets exhibitState {
         contains Communication: State subsets states {
             contains WaitingPing: State subsets states
             contains Transmitting: ParallelState subsets states {
@@ -9512,7 +9512,7 @@ class TransitionPriorityTopDownModel : Part {
         }
     }
     contains input: VarPortE subsets ports
-    contains Behaviour: ExhibitedState redefines exhibitState {
+    contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             contains Inner: State subsets states
             contains InnerDone: State subsets states

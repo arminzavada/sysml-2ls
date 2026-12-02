@@ -388,27 +388,32 @@ const cases: ConstructCase[] = [
     {
         construct: "exhibitState",
         model: machine(""),
-        emits: "contains Behaviour: ExhibitedState redefines exhibitState",
+        emits: "contains Behaviour: ExhibitedState subsets exhibitState",
     },
     {
         construct: "exhibitStateReferenced",
         model: `${header}\npart def Machine { state behaviour { entry; then Idle; state Idle; } exhibit behaviour; }`,
-        emits: "contains behaviour: ExhibitedState redefines exhibitState",
+        emits: "contains behaviour: ExhibitedState subsets exhibitState",
     },
     {
         construct: "exhibitStateTyped",
         model: `${header}\nstate def Cycle { entry; then Idle; state Idle; }\npart def Machine { exhibit state behaviour : Cycle; }`,
-        emits: "contains behaviour: Cycle redefines exhibitState",
+        emits: "contains behaviour: Cycle subsets exhibitState",
     },
     {
         construct: "partState",
         model: `${header}\npart def Machine { state behaviour { entry; then Idle; state Idle; } }`,
-        emits: "contains behaviour: ExhibitedState redefines exhibitState",
+        emits: "contains behaviour: ExhibitedState subsets exhibitState",
     },
     {
-        construct: "exhibitStateSecond",
+        construct: "exhibitStateSeveral",
         model: `${header}\npart def Machine { exhibit state One; exhibit state Other; }`,
-        located: "exhibit state Other;",
+        emits: "contains Other: ExhibitedState subsets exhibitState",
+    },
+    {
+        construct: "partStateSecond",
+        model: `${header}\npart def Machine { exhibit state One; state Other; }`,
+        located: "state Other;",
     },
     {
         construct: "stateDefinition",
