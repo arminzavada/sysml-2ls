@@ -60,8 +60,16 @@ export const SemantifyrConstructs = {
         "Semantifyr does not support this definition"
     ),
     partDefinition: conformant("Part definition"),
+    partSpecialization: conformant(
+        "Part definition specializing one part definition, `part def B :> A`",
+        "B inherits A's ports, parts, attributes, flows, bindings, and exhibited states"
+    ),
+    partSpecializationSeveral: unsupported(
+        "Part definition specializing several part definitions",
+        "Semantifyr supports one supertype per part definition"
+    ),
     definitionSpecialization: unsupported(
-        "Specialization of a part, port, state or verification definition",
+        "Specialization of a port, state, or verification definition, or of a part definition by anything but a part definition of the model",
         "Semantifyr does not support specialization here"
     ),
     partUsage: abstracted(
@@ -85,7 +93,7 @@ export const SemantifyrConstructs = {
         "Semantifyr supports one typing per usage"
     ),
     usageSpecialization: unsupported(
-        "Part, port, attribute or state usage subsetting or redefining another feature",
+        "Part, attribute or state usage subsetting or redefining another feature, port usage subsetting another feature or redefining anything but one port of a supertype",
         "Semantifyr does not support subsetting or redefinition here"
     ),
     usageBody: unsupported(
@@ -143,6 +151,14 @@ export const SemantifyrConstructs = {
         "Semantifyr does not support this member of a port definition"
     ),
     portUsage: conformant("Port usage typed by a port definition"),
+    portRedefinition: conformant(
+        "Port usage `port :>> p;` or `port :>> p : P;` redefining a port of a supertype",
+        "replaces the inherited port"
+    ),
+    portRedefinitionOther: unsupported(
+        "Port redefinition changing the redefined port's definition, conjugation, or multiplicity",
+        "Semantifyr requires a port redefinition to keep the redefined port's definition, conjugation, and multiplicity"
+    ),
     portConjugation: deviating(
         "Conjugated port usage `~P`",
         "the conjugation is not read, so a send against the port's direction is admitted"
@@ -175,9 +191,17 @@ export const SemantifyrConstructs = {
         "Semantifyr requires a flow end to name a sub-part and its port"
     ),
     binding: conformant("Binding of the part's own port to a sub-part's port"),
+    bindingInherited: conformant(
+        "Binding of a port of a supertype to a sub-part's port",
+        "the inherited port is replaced by the sub-part's port"
+    ),
+    bindingRebound: unsupported(
+        "Binding or redefinition of a port a supertype binds",
+        "Semantifyr does not support binding again a port a supertype binds"
+    ),
     bindingOther: unsupported(
         "Other binding",
-        "Semantifyr supports only a binding of the part's own port to a sub-part's port"
+        "Semantifyr supports only a binding of the part's own or inherited port to a sub-part's port"
     ),
     attribute: conformant("Attribute typed by Integer or Boolean"),
     attributeRealOrEnumeration: planned(

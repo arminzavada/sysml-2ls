@@ -37,6 +37,7 @@ import {
     isPerformActionUsage,
     isPortDefinition,
     isPortUsage,
+    isRedefinition,
     isReferenceSubsetting,
     isRequirementConstraintMembership,
     isRequirementUsage,
@@ -45,6 +46,7 @@ import {
     isStateDefinition,
     isStateSubactionMembership,
     isStateUsage,
+    isSubclassification,
     isSubjectMembership,
     isSubsetting,
     isSuccessionAsUsage,
@@ -212,6 +214,24 @@ function hasFeatureSpecialization(type: Type): boolean {
     });
 }
 
+function generalOf(definition: Element): Element | undefined {
+    const subclassification = (definition as Type).heritage?.find(isSubclassification);
+    return subclassification ? referenced(subclassification.targetRef) : undefined;
+}
+
+// a definition and the definitions it specializes, the definition first
+function lineage(definition: Element | undefined): Element[] {
+    const chain: Element[] = [];
+    for (
+        let current = definition;
+        current && !chain.includes(current);
+        current = generalOf(current)
+    ) {
+        chain.push(current);
+    }
+    return chain;
+}
+
 function valueOf(feature: Element | undefined): Expression | undefined {
     return (feature as Feature | undefined)?.value?.target as Expression | undefined;
 }
@@ -269,6 +289,7 @@ export class SemantifyrModelMapper {
     private readonly classNames = new Map<Element, string>();
     private readonly conjugatedClassNames = new Map<Element, string>();
     private readonly globalItems = new Map<Element, string>();
+    private readonly boundPorts = new Map<Element, Element[]>();
     private readonly requirements = new Set<RequirementUsage>();
     private readonly parallelStates: StateUsage[] = [];
     private readonly unnamedTransitions = new Map<string, TransitionUsage>();
@@ -292,11 +313,19 @@ export class SemantifyrModelMapper {
                 this.declareDefinition(element);
             });
         }
+        // a part definition after those it specializes, so that it knows the names it inherits
+        const depth = (element: Element): number => {
+            return isPartDefinition(element) ? lineage(element).length : 1;
+        };
         // the cases last, so that the multiplicities of the parts they reference are known
         for (const element of [
-            ...this.members.filter((member) => {
-                return !isVerificationCaseDefinition(member);
-            }),
+            ...this.members
+                .filter((member) => {
+                    return !isVerificationCaseDefinition(member);
+                })
+                .sort((left, right) => {
+                    return depth(left) - depth(right);
+                }),
             ...this.members.filter(isVerificationCaseDefinition),
         ]) {
             this.guard(element, () => {
@@ -543,16 +572,24 @@ export class SemantifyrModelMapper {
     }
 
     private mapPartDefinition(part: PartDefinition): void {
-        this.refuseSpecialization(part);
+        const supertype = this.supertypeOf(part);
         const name = this.className(part);
+        const supertypeName = supertype ? this.className(supertype) : "Part";
+        const inherited = lineage(supertype).flatMap((definition) => {
+            return (
+                this.nodes.get(definition)?.children.map((child) => {
+                    return child.name;
+                }) ?? []
+            );
+        });
         const node = new OxstsNode(
             this.root,
             name,
-            () => `class ${name} : Part`,
-            partMembers,
+            () => `class ${name} : ${supertypeName}`,
+            [...partMembers, ...inherited],
             true
         );
-        this.declare(part, node);
+        this.declare(part, node, "", supertype ? supertypeName : undefined);
         const context: PartContext = { definition: part };
         const members = ownedElements(part);
         const rebound = new Map<Element, BindingConnectorAsUsage>();
@@ -577,6 +614,41 @@ export class SemantifyrModelMapper {
                 this.mapPartMember(context, node, member, rebound, performed);
             });
         }
+    }
+
+    // the one part definition of the model a part definition specializes
+    private supertypeOf(part: PartDefinition): PartDefinition | undefined {
+        const [first, ...rest] = part.heritage;
+        for (const extra of rest) {
+            this.report(
+                extra,
+                isSubclassification(extra)
+                    ? "partSpecializationSeveral"
+                    : "definitionSpecialization"
+            );
+        }
+        if (!first) {
+            return undefined;
+        }
+        const general = referenced(first.targetRef);
+        if (
+            !isSubclassification(first) ||
+            !isPartDefinition(general) ||
+            AstUtils.getDocument(general).isStandard ||
+            lineage(general).includes(part)
+        ) {
+            this.refuse(first, "definitionSpecialization");
+        }
+        if (rest.length > 0) {
+            throw new Refusal();
+        }
+        return general;
+    }
+
+    // a feature the part owns or inherits from the part definitions it specializes
+    private isPartFeature(feature: Element | undefined, definition: Element): boolean {
+        const owner = feature?.$container?.$container as Element | undefined;
+        return owner !== undefined && lineage(definition).includes(owner);
     }
 
     private performedStates(members: Element[]): Set<Element> {
@@ -631,13 +703,13 @@ export class SemantifyrModelMapper {
             this.refuse(member, "connection");
         }
         if (isBindingConnectorAsUsage(member)) {
-            return this.mapBinding(node, member);
+            return this.mapBinding(context, node, member);
         }
         if (isPortUsage(member)) {
             if (rebound.has(member)) {
                 return;
             }
-            return this.mapPortUsage(node, member);
+            return this.mapPortUsage(context, node, member);
         }
         if (isPartUsage(member)) {
             return this.mapPartUsage(node, member);
@@ -696,10 +768,83 @@ export class SemantifyrModelMapper {
         }
     }
 
-    private mapPortUsage(parent: OxstsNode, port: PortUsage): void {
+    private mapPortUsage(context: PartContext, parent: OxstsNode, port: PortUsage): void {
+        const redefined = this.redefinedPort(context, port);
+        if (redefined) {
+            const { name, type } = this.redefinition(context, port, redefined);
+            this.declare(
+                port,
+                new OxstsNode(parent, name, () => `redefine contains ${name}: ${type}`),
+                "",
+                type
+            );
+            return;
+        }
         this.checkUsage(port);
         const type = this.portType(port);
         this.mapCountedUsage(parent, port, type, "ports", "port");
+    }
+
+    // the port of a supertype that `port :>> p` redefines
+    private redefinedPort(context: PartContext, port: PortUsage): PortUsage | undefined {
+        const redefinitions = port.heritage.filter(isRedefinition);
+        if (redefinitions.length === 0) {
+            return undefined;
+        }
+        const redefined = referenced(redefinitions[0].targetRef);
+        if (
+            redefinitions.length > 1 ||
+            port.heritage.some((relationship) => {
+                return isSubsetting(relationship) && !isRedefinition(relationship);
+            }) ||
+            !isPortUsage(redefined) ||
+            redefined.$container?.$container === context.definition ||
+            !this.isPartFeature(redefined, context.definition)
+        ) {
+            this.refuse(port, "usageSpecialization");
+        }
+        return redefined;
+    }
+
+    // the name and the type a redefinition keeps from the inherited port
+    private redefinition(
+        context: PartContext,
+        port: PortUsage,
+        redefined: PortUsage
+    ): { name: string; type: string } {
+        const body = ownedElements(port).filter((member) => {
+            return !isAnnotation(member) && member !== port.multiplicity?.target;
+        });
+        if (body.length > 0) {
+            this.refuse(body[0], "usageBody");
+        }
+        this.refuseRebinding(context, port, redefined);
+        if (this.multiple.has(redefined) || this.absent.has(redefined)) {
+            this.refuse(port, "portRedefinitionOther");
+        }
+        if (multiplicityOf(port).kind !== "one") {
+            this.refuse(port.multiplicity ?? port, "portRedefinitionOther");
+        }
+        const inherited = this.nodes.get(redefined);
+        if (!inherited) {
+            throw new Refusal();
+        }
+        const type = this.portType(redefined);
+        if (port.heritage.some(isFeatureTyping) && this.portType(port) !== type) {
+            this.refuse(port, "portRedefinitionOther");
+        }
+        return { name: inherited.name, type };
+    }
+
+    private refuseRebinding(context: PartContext, at: AstNode, port: Element): void {
+        const supertypes = lineage(context.definition).slice(1);
+        if (
+            supertypes.some((supertype) => {
+                return this.boundPorts.get(supertype)?.includes(port);
+            })
+        ) {
+            this.refuse(at, "bindingRebound");
+        }
     }
 
     private mapPartUsage(parent: OxstsNode, part: PartUsage): void {
@@ -791,17 +936,52 @@ export class SemantifyrModelMapper {
         });
     }
 
-    private mapBinding(parent: OxstsNode, binding: BindingConnectorAsUsage): void {
+    private mapBinding(
+        context: PartContext,
+        parent: OxstsNode,
+        binding: BindingConnectorAsUsage
+    ): void {
         const [source, target] = this.bindingEnds(binding);
         const port = source?.[0];
         if (
             source?.length !== 1 ||
             !isPortUsage(port) ||
+            !this.isPartFeature(port, context.definition) ||
             target?.length !== 2 ||
             !isPartUsage(target[0]) ||
             !isPortUsage(target[1])
         ) {
             this.refuse(binding, "bindingOther");
+        }
+        const part = this.nodeOf(target[0], binding);
+        const targetPort = this.nodeOf(target[1], binding);
+        const value = (): string => {
+            return `${part().name}.${targetPort().name}`;
+        };
+        const bound = this.boundPorts.get(context.definition) ?? [];
+        this.boundPorts.set(context.definition, [...bound, port]);
+        if (port.$container?.$container !== context.definition) {
+            this.refuseRebinding(context, binding, port);
+            this.nodeOf(port, binding);
+            const inherited = this.nodes.get(port);
+            if (!inherited) {
+                throw new Refusal();
+            }
+            const type = this.portType(port);
+            const node = new OxstsNode(parent, inherited.name, () => {
+                return `redefine refers ${inherited.name}: ${type} = ${value()}`;
+            });
+            this.declare(binding, node, "", type);
+            return;
+        }
+        const redefined = this.redefinedPort(context, port);
+        if (redefined) {
+            const { name, type } = this.redefinition(context, port, redefined);
+            const node = new OxstsNode(parent, name, () => {
+                return `redefine refers ${name}: ${type} = ${value()}`;
+            });
+            this.declare(port, node, "", type);
+            return;
         }
         this.checkUsage(port);
         const type = this.portType(port);
@@ -809,10 +989,8 @@ export class SemantifyrModelMapper {
             this.refuse(port, "multipleReference");
         }
         const name = parent.scope.claim(port.declaredName, "port");
-        const part = this.nodeOf(target[0], binding);
-        const targetPort = this.nodeOf(target[1], binding);
         const node = new OxstsNode(parent, name, () => {
-            return `refers ${name}: ${type} subsets ports = ${part().name}.${targetPort().name}`;
+            return `refers ${name}: ${type} subsets ports = ${value()}`;
         });
         this.declare(port, node, "", type);
     }
@@ -843,7 +1021,7 @@ export class SemantifyrModelMapper {
         const source = this.flowEnd(flow, 0);
         const target = this.flowEnd(flow, 1);
         for (const [part] of [source, target]) {
-            if (part.$container?.$container !== context.definition) {
+            if (!this.isPartFeature(part, context.definition)) {
                 this.refuse(flow, "flowEnd");
             }
         }
@@ -1221,7 +1399,7 @@ export class SemantifyrModelMapper {
         at: AstNode,
         feature: Element | undefined
     ): () => OxstsNode {
-        if (!isPortUsage(feature) || feature.$container?.$container !== context.definition) {
+        if (!isPortUsage(feature) || !this.isPartFeature(feature, context.definition)) {
             this.refuse(at, "viaOther");
         }
         return this.nodeOf(feature, at);
@@ -1373,7 +1551,7 @@ export class SemantifyrModelMapper {
             if (parts.length > 1 && isAttributeUsage(target)) {
                 this.refuse(action.targetMember, "referenceOtherPart");
             }
-            if (!isAttributeUsage(target) || target.$container?.$container !== context.definition) {
+            if (!isAttributeUsage(target) || !this.isPartFeature(target, context.definition)) {
                 this.refuse(
                     action.targetMember ?? action,
                     isAttributeUsage(target) ? "referenceOtherPart" : "assignmentTarget"
@@ -1675,7 +1853,7 @@ export class SemantifyrModelMapper {
         if (
             context.kind === "part" &&
             chain.length === 1 &&
-            target.$container?.$container !== context.definition
+            !this.isPartFeature(target, context.definition)
         ) {
             this.refuse(expression, "referenceOtherPart");
         }
