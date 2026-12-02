@@ -202,7 +202,7 @@ export class NameScope {
     private readonly used: Set<string>;
 
     constructor(reserved: readonly string[]) {
-        this.used = new Set([...keywords, ...anythingMembers, ...reserved]);
+        this.used = new Set([...keywords, ...reserved]);
     }
 
     claim(name: string | undefined, fallback: string): string {
@@ -231,7 +231,7 @@ export class OxstsNode {
         reserved: readonly string[] = [],
         readonly isClass = false
     ) {
-        this.scope = new NameScope(reserved);
+        this.scope = new NameScope(parent ? [...anythingMembers, ...reserved] : reserved);
         parent?.children.push(this);
     }
 
