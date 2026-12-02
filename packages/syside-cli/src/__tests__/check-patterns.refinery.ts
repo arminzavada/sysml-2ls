@@ -1,5 +1,7 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import fs from "node:fs";
+import fsp from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { SysMLSharedServices } from "syside-languageserver";
@@ -92,10 +94,70 @@ describe("check-patterns with Refinery on the validator's example models", () =>
             const [root] = roots;
             if (!root) throw new Error(`${model} does not validate`);
 
-            const report = await checkPatterns([root], await readValidator([pattern]), refinery);
+            const report = await checkPatterns(
+                [root],
+                await readValidator([pattern], []),
+                refinery
+            );
 
             expect(report.findings.map(summary)).toEqual(expected);
         },
         300_000
     );
+
+    describe("with a pattern file of one's own", () => {
+        let directory: string;
+
+        beforeAll(async () => {
+            directory = await fsp.mkdtemp(path.join(os.tmpdir(), "check-patterns-"));
+            await fsp.writeFile(
+                path.join(directory, "Model.sysml"),
+                `package Model {
+    part def Bare;
+    part def Plugged {
+        port socket;
+    }
+    part bare : Bare;
+}
+`
+            );
+            await fsp.writeFile(
+                path.join(directory, "Portless.pat"),
+                `pred ownsPort(definition) <->
+    PortUsage(port),
+    Element::owner(port, definition).
+
+% message: The part definition {definition} has no port.
+error portlessPartDefinition(definition) <->
+    PartDefinition(definition),
+    !ownsPort(definition).
+`
+            );
+        });
+
+        afterAll(async () => {
+            await fsp.rm(directory, { recursive: true });
+        });
+
+        it("finds its matches beside the validator's patterns, in its own words", async () => {
+            const [root] = await buildWorkspace(services, directory, [
+                path.join(directory, "Model.sysml"),
+            ]);
+            if (!root) throw new Error("the model does not validate");
+
+            const report = await checkPatterns(
+                [root],
+                await readValidator(["P1"], [path.join(directory, "Portless.pat")]),
+                refinery
+            );
+
+            expect(report.findings.map(summary)).toEqual([
+                "P1_PackageLevelStructuralUsage(Model, Model::bare)",
+                "portlessPartDefinition(Model::Bare)",
+            ]);
+            expect(report.findings[1].message).toBe(
+                "The part definition Bare (PartDefinition) has no port."
+            );
+        }, 300_000);
+    });
 });

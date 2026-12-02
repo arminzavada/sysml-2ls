@@ -146,7 +146,17 @@ program
             .argParser((name: string, names: string[]) => {
                 return [...names, name];
             })
-            .default([], "every one")
+            .default([], "every one unless --pattern-file is given")
+    )
+    .addOption(
+        new Option(
+            "-f, --pattern-file <path>",
+            "A pattern file of your own, checked beside the validator's patterns --pattern names; repeat it for several"
+        )
+            .argParser((file: string, files: string[]) => {
+                return [...files, file];
+            })
+            .default([], "none")
     )
     .option("-o, --output <file>", "Output file path (default: standard output)")
     .description(

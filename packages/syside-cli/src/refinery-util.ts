@@ -40,6 +40,7 @@ interface PatternDefinition {
     kind: string;
     name: string;
     text: string;
+    message?: string;
 }
 
 interface Template {
@@ -84,13 +85,20 @@ interface CheckPatternsOptions extends CommandOptions {
     refinery?: string;
     workspace?: string;
     pattern: string[];
+    patternFile: string[];
 }
 
 function readPatternDefinitions(text: string, file: string): PatternDefinition[] {
     const definitions: PatternDefinition[] = [];
     let lines: string[] = [];
     let start = 0;
+    let message: string | undefined;
     for (const [index, raw] of text.split(/\r?\n/).entries()) {
+        const declared = /^\s*%\s*message:\s*(.*\S)/.exec(raw);
+        if (declared && lines.length === 0) {
+            message = declared[1];
+            continue;
+        }
         const line = raw.split("%")[0].trimEnd();
         if (line.trim().length === 0) continue;
         const startsPattern = /^\s*(pred|error) /.test(line);
@@ -108,12 +116,17 @@ function readPatternDefinitions(text: string, file: string): PatternDefinition[]
         const header = /^(pred|error) ([^(]*)\(/.exec(joined);
         const name = header?.[2].trim();
         if (!header || !name) throw new Error(`${file}:${start}: invalid pattern header`);
+        if (message !== undefined && header[1] !== "error") {
+            throw new Error(`${file}:${start}: a message belongs to an error pattern`);
+        }
         definitions.push({
             kind: header[1],
             name,
             text: joined,
+            message,
         });
         lines = [];
+        message = undefined;
     }
     if (lines.length > 0) throw new Error(`${file}:${start}: unterminated pattern definition`);
     return definitions;
@@ -150,7 +163,34 @@ function mergePatterns(definitions: PatternDefinition[]): PatternDefinition[] {
     return Array.from(merged.values());
 }
 
-export async function readValidator(patternNames: string[]): Promise<Validator> {
+// a pattern file of one's own names the elements of a match in the message line above each error pattern
+function templateOf(definition: PatternDefinition, file: string): Template {
+    if (definition.message === undefined) {
+        throw new Error(`${file}: the error pattern ${definition.name} has no "% message:" line`);
+    }
+    const params = (/^error [^(]*\(([^)]*)\)/.exec(definition.text)?.[1] ?? "")
+        .split(",")
+        .map((parameter) => {
+            return parameter.trim().split(/\s+/).at(-1) ?? "";
+        });
+    for (const [, placeholder] of definition.message.matchAll(/\{(\w+)\}/g)) {
+        if (!params.includes(placeholder)) {
+            throw new Error(
+                `${file}: the message of ${definition.name} names {${placeholder}}, which is no parameter`
+            );
+        }
+    }
+    return {
+        severity: "Error",
+        params,
+        template: definition.message,
+    };
+}
+
+export async function readValidator(
+    patternNames: string[],
+    patternFiles: string[]
+): Promise<Validator> {
     const read = (file: string): Promise<string> => {
         return fsp.readFile(path.join(validatorDirectory, file), "utf-8");
     };
@@ -161,7 +201,7 @@ export async function readValidator(patternNames: string[]): Promise<Validator> 
         })
         .sort();
     const selected =
-        patternNames.length === 0
+        patternNames.length === 0 && patternFiles.length === 0
             ? files
             : patternNames.map((requested) => {
                   return patternFile(files, requested);
@@ -171,6 +211,17 @@ export async function readValidator(patternNames: string[]): Promise<Validator> 
         definitions.push(
             ...readPatternDefinitions(await read(path.join(patternDirectory, file)), file)
         );
+    }
+    const templates = JSON.parse(
+        await read(path.join("scripts", "inconsistency_templates.json"))
+    ) as Record<string, Template | undefined>;
+    for (const file of patternFiles) {
+        for (const definition of readPatternDefinitions(await fsp.readFile(file, "utf-8"), file)) {
+            definitions.push(definition);
+            if (definition.kind === "error") {
+                templates[definition.name] = templateOf(definition, file);
+            }
+        }
     }
     const metamodel = await read(path.join("metamodels", "metamodel.txt"));
     return {
@@ -183,9 +234,7 @@ export async function readValidator(patternNames: string[]): Promise<Validator> 
         },
         metamodel,
         patterns: mergePatterns(definitions),
-        templates: JSON.parse(
-            await read(path.join("scripts", "inconsistency_templates.json"))
-        ) as Record<string, Template | undefined>,
+        templates,
     };
 }
 
@@ -387,7 +436,12 @@ export const checkPatternsAction = async (
         process.exit(1);
     }
     checkInputs(fileNames, path.resolve(stdlibPath), options.workspace);
-    const validator = await readValidator(options.pattern);
+    const validator = await readValidator(
+        options.pattern,
+        options.patternFile.map((file) => {
+            return path.resolve(file);
+        })
+    );
     const services = await loadStandardLibrary(path.resolve(stdlibPath));
     const roots = await buildWorkspace(
         services,

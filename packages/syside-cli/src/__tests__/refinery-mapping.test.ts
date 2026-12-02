@@ -62,7 +62,7 @@ describe("the mapping onto the validator's metamodel", () => {
         const [built] = await buildWorkspace(services, directory, [file]);
         if (!built) throw new Error("the model does not validate");
         root = built;
-        mapped = mapModel([root], (await readValidator([])).configuration);
+        mapped = mapModel([root], (await readValidator([], [])).configuration);
     }, 300_000);
 
     afterAll(async () => {
