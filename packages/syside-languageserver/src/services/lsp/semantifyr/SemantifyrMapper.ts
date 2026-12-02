@@ -2,10 +2,11 @@ import { AstUtils } from "langium";
 import type { Range } from "vscode-languageserver";
 import { isVerificationCaseDefinition, type Namespace } from "#generated/ast.js";
 import { SemantifyrModelMapper, type SemantifyrMapping } from "./SemantifyrModelMapper.js";
+import { packagedMembers } from "./SemantifyrReach.js";
 import { SemantifyrTraceGenerator } from "./SemantifyrTraceGenerator.js";
 import { readTraceInput, type SemantifyrTraceParameters } from "./SemantifyrTraceInput.js";
 
-export type { SemantifyrMapping } from "./SemantifyrModelMapper.js";
+export type { SemantifyrDiagnostic, SemantifyrMapping } from "./SemantifyrModelMapper.js";
 export type { SemantifyrNameMap } from "./SemantifyrNameMap.js";
 export type { SemantifyrTraceParameters } from "./SemantifyrTraceInput.js";
 export { SemantifyrTraceError } from "./SemantifyrTraceInput.js";
@@ -30,8 +31,7 @@ export interface SemantifyrVerificationCase {
 }
 
 export function findSemantifyrVerificationCases(model: Namespace): SemantifyrVerificationCase[] {
-    return model.children.flatMap((membership) => {
-        const element = membership.target;
+    return packagedMembers(model).flatMap((element) => {
         if (!isVerificationCaseDefinition(element) || !element.declaredName || !element.$cstNode) {
             return [];
         }

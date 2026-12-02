@@ -6,7 +6,6 @@ import {
     isTriggerInvocationExpression,
     type Element,
     type Expression,
-    type Namespace,
     type TriggerInvocationExpression,
 } from "#generated/ast.js";
 import type { SemantifyrTick } from "./SemantifyrNameMap.js";
@@ -86,21 +85,23 @@ export interface TickNormalization {
     nanoseconds: bigint;
 }
 
-// the largest duration in seconds, minutes, hours or days dividing every literal `after` duration of the model
-export function computeTick(model: Namespace): TickNormalization {
-    const durations = AstUtils.streamAst(model)
-        .filter(isTriggerInvocationExpression)
-        .filter((trigger) => {
-            return trigger.kind === "after";
-        })
-        .map((trigger) => {
-            return literalDuration(durationArgument(trigger));
-        })
-        .nonNullable()
-        .filter((duration) => {
-            return duration > 0n;
-        })
-        .toArray();
+// the largest duration in seconds, minutes, hours or days dividing every literal `after` duration of the elements
+export function computeTick(elements: Element[]): TickNormalization {
+    const durations = elements.flatMap((element) => {
+        return AstUtils.streamAst(element)
+            .filter(isTriggerInvocationExpression)
+            .filter((trigger) => {
+                return trigger.kind === "after";
+            })
+            .map((trigger) => {
+                return literalDuration(durationArgument(trigger));
+            })
+            .nonNullable()
+            .filter((duration) => {
+                return duration > 0n;
+            })
+            .toArray();
+    });
     const nanoseconds =
         durations.length === 0 ? nanosecondsPerSecond : durations.reduce(greatestCommonDivisor);
     const unit = units.find((candidate) => {

@@ -104,13 +104,8 @@ export function isEntryAction(element: Element | undefined): boolean {
 }
 
 // `start` and `done` of the standard library, which every state inherits
-export function isLibraryFeature(
-    element: Element | undefined,
-    name: string,
-    model: Element
-): boolean {
+export function isLibraryFeature(element: Element | undefined, name: string, at: Element): boolean {
     return (
-        element?.declaredName === name &&
-        AstUtils.getDocument(element) !== AstUtils.getDocument(model)
+        element?.declaredName === name && AstUtils.getDocument(element) !== AstUtils.getDocument(at)
     );
 }

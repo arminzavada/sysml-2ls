@@ -33,6 +33,7 @@ import {
     semantifyrConstructTable,
     SysMLBuildOptions,
     SysMLSharedServices,
+    type SemantifyrDiagnostic,
 } from "syside-languageserver";
 import { SysMLNodeFileSystem } from "syside-languageserver/node.js";
 
@@ -213,12 +214,13 @@ export function nameMapPath(outputFile: string): string {
     );
 }
 
-function printDiagnostics(fileName: string, diagnostics: Diagnostic[]): void {
+function printDiagnostics(fileName: string, diagnostics: SemantifyrDiagnostic[]): void {
     for (const diagnostic of diagnostics) {
         const kind = diagnostic.severity === 1 ? "error" : "warning";
+        const file = diagnostic.uri === undefined ? fileName : URI.parse(diagnostic.uri).fsPath;
         console.error(
             (diagnostic.severity === 1 ? chalk.red : chalk.yellow)(
-                `${fileName}:${diagnostic.range.start.line + 1}:${diagnostic.range.start.character + 1}: ${kind}: ${diagnostic.message}`
+                `${file}:${diagnostic.range.start.line + 1}:${diagnostic.range.start.character + 1}: ${kind}: ${diagnostic.message}`
             )
         );
     }

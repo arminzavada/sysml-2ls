@@ -1,10 +1,8 @@
-import { AstUtils, type AstNode } from "langium";
+import { AstUtils, type AstNode, type LangiumDocument } from "langium";
 import { DiagnosticSeverity, type Diagnostic, type Range } from "vscode-languageserver";
 import {
     isAcceptActionUsage,
     isActionUsage,
-    isAllocationUsage,
-    isAnnotatingElement,
     isAssignmentActionUsage,
     isAttributeUsage,
     isBindingConnectorAsUsage,
@@ -26,17 +24,14 @@ import {
     isItemDefinition,
     isItemFlow,
     isItemUsage,
-    isLibraryPackage,
     isLiteralBoolean,
     isLiteralExpression,
     isLiteralNumber,
     isMembership,
-    isMetadataUsage,
     isMultiplicityRange,
     isObjectiveMembership,
     isOperatorExpression,
     isOwningMembership,
-    isPackage,
     isPartDefinition,
     isPartUsage,
     isPerformActionUsage,
@@ -113,6 +108,7 @@ import {
     stateMembers,
     transitionMembers,
 } from "./SemantifyrOxsts.js";
+import { documentPath, isAnnotation, isTraceLink, reach } from "./SemantifyrReach.js";
 import {
     computeTick,
     durationArgument,
@@ -159,10 +155,14 @@ const unaryOperators = new Map([
     ["+", "UnaryPlusExpression"],
 ]);
 
+export interface SemantifyrDiagnostic extends Diagnostic {
+    uri?: string;
+}
+
 export interface SemantifyrMapping {
     oxsts?: string;
     nameMap?: SemantifyrNameMap;
-    diagnostics: Diagnostic[];
+    diagnostics: SemantifyrDiagnostic[];
 }
 
 type Multiplicity =
@@ -197,10 +197,6 @@ function rangeOf(node: AstNode): Range {
 
 function referenced(reference: ElementReference | undefined): Element | undefined {
     return reference?.parts.at(-1)?.ref;
-}
-
-function isAnnotation(element: Element | undefined): boolean {
-    return isAnnotatingElement(element) || isMetadataUsage(element);
 }
 
 function typings(type: Type): Element[] {
@@ -262,10 +258,11 @@ function multiplicityOf(feature: Feature): Multiplicity {
 }
 
 export class SemantifyrModelMapper {
-    private readonly diagnostics: Diagnostic[] = [];
+    private readonly diagnostics: SemantifyrDiagnostic[] = [];
     private readonly root: OxstsNode;
     private readonly nodes = new Map<Element, OxstsNode>();
     private readonly entries: SemantifyrNameEntry[] = [];
+    private readonly documents: Record<string, string> = {};
     private readonly multiple = new Set<Element>();
     private readonly absent = new Set<Element>();
     private readonly derived = new Set<Element>();
@@ -276,26 +273,31 @@ export class SemantifyrModelMapper {
     private readonly parallelStates: StateUsage[] = [];
     private readonly unnamedTransitions = new Map<string, TransitionUsage>();
     private readonly tick: TickNormalization;
+    private readonly document: LangiumDocument;
+    private readonly members: Element[];
 
     constructor(
         private readonly model: Namespace,
         private readonly text: string
     ) {
         this.root = new OxstsNode(undefined, modelPackage, () => "", libraryClasses, true);
-        this.tick = computeTick(model);
+        this.document = AstUtils.getDocument(model);
+        this.members = reach(model).elements;
+        this.tick = computeTick(this.members);
     }
 
     map(): SemantifyrMapping {
-        const members = ownedMembers(this.model);
-        for (const element of members) {
+        for (const element of this.members) {
             this.guard(element, () => {
                 this.declareDefinition(element);
             });
         }
         // the cases last, so that the multiplicities of the parts they reference are known
         for (const element of [
-            ...members.filter((member) => !isVerificationCaseDefinition(member)),
-            ...members.filter(isVerificationCaseDefinition),
+            ...this.members.filter((member) => {
+                return !isVerificationCaseDefinition(member);
+            }),
+            ...this.members.filter(isVerificationCaseDefinition),
         ]) {
             this.guard(element, () => {
                 this.mapTopLevel(element);
@@ -327,6 +329,7 @@ export class SemantifyrModelMapper {
                 package: modelPackage,
                 tick: this.tick.tick,
                 entries: this.entries,
+                ...(Object.keys(this.documents).length > 0 ? { documents: this.documents } : {}),
             },
             diagnostics: this.diagnostics,
         };
@@ -339,12 +342,14 @@ export class SemantifyrModelMapper {
     ): void {
         const construct: SemantifyrConstruct | undefined =
             SemantifyrConstructs[code as SemantifyrConstructId];
+        const document = AstUtils.getDocument(node);
         this.diagnostics.push({
             range: rangeOf(node),
             severity: construct?.warning ? DiagnosticSeverity.Warning : DiagnosticSeverity.Error,
             source: "semantifyr",
             code,
             message: detail ?? construct?.detail ?? SemantifyrErrors[code as SemantifyrErrorId],
+            ...(document === this.document ? {} : { uri: document.uri.toString() }),
         });
     }
 
@@ -381,10 +386,16 @@ export class SemantifyrModelMapper {
         if (suffix === "") {
             this.nodes.set(element, node);
         }
+        const document = AstUtils.getDocument(element);
+        const path = document === this.document ? undefined : documentPath(this.model, document);
+        if (path !== undefined) {
+            this.documents[path] = hashModelText(document.textDocument.getText());
+        }
         this.entries.push({
             sysml: `${elementPath(element)}${suffix}`,
             oxsts: node.path(),
             ...(type !== undefined ? { type } : {}),
+            ...(path !== undefined ? { document: path } : {}),
         });
     }
 
@@ -438,14 +449,8 @@ export class SemantifyrModelMapper {
     }
 
     private mapTopLevel(element: Element): void {
-        if (isImport(element) || isAnnotation(element)) {
+        if (isAnnotation(element)) {
             return;
-        }
-        if (isMembership(element) && !isOwningMembership(element)) {
-            this.refuse(element, "alias");
-        }
-        if (isPackage(element) || isLibraryPackage(element)) {
-            this.refuse(element, "package");
         }
         if (isPartDefinition(element)) {
             return this.mapPartDefinition(element);
@@ -610,7 +615,10 @@ export class SemantifyrModelMapper {
         if (isItemFlow(member)) {
             return this.mapFlow(context, node, member);
         }
-        if (isConnectionUsage(member) || isInterfaceUsage(member) || isAllocationUsage(member)) {
+        if (isTraceLink(member)) {
+            return;
+        }
+        if (isConnectionUsage(member) || isInterfaceUsage(member)) {
             this.refuse(member, "connection");
         }
         if (isBindingConnectorAsUsage(member)) {
@@ -1032,7 +1040,7 @@ export class SemantifyrModelMapper {
                 }
                 const source = transitionSource(member);
                 const isInitial =
-                    isLibraryFeature(source, "start", this.model) ||
+                    isLibraryFeature(source, "start", member) ||
                     (isEntryAction(source) && source?.$container?.$container === state);
                 if (isInitial) {
                     initialTransitions.add(member);
@@ -1121,7 +1129,7 @@ export class SemantifyrModelMapper {
             this.refuse(transition.source ?? transition, "transitionTarget");
         }
         const targetElement = transitionTarget(transition);
-        const isDone = isLibraryFeature(targetElement, "done", this.model);
+        const isDone = isLibraryFeature(targetElement, "done", transition);
         if (!isDone && !this.isStateOf(targetElement, machine)) {
             this.refuse(transition.then ?? transition, "transitionTarget");
         }
@@ -1432,7 +1440,7 @@ export class SemantifyrModelMapper {
                 });
                 const source = ends[0] ?? members.slice(0, index).reverse().find(isActionUsage);
                 const target = ends[1] ?? members.slice(index + 1).find(isActionUsage);
-                if (isLibraryFeature(target, "done", this.model) || !source || !target) {
+                if (isLibraryFeature(target, "done", action) || !source || !target) {
                     this.refuse(member, "actionOther");
                 }
                 edges.push([source, target]);
@@ -1873,16 +1881,4 @@ export class SemantifyrModelMapper {
             }
         }
     }
-}
-
-function ownedMembers(namespace: Namespace): Element[] {
-    return namespace.children.flatMap((membership) => {
-        if (isImport(membership)) {
-            return [membership];
-        }
-        if (!isOwningMembership(membership)) {
-            return [membership];
-        }
-        return membership.target ? [membership.target] : [];
-    });
 }

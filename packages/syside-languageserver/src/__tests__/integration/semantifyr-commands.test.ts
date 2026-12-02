@@ -147,7 +147,7 @@ describe("Semantifyr commands over the LSP connection", () => {
     }, 120_000);
 
     it("sees an edit made just before the command", async () => {
-        await edit(`${text}\npart unsupportedUsage;\n`);
+        await edit(`${text}\npart def Unsupported { attribute level : ScalarValues::Real; }\n`);
 
         const mapping = await execute<SemantifyrMapping>("syside.semantifyr.sysml.oxsts", uri);
 
