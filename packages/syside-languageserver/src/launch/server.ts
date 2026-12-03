@@ -34,5 +34,17 @@ export function startServer(
     // Start the language server with the shared services
     startLanguageServer(services.shared);
 
+    connection.onRequest("semantifyr/libraryDocuments", async () => {
+        await services.shared.workspace.WorkspaceManager.ready;
+        return services.shared.workspace.LangiumDocuments.all
+            .filter((document) => {
+                return document.isStandard;
+            })
+            .map((document) => {
+                return document.uri.toString();
+            })
+            .toArray();
+    });
+
     return services;
 }
