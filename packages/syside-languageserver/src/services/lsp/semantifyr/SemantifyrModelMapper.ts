@@ -422,8 +422,8 @@ export class SemantifyrModelMapper {
         }
         this.entries.push({
             sysml: `${elementPath(element)}${suffix}`,
-            oxsts: node.path(),
-            ...(type !== undefined ? { type } : {}),
+            oxsts: node.qualifiedName(),
+            ...(type !== undefined ? { type: `${modelPackage}::${type}` } : {}),
             ...(path !== undefined ? { document: path } : {}),
         });
     }

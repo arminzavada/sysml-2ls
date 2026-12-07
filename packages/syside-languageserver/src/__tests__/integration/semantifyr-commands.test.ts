@@ -126,7 +126,7 @@ describe("Semantifyr commands over the LSP connection", () => {
         expect(mapping.oxsts).toContain("class ControllerOperatingReachable");
         expect(mapping.nameMap?.entries).toContainEqual({
             sysml: "ControllerOperatingReachable",
-            oxsts: "ControllerOperatingReachable",
+            oxsts: "semantifyr::sysml::model::ControllerOperatingReachable",
         });
     }, 120_000);
 

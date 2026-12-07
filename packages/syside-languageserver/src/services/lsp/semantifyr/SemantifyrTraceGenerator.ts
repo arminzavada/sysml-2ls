@@ -242,7 +242,7 @@ export class SemantifyrTraceGenerator {
         }
         const caseEntry = input.nameMap.entries.find((entry) => {
             return (
-                `${input.nameMap.package}::${entry.oxsts}` === input.verificationCase &&
+                entry.oxsts === input.verificationCase &&
                 isVerificationCaseDefinition(this.resolve(entry))
             );
         });
@@ -255,7 +255,7 @@ export class SemantifyrTraceGenerator {
         this.verificationCase = this.element(caseEntry);
         this.caseClass = caseEntry.oxsts;
         const subjectEntry = input.nameMap.entries.find((entry) => {
-            return entry.oxsts.startsWith(`${this.caseClass}.`) && entry.type !== undefined;
+            return entry.oxsts.startsWith(`${this.caseClass}::`) && entry.type !== undefined;
         });
         if (!subjectEntry) {
             throw new SemantifyrTraceError(
@@ -265,7 +265,7 @@ export class SemantifyrTraceGenerator {
         }
         const trace = input.trace;
         this.subject = this.buildPart(
-            `${root}.${subjectEntry.oxsts.slice(this.caseClass.length + 1)}`,
+            `${root}.${subjectEntry.oxsts.slice(this.caseClass.length + 2)}`,
             subjectEntry
         );
         this.stepCount = trace.steps.length;
@@ -304,14 +304,14 @@ export class SemantifyrTraceGenerator {
         return element;
     }
 
-    // the entries one segment below an OXSTS path, each once
+    // the entries one segment below an OXSTS qualified name, each once
     private members(scope: string): SemantifyrNameEntry[] {
         const seen = new Set<string>();
         return this.input.nameMap.entries.filter((entry) => {
-            const rest = entry.oxsts.slice(scope.length + 1);
+            const rest = entry.oxsts.slice(scope.length + 2);
             if (
-                !entry.oxsts.startsWith(`${scope}.`) ||
-                rest.includes(".") ||
+                !entry.oxsts.startsWith(`${scope}::`) ||
+                rest.includes("::") ||
                 seen.has(entry.oxsts)
             ) {
                 return false;
@@ -346,7 +346,7 @@ export class SemantifyrTraceGenerator {
         const members = new Map<string, SemantifyrNameEntry>();
         for (const scope of this.lineage(entry.type!).reverse()) {
             for (const member of this.members(scope)) {
-                members.set(member.oxsts.slice(scope.length + 1), member);
+                members.set(member.oxsts.slice(scope.length + 2), member);
             }
         }
         for (const [name, member] of members) {
@@ -390,7 +390,7 @@ export class SemantifyrTraceGenerator {
         for (const member of this.members(scope)) {
             const child = this.element(member);
             if (isStateUsage(child)) {
-                const name = member.oxsts.slice(scope.length + 1);
+                const name = member.oxsts.slice(scope.length + 2);
                 state.children.push(
                     this.buildState(`${path}.${name}`, member.oxsts, child, part, state)
                 );
@@ -414,7 +414,7 @@ export class SemantifyrTraceGenerator {
         for (const segment of segments) {
             const entry = scopes
                 .map((scope) => {
-                    return this.byOxsts.get(`${scope}.${segment}`);
+                    return this.byOxsts.get(`${scope}::${segment}`);
                 })
                 .find((candidate) => {
                     return candidate !== undefined;

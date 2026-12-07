@@ -242,16 +242,8 @@ export class OxstsNode {
         return [...this.parent.featureChain(), this];
     }
 
-    classNode(): OxstsNode {
-        return this.isClass || !this.parent ? this : this.parent.classNode();
-    }
-
-    path(): string {
-        return [this.classNode(), ...this.featureChain()]
-            .map((node) => {
-                return node.name;
-            })
-            .join(".");
+    qualifiedName(): string {
+        return this.parent ? `${this.parent.qualifiedName()}::${this.name}` : this.name;
     }
 
     // the shortest name path that resolves from inside `from`, both in one class

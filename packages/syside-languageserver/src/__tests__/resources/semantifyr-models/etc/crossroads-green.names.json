@@ -8,1015 +8,1015 @@
     "entries": [
         {
             "sysml": "Police",
-            "oxsts": "Police"
+            "oxsts": "semantifyr::sysml::model::Police"
         },
         {
             "sysml": "Toggle",
-            "oxsts": "Toggle"
+            "oxsts": "semantifyr::sysml::model::Toggle"
         },
         {
             "sysml": "RedL",
-            "oxsts": "RedL"
+            "oxsts": "semantifyr::sysml::model::RedL"
         },
         {
             "sysml": "YellowL",
-            "oxsts": "YellowL"
+            "oxsts": "semantifyr::sysml::model::YellowL"
         },
         {
             "sysml": "GreenL",
-            "oxsts": "GreenL"
+            "oxsts": "semantifyr::sysml::model::GreenL"
         },
         {
             "sysml": "NoneL",
-            "oxsts": "NoneL"
+            "oxsts": "semantifyr::sysml::model::NoneL"
         },
         {
             "sysml": "CentralControl",
-            "oxsts": "CentralControl"
+            "oxsts": "semantifyr::sysml::model::CentralControl"
         },
         {
             "sysml": "LightControl",
-            "oxsts": "LightControl"
+            "oxsts": "semantifyr::sysml::model::LightControl"
         },
         {
             "sysml": "CentralController",
-            "oxsts": "CentralController"
+            "oxsts": "semantifyr::sysml::model::CentralController"
         },
         {
             "sysml": "CentralController::control",
-            "oxsts": "CentralController.control",
-            "type": "ConjugatedCentralControl"
+            "oxsts": "semantifyr::sysml::model::CentralController::control",
+            "type": "semantifyr::sysml::model::ConjugatedCentralControl"
         },
         {
             "sysml": "CentralController::controlA",
-            "oxsts": "CentralController.controlA",
-            "type": "CentralControl"
+            "oxsts": "semantifyr::sysml::model::CentralController::controlA",
+            "type": "semantifyr::sysml::model::CentralControl"
         },
         {
             "sysml": "CentralController::controlB",
-            "oxsts": "CentralController.controlB",
-            "type": "CentralControl"
+            "oxsts": "semantifyr::sysml::model::CentralController::controlB",
+            "type": "semantifyr::sysml::model::CentralControl"
         },
         {
             "sysml": "CentralController::Behaviour",
-            "oxsts": "CentralController.Behaviour"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour"
         },
         {
             "sysml": "CentralController::Behaviour::Operating",
-            "oxsts": "CentralController.Behaviour.Operating"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::BothYellow",
-            "oxsts": "CentralController.Behaviour.Operating.BothYellow"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::BothYellow"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::BothRed",
-            "oxsts": "CentralController.Behaviour.Operating.BothRed"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::BothRed"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::TrafficOnA",
-            "oxsts": "CentralController.Behaviour.Operating.TrafficOnA"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::TrafficOnA"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::StoppingA",
-            "oxsts": "CentralController.Behaviour.Operating.StoppingA"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::StoppingA"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::TrafficOnB",
-            "oxsts": "CentralController.Behaviour.Operating.TrafficOnB"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::TrafficOnB"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::StoppingB",
-            "oxsts": "CentralController.Behaviour.Operating.StoppingB"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::StoppingB"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#0",
-            "oxsts": "CentralController.Behaviour.Operating.initial1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::initial1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#2",
-            "oxsts": "CentralController.Behaviour.Operating.transition1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#2::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition1.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition1::acceptAction"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#2::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition1.action"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition1::action"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#2::#1::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition1.action.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition1::action::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#2::#1::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition1.action.send2"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition1::action::send2"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#4",
-            "oxsts": "CentralController.Behaviour.Operating.transition2"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition2"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#4::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition2.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition2::acceptAction"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#4::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition2.action"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition2::action"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#4::#1::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition2.action.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition2::action::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#6",
-            "oxsts": "CentralController.Behaviour.Operating.transition3"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition3"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#6::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition3.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition3::acceptAction"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#6::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition3.action"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition3::action"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#6::#1::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition3.action.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition3::action::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#8",
-            "oxsts": "CentralController.Behaviour.Operating.transition4"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition4"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#8::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition4.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition4::acceptAction"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#8::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition4.action"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition4::action"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#8::#1::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition4.action.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition4::action::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#8::#1::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition4.action.send2"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition4::action::send2"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#10",
-            "oxsts": "CentralController.Behaviour.Operating.transition5"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition5"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#10::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition5.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition5::acceptAction"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#10::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition5.action"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition5::action"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#10::#1::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition5.action.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition5::action::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#12",
-            "oxsts": "CentralController.Behaviour.Operating.transition6"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition6"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#12::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition6.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition6::acceptAction"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#12::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition6.action"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition6::action"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#12::#1::#0",
-            "oxsts": "CentralController.Behaviour.Operating.transition6.action.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition6::action::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Operating::#12::#1::#1",
-            "oxsts": "CentralController.Behaviour.Operating.transition6.action.send2"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition6::action::send2"
         },
         {
             "sysml": "CentralController::Behaviour::Interrupted",
-            "oxsts": "CentralController.Behaviour.Interrupted"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Interrupted"
         },
         {
             "sysml": "CentralController::Behaviour::Interrupted::#0",
-            "oxsts": "CentralController.Behaviour.Interrupted.entryAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Interrupted::entryAction"
         },
         {
             "sysml": "CentralController::Behaviour::Interrupted::#0::#0",
-            "oxsts": "CentralController.Behaviour.Interrupted.entryAction.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Interrupted::entryAction::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Interrupted::#0::#1",
-            "oxsts": "CentralController.Behaviour.Interrupted.entryAction.send2"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Interrupted::entryAction::send2"
         },
         {
             "sysml": "CentralController::Behaviour::Interrupted::#1",
-            "oxsts": "CentralController.Behaviour.Interrupted.exitAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Interrupted::exitAction"
         },
         {
             "sysml": "CentralController::Behaviour::Interrupted::#1::#0",
-            "oxsts": "CentralController.Behaviour.Interrupted.exitAction.send1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Interrupted::exitAction::send1"
         },
         {
             "sysml": "CentralController::Behaviour::Interrupted::#1::#1",
-            "oxsts": "CentralController.Behaviour.Interrupted.exitAction.send2"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::Interrupted::exitAction::send2"
         },
         {
             "sysml": "CentralController::Behaviour::#0",
-            "oxsts": "CentralController.Behaviour.initial1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::initial1"
         },
         {
             "sysml": "CentralController::Behaviour::#2",
-            "oxsts": "CentralController.Behaviour.transition1"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::transition1"
         },
         {
             "sysml": "CentralController::Behaviour::#2::#0",
-            "oxsts": "CentralController.Behaviour.transition1.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::transition1::acceptAction"
         },
         {
             "sysml": "CentralController::Behaviour::#3",
-            "oxsts": "CentralController.Behaviour.transition2"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::transition2"
         },
         {
             "sysml": "CentralController::Behaviour::#3::#0",
-            "oxsts": "CentralController.Behaviour.transition2.acceptAction"
+            "oxsts": "semantifyr::sysml::model::CentralController::Behaviour::transition2::acceptAction"
         },
         {
             "sysml": "TrafficLightController",
-            "oxsts": "TrafficLightController"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController"
         },
         {
             "sysml": "TrafficLightController::control",
-            "oxsts": "TrafficLightController.control",
-            "type": "ConjugatedCentralControl"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::control",
+            "type": "semantifyr::sysml::model::ConjugatedCentralControl"
         },
         {
             "sysml": "TrafficLightController::lightControl",
-            "oxsts": "TrafficLightController.lightControl",
-            "type": "LightControl"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::lightControl",
+            "type": "semantifyr::sysml::model::LightControl"
         },
         {
             "sysml": "TrafficLightController::Behaviour",
-            "oxsts": "TrafficLightController.Behaviour"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal",
-            "oxsts": "TrafficLightController.Behaviour.Normal"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::Yellow",
-            "oxsts": "TrafficLightController.Behaviour.Normal.Yellow"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::Yellow"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::Yellow::#0",
-            "oxsts": "TrafficLightController.Behaviour.Normal.Yellow.entryAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::Yellow::entryAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::Red",
-            "oxsts": "TrafficLightController.Behaviour.Normal.Red"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::Red"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::Red::#0",
-            "oxsts": "TrafficLightController.Behaviour.Normal.Red.entryAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::Red::entryAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::Green",
-            "oxsts": "TrafficLightController.Behaviour.Normal.Green"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::Green"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::Green::#0",
-            "oxsts": "TrafficLightController.Behaviour.Normal.Green.entryAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::Green::entryAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::#0",
-            "oxsts": "TrafficLightController.Behaviour.Normal.initial1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::initial1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::#2",
-            "oxsts": "TrafficLightController.Behaviour.Normal.transition1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::transition1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::#2::#0",
-            "oxsts": "TrafficLightController.Behaviour.Normal.transition1.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::transition1::acceptAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::#4",
-            "oxsts": "TrafficLightController.Behaviour.Normal.transition2"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::transition2"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::#4::#0",
-            "oxsts": "TrafficLightController.Behaviour.Normal.transition2.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::transition2::acceptAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::#6",
-            "oxsts": "TrafficLightController.Behaviour.Normal.transition3"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::transition3"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Normal::#6::#0",
-            "oxsts": "TrafficLightController.Behaviour.Normal.transition3.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Normal::transition3::acceptAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Yellow",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Yellow"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Yellow"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Yellow::#0",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Yellow.entryAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Yellow::entryAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Yellow::#1",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Yellow.transition1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Yellow::transition1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Yellow::#1::#0",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Yellow.transition1.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Yellow::transition1::acceptAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Black",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Black"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Black"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Black::#0",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Black.entryAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Black::entryAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Black::#1",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Black.transition1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Black::transition1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::Black::#1::#0",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.Black.transition1.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::Black::transition1::acceptAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::#0",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.initial1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::initial1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::#2",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.transition1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::transition1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::#2::#0",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.transition1.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::transition1::acceptAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::#3",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.transition2"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::transition2"
         },
         {
             "sysml": "TrafficLightController::Behaviour::Interrupted::#3::#0",
-            "oxsts": "TrafficLightController.Behaviour.Interrupted.transition2.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::Interrupted::transition2::acceptAction"
         },
         {
             "sysml": "TrafficLightController::Behaviour::#0",
-            "oxsts": "TrafficLightController.Behaviour.initial1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::initial1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::#2",
-            "oxsts": "TrafficLightController.Behaviour.transition1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::transition1"
         },
         {
             "sysml": "TrafficLightController::Behaviour::#2::#0",
-            "oxsts": "TrafficLightController.Behaviour.transition1.acceptAction"
+            "oxsts": "semantifyr::sysml::model::TrafficLightController::Behaviour::transition1::acceptAction"
         },
         {
             "sysml": "CrossroadSystem",
-            "oxsts": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "CrossroadSystem::controller",
-            "oxsts": "CrossroadSystem.controller",
-            "type": "CentralController"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::controller",
+            "type": "semantifyr::sysml::model::CentralController"
         },
         {
             "sysml": "CrossroadSystem::trafficLightA",
-            "oxsts": "CrossroadSystem.trafficLightA",
-            "type": "TrafficLightController"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::trafficLightA",
+            "type": "semantifyr::sysml::model::TrafficLightController"
         },
         {
             "sysml": "CrossroadSystem::trafficLightB",
-            "oxsts": "CrossroadSystem.trafficLightB",
-            "type": "TrafficLightController"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::trafficLightB",
+            "type": "semantifyr::sysml::model::TrafficLightController"
         },
         {
             "sysml": "CrossroadSystem::control",
-            "oxsts": "CrossroadSystem.control",
-            "type": "ConjugatedCentralControl"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::control",
+            "type": "semantifyr::sysml::model::ConjugatedCentralControl"
         },
         {
             "sysml": "CrossroadSystem::#5",
-            "oxsts": "CrossroadSystem.flow1"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::flow1"
         },
         {
             "sysml": "CrossroadSystem::#6",
-            "oxsts": "CrossroadSystem.flow2"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::flow2"
         },
         {
             "sysml": "ControllerOperatingReachable",
-            "oxsts": "ControllerOperatingReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingReachable"
         },
         {
             "sysml": "ControllerOperatingReachable::system",
-            "oxsts": "ControllerOperatingReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerOperatingReachable::#1::#0",
-            "oxsts": "ControllerOperatingReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerOperatingReachable::#1::#0::#0",
-            "oxsts": "ControllerOperatingReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerOperatingBothYellowReachable",
-            "oxsts": "ControllerOperatingBothYellowReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothYellowReachable"
         },
         {
             "sysml": "ControllerOperatingBothYellowReachable::system",
-            "oxsts": "ControllerOperatingBothYellowReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothYellowReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerOperatingBothYellowReachable::#1::#0",
-            "oxsts": "ControllerOperatingBothYellowReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothYellowReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerOperatingBothYellowReachable::#1::#0::#0",
-            "oxsts": "ControllerOperatingBothYellowReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothYellowReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerOperatingBothRedReachable",
-            "oxsts": "ControllerOperatingBothRedReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothRedReachable"
         },
         {
             "sysml": "ControllerOperatingBothRedReachable::system",
-            "oxsts": "ControllerOperatingBothRedReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothRedReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerOperatingBothRedReachable::#1::#0",
-            "oxsts": "ControllerOperatingBothRedReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothRedReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerOperatingBothRedReachable::#1::#0::#0",
-            "oxsts": "ControllerOperatingBothRedReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingBothRedReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerOperatingTrafficOnAReachable",
-            "oxsts": "ControllerOperatingTrafficOnAReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnAReachable"
         },
         {
             "sysml": "ControllerOperatingTrafficOnAReachable::system",
-            "oxsts": "ControllerOperatingTrafficOnAReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnAReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerOperatingTrafficOnAReachable::#1::#0",
-            "oxsts": "ControllerOperatingTrafficOnAReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnAReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerOperatingTrafficOnAReachable::#1::#0::#0",
-            "oxsts": "ControllerOperatingTrafficOnAReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnAReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerOperatingStoppingAReachable",
-            "oxsts": "ControllerOperatingStoppingAReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingAReachable"
         },
         {
             "sysml": "ControllerOperatingStoppingAReachable::system",
-            "oxsts": "ControllerOperatingStoppingAReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingAReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerOperatingStoppingAReachable::#1::#0",
-            "oxsts": "ControllerOperatingStoppingAReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingAReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerOperatingStoppingAReachable::#1::#0::#0",
-            "oxsts": "ControllerOperatingStoppingAReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingAReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerOperatingTrafficOnBReachable",
-            "oxsts": "ControllerOperatingTrafficOnBReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnBReachable"
         },
         {
             "sysml": "ControllerOperatingTrafficOnBReachable::system",
-            "oxsts": "ControllerOperatingTrafficOnBReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnBReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerOperatingTrafficOnBReachable::#1::#0",
-            "oxsts": "ControllerOperatingTrafficOnBReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnBReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerOperatingTrafficOnBReachable::#1::#0::#0",
-            "oxsts": "ControllerOperatingTrafficOnBReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingTrafficOnBReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerOperatingStoppingBReachable",
-            "oxsts": "ControllerOperatingStoppingBReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingBReachable"
         },
         {
             "sysml": "ControllerOperatingStoppingBReachable::system",
-            "oxsts": "ControllerOperatingStoppingBReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingBReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerOperatingStoppingBReachable::#1::#0",
-            "oxsts": "ControllerOperatingStoppingBReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingBReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerOperatingStoppingBReachable::#1::#0::#0",
-            "oxsts": "ControllerOperatingStoppingBReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerOperatingStoppingBReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerInterruptedReachable",
-            "oxsts": "ControllerInterruptedReachable"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedReachable"
         },
         {
             "sysml": "ControllerInterruptedReachable::system",
-            "oxsts": "ControllerInterruptedReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerInterruptedReachable::#1::#0",
-            "oxsts": "ControllerInterruptedReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedReachable::objective::requirement1"
         },
         {
             "sysml": "ControllerInterruptedReachable::#1::#0::#0",
-            "oxsts": "ControllerInterruptedReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ControllerInterruptedUnreachableViolated",
-            "oxsts": "ControllerInterruptedUnreachableViolated"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedUnreachableViolated"
         },
         {
             "sysml": "ControllerInterruptedUnreachableViolated::system",
-            "oxsts": "ControllerInterruptedUnreachableViolated.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedUnreachableViolated::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ControllerInterruptedUnreachableViolated::#1::#0",
-            "oxsts": "ControllerInterruptedUnreachableViolated.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedUnreachableViolated::objective::requirement1"
         },
         {
             "sysml": "ControllerInterruptedUnreachableViolated::#1::#0::#0",
-            "oxsts": "ControllerInterruptedUnreachableViolated.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ControllerInterruptedUnreachableViolated::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalReachable",
-            "oxsts": "TrafficLightABehaviorNormalReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalReachable"
         },
         {
             "sysml": "TrafficLightABehaviorNormalReachable::system",
-            "oxsts": "TrafficLightABehaviorNormalReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorNormalReachable::#1::#0",
-            "oxsts": "TrafficLightABehaviorNormalReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalReachable::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorNormalReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalYellowReachable",
-            "oxsts": "TrafficLightABehaviorNormalYellowReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalYellowReachable"
         },
         {
             "sysml": "TrafficLightABehaviorNormalYellowReachable::system",
-            "oxsts": "TrafficLightABehaviorNormalYellowReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalYellowReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorNormalYellowReachable::#1::#0",
-            "oxsts": "TrafficLightABehaviorNormalYellowReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalYellowReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalYellowReachable::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorNormalYellowReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalYellowReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalRedReachable",
-            "oxsts": "TrafficLightABehaviorNormalRedReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalRedReachable"
         },
         {
             "sysml": "TrafficLightABehaviorNormalRedReachable::system",
-            "oxsts": "TrafficLightABehaviorNormalRedReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalRedReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorNormalRedReachable::#1::#0",
-            "oxsts": "TrafficLightABehaviorNormalRedReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalRedReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalRedReachable::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorNormalRedReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalRedReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenReachable",
-            "oxsts": "TrafficLightABehaviorNormalGreenReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenReachable"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenReachable::system",
-            "oxsts": "TrafficLightABehaviorNormalGreenReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenReachable::#1::#0",
-            "oxsts": "TrafficLightABehaviorNormalGreenReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenReachable::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorNormalGreenReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenUnreachableViolated",
-            "oxsts": "TrafficLightABehaviorNormalGreenUnreachableViolated"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenUnreachableViolated"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenUnreachableViolated::system",
-            "oxsts": "TrafficLightABehaviorNormalGreenUnreachableViolated.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenUnreachableViolated::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenUnreachableViolated::#1::#0",
-            "oxsts": "TrafficLightABehaviorNormalGreenUnreachableViolated.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenUnreachableViolated::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorNormalGreenUnreachableViolated::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorNormalGreenUnreachableViolated.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorNormalGreenUnreachableViolated::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedReachable",
-            "oxsts": "TrafficLightABehaviorInterruptedReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedReachable"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedReachable::system",
-            "oxsts": "TrafficLightABehaviorInterruptedReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedReachable::#1::#0",
-            "oxsts": "TrafficLightABehaviorInterruptedReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedReachable::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorInterruptedReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedYellowReachable",
-            "oxsts": "TrafficLightABehaviorInterruptedYellowReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedYellowReachable"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedYellowReachable::system",
-            "oxsts": "TrafficLightABehaviorInterruptedYellowReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedYellowReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedYellowReachable::#1::#0",
-            "oxsts": "TrafficLightABehaviorInterruptedYellowReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedYellowReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedYellowReachable::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorInterruptedYellowReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedYellowReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedBlackReachable",
-            "oxsts": "TrafficLightABehaviorInterruptedBlackReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedBlackReachable"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedBlackReachable::system",
-            "oxsts": "TrafficLightABehaviorInterruptedBlackReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedBlackReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedBlackReachable::#1::#0",
-            "oxsts": "TrafficLightABehaviorInterruptedBlackReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedBlackReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightABehaviorInterruptedBlackReachable::#1::#0::#0",
-            "oxsts": "TrafficLightABehaviorInterruptedBlackReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightABehaviorInterruptedBlackReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalReachable",
-            "oxsts": "TrafficLightBBehaviorNormalReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalReachable"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalReachable::system",
-            "oxsts": "TrafficLightBBehaviorNormalReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalReachable::#1::#0",
-            "oxsts": "TrafficLightBBehaviorNormalReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalReachable::#1::#0::#0",
-            "oxsts": "TrafficLightBBehaviorNormalReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalYellowReachable",
-            "oxsts": "TrafficLightBBehaviorNormalYellowReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalYellowReachable"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalYellowReachable::system",
-            "oxsts": "TrafficLightBBehaviorNormalYellowReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalYellowReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalYellowReachable::#1::#0",
-            "oxsts": "TrafficLightBBehaviorNormalYellowReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalYellowReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalYellowReachable::#1::#0::#0",
-            "oxsts": "TrafficLightBBehaviorNormalYellowReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalYellowReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalRedReachable",
-            "oxsts": "TrafficLightBBehaviorNormalRedReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalRedReachable"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalRedReachable::system",
-            "oxsts": "TrafficLightBBehaviorNormalRedReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalRedReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalRedReachable::#1::#0",
-            "oxsts": "TrafficLightBBehaviorNormalRedReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalRedReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalRedReachable::#1::#0::#0",
-            "oxsts": "TrafficLightBBehaviorNormalRedReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalRedReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalGreenReachable",
-            "oxsts": "TrafficLightBBehaviorNormalGreenReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalGreenReachable"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalGreenReachable::system",
-            "oxsts": "TrafficLightBBehaviorNormalGreenReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalGreenReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalGreenReachable::#1::#0",
-            "oxsts": "TrafficLightBBehaviorNormalGreenReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalGreenReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightBBehaviorNormalGreenReachable::#1::#0::#0",
-            "oxsts": "TrafficLightBBehaviorNormalGreenReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorNormalGreenReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedReachable",
-            "oxsts": "TrafficLightBBehaviorInterruptedReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedReachable"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedReachable::system",
-            "oxsts": "TrafficLightBBehaviorInterruptedReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedReachable::#1::#0",
-            "oxsts": "TrafficLightBBehaviorInterruptedReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedReachable::#1::#0::#0",
-            "oxsts": "TrafficLightBBehaviorInterruptedReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedYellowReachable",
-            "oxsts": "TrafficLightBBehaviorInterruptedYellowReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedYellowReachable"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedYellowReachable::system",
-            "oxsts": "TrafficLightBBehaviorInterruptedYellowReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedYellowReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedYellowReachable::#1::#0",
-            "oxsts": "TrafficLightBBehaviorInterruptedYellowReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedYellowReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedYellowReachable::#1::#0::#0",
-            "oxsts": "TrafficLightBBehaviorInterruptedYellowReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedYellowReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedBlackReachable",
-            "oxsts": "TrafficLightBBehaviorInterruptedBlackReachable"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedBlackReachable"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedBlackReachable::system",
-            "oxsts": "TrafficLightBBehaviorInterruptedBlackReachable.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedBlackReachable::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedBlackReachable::#1::#0",
-            "oxsts": "TrafficLightBBehaviorInterruptedBlackReachable.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedBlackReachable::objective::requirement1"
         },
         {
             "sysml": "TrafficLightBBehaviorInterruptedBlackReachable::#1::#0::#0",
-            "oxsts": "TrafficLightBBehaviorInterruptedBlackReachable.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightBBehaviorInterruptedBlackReachable::objective::requirement1::constraint1"
         },
         {
             "sysml": "ReachableRedRed",
-            "oxsts": "ReachableRedRed"
+            "oxsts": "semantifyr::sysml::model::ReachableRedRed"
         },
         {
             "sysml": "ReachableRedRed::system",
-            "oxsts": "ReachableRedRed.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ReachableRedRed::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ReachableRedRed::#1::#0",
-            "oxsts": "ReachableRedRed.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ReachableRedRed::objective::requirement1"
         },
         {
             "sysml": "ReachableRedRed::#1::#0::#0",
-            "oxsts": "ReachableRedRed.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ReachableRedRed::objective::requirement1::constraint1"
         },
         {
             "sysml": "ReachableRedGreen",
-            "oxsts": "ReachableRedGreen"
+            "oxsts": "semantifyr::sysml::model::ReachableRedGreen"
         },
         {
             "sysml": "ReachableRedGreen::system",
-            "oxsts": "ReachableRedGreen.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ReachableRedGreen::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ReachableRedGreen::#1::#0",
-            "oxsts": "ReachableRedGreen.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ReachableRedGreen::objective::requirement1"
         },
         {
             "sysml": "ReachableRedGreen::#1::#0::#0",
-            "oxsts": "ReachableRedGreen.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ReachableRedGreen::objective::requirement1::constraint1"
         },
         {
             "sysml": "UnreachableRedGreenViolated",
-            "oxsts": "UnreachableRedGreenViolated"
+            "oxsts": "semantifyr::sysml::model::UnreachableRedGreenViolated"
         },
         {
             "sysml": "UnreachableRedGreenViolated::system",
-            "oxsts": "UnreachableRedGreenViolated.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::UnreachableRedGreenViolated::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "UnreachableRedGreenViolated::#1::#0",
-            "oxsts": "UnreachableRedGreenViolated.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::UnreachableRedGreenViolated::objective::requirement1"
         },
         {
             "sysml": "UnreachableRedGreenViolated::#1::#0::#0",
-            "oxsts": "UnreachableRedGreenViolated.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::UnreachableRedGreenViolated::objective::requirement1::constraint1"
         },
         {
             "sysml": "ReachableRedYellow",
-            "oxsts": "ReachableRedYellow"
+            "oxsts": "semantifyr::sysml::model::ReachableRedYellow"
         },
         {
             "sysml": "ReachableRedYellow::system",
-            "oxsts": "ReachableRedYellow.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ReachableRedYellow::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ReachableRedYellow::#1::#0",
-            "oxsts": "ReachableRedYellow.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ReachableRedYellow::objective::requirement1"
         },
         {
             "sysml": "ReachableRedYellow::#1::#0::#0",
-            "oxsts": "ReachableRedYellow.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ReachableRedYellow::objective::requirement1::constraint1"
         },
         {
             "sysml": "ReachableGreenRed",
-            "oxsts": "ReachableGreenRed"
+            "oxsts": "semantifyr::sysml::model::ReachableGreenRed"
         },
         {
             "sysml": "ReachableGreenRed::system",
-            "oxsts": "ReachableGreenRed.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ReachableGreenRed::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ReachableGreenRed::#1::#0",
-            "oxsts": "ReachableGreenRed.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ReachableGreenRed::objective::requirement1"
         },
         {
             "sysml": "ReachableGreenRed::#1::#0::#0",
-            "oxsts": "ReachableGreenRed.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ReachableGreenRed::objective::requirement1::constraint1"
         },
         {
             "sysml": "UnreachableGreenGreen",
-            "oxsts": "UnreachableGreenGreen"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenGreen"
         },
         {
             "sysml": "UnreachableGreenGreen::system",
-            "oxsts": "UnreachableGreenGreen.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenGreen::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "UnreachableGreenGreen::#1::#0",
-            "oxsts": "UnreachableGreenGreen.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenGreen::objective::requirement1"
         },
         {
             "sysml": "UnreachableGreenGreen::#1::#0::#0",
-            "oxsts": "UnreachableGreenGreen.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenGreen::objective::requirement1::constraint1"
         },
         {
             "sysml": "UnreachableGreenYellow",
-            "oxsts": "UnreachableGreenYellow"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenYellow"
         },
         {
             "sysml": "UnreachableGreenYellow::system",
-            "oxsts": "UnreachableGreenYellow.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenYellow::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "UnreachableGreenYellow::#1::#0",
-            "oxsts": "UnreachableGreenYellow.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenYellow::objective::requirement1"
         },
         {
             "sysml": "UnreachableGreenYellow::#1::#0::#0",
-            "oxsts": "UnreachableGreenYellow.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::UnreachableGreenYellow::objective::requirement1::constraint1"
         },
         {
             "sysml": "ReachableYellowRed",
-            "oxsts": "ReachableYellowRed"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowRed"
         },
         {
             "sysml": "ReachableYellowRed::system",
-            "oxsts": "ReachableYellowRed.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowRed::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ReachableYellowRed::#1::#0",
-            "oxsts": "ReachableYellowRed.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowRed::objective::requirement1"
         },
         {
             "sysml": "ReachableYellowRed::#1::#0::#0",
-            "oxsts": "ReachableYellowRed.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowRed::objective::requirement1::constraint1"
         },
         {
             "sysml": "UnreachableYellowGreen",
-            "oxsts": "UnreachableYellowGreen"
+            "oxsts": "semantifyr::sysml::model::UnreachableYellowGreen"
         },
         {
             "sysml": "UnreachableYellowGreen::system",
-            "oxsts": "UnreachableYellowGreen.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::UnreachableYellowGreen::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "UnreachableYellowGreen::#1::#0",
-            "oxsts": "UnreachableYellowGreen.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::UnreachableYellowGreen::objective::requirement1"
         },
         {
             "sysml": "UnreachableYellowGreen::#1::#0::#0",
-            "oxsts": "UnreachableYellowGreen.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::UnreachableYellowGreen::objective::requirement1::constraint1"
         },
         {
             "sysml": "ReachableYellowYellow",
-            "oxsts": "ReachableYellowYellow"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowYellow"
         },
         {
             "sysml": "ReachableYellowYellow::system",
-            "oxsts": "ReachableYellowYellow.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowYellow::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "ReachableYellowYellow::#1::#0",
-            "oxsts": "ReachableYellowYellow.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowYellow::objective::requirement1"
         },
         {
             "sysml": "ReachableYellowYellow::#1::#0::#0",
-            "oxsts": "ReachableYellowYellow.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::ReachableYellowYellow::objective::requirement1::constraint1"
         },
         {
             "sysml": "TrafficLightAReturnsToNormalAfterInterruptionTestCase",
-            "oxsts": "TrafficLightAReturnsToNormalAfterInterruptionTestCase"
+            "oxsts": "semantifyr::sysml::model::TrafficLightAReturnsToNormalAfterInterruptionTestCase"
         },
         {
             "sysml": "TrafficLightAReturnsToNormalAfterInterruptionTestCase::system",
-            "oxsts": "TrafficLightAReturnsToNormalAfterInterruptionTestCase.system",
-            "type": "CrossroadSystem"
+            "oxsts": "semantifyr::sysml::model::TrafficLightAReturnsToNormalAfterInterruptionTestCase::system",
+            "type": "semantifyr::sysml::model::CrossroadSystem"
         },
         {
             "sysml": "TrafficLightAReturnsToNormalAfterInterruptionTestCase::#1::#0",
-            "oxsts": "TrafficLightAReturnsToNormalAfterInterruptionTestCase.objective.requirement1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightAReturnsToNormalAfterInterruptionTestCase::objective::requirement1"
         },
         {
             "sysml": "TrafficLightAReturnsToNormalAfterInterruptionTestCase::#1::#0::#0",
-            "oxsts": "TrafficLightAReturnsToNormalAfterInterruptionTestCase.objective.requirement1.constraint1"
+            "oxsts": "semantifyr::sysml::model::TrafficLightAReturnsToNormalAfterInterruptionTestCase::objective::requirement1::constraint1"
         }
     ]
 }
