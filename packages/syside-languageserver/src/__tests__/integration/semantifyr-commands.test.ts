@@ -106,6 +106,15 @@ describe("Semantifyr commands over the LSP connection", () => {
         client.dispose();
     });
 
+    it("lists the library documents of the workspace", async () => {
+        const documents = await client.sendRequest<string[]>("semantifyr/libraryDocuments");
+
+        expect(documents).toContain(
+            URI.file(path.join(stdlibPath, "Systems Library", "Parts.sysml")).toString()
+        );
+        expect(documents).not.toContain(uri);
+    }, 120_000);
+
     it("finds the verification cases of the document with their ranges", async () => {
         const cases = await execute<SemantifyrVerificationCase[]>(
             "syside.semantifyr.sysml.verificationCases",
