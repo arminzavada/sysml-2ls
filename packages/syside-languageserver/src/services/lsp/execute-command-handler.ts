@@ -64,11 +64,14 @@ import { RegisterTextEditorCommandsRequest } from "syside-protocol";
 import { makeLinkingScope } from "../../utils/scopes.js";
 import { toSExp } from "../../model/sexp.js";
 import {
+    findSemantifyrSysMLElements,
     findSemantifyrVerificationCases,
     mapSemantifyrTraceToSysML,
     mapSysMLNamespaceToSemantifyr,
     semantifyrFileUri,
+    SemantifyrElementsParameters,
     SemantifyrMapping,
+    SemantifyrSysMLElement,
     SemantifyrTraceParameters,
     SemantifyrVerificationCase,
 } from "./semantifyr/SemantifyrMapper.js";
@@ -575,6 +578,14 @@ export class SysMLExecuteCommandHandler extends AbstractExecuteCommandHandler {
         return this.readCurrentDocument(parameters.uri, (document) => {
             return mapSemantifyrTraceToSysML(document.parseResult.value as Namespace, parameters);
         });
+    }
+
+    @documentCommand("syside.semantifyr.sysml.elements")
+    protected semantifyrElements(
+        parameters: SemantifyrElementsParameters,
+        _ = CancellationToken.None
+    ): (SemantifyrSysMLElement | null)[] {
+        return findSemantifyrSysMLElements(parameters);
     }
 
     // The lock queues behind the update a preceding didOpen or didChange started.

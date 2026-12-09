@@ -18,6 +18,20 @@ export interface SemantifyrNameMap {
     documents?: Record<string, string>;
 }
 
+export interface SemantifyrSysMLElement {
+    element: string;
+    document?: string;
+}
+
+// the exhibit of a state shares the state's OXSTS node, and its later entry wins
+export function entriesByOxsts(nameMap: SemantifyrNameMap): Map<string, SemantifyrNameEntry> {
+    return new Map(
+        nameMap.entries.map((entry) => {
+            return [entry.oxsts, entry];
+        })
+    );
+}
+
 const offset = 0xcbf29ce484222325n;
 const prime = 0x100000001b3n;
 const mask = 0xffffffffffffffffn;

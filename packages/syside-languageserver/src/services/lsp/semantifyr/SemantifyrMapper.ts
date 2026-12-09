@@ -3,12 +3,22 @@ import type { Range } from "vscode-languageserver";
 import { isVerificationCaseDefinition, type Namespace } from "#generated/ast.js";
 import { SemantifyrModelMapper, type SemantifyrMapping } from "./SemantifyrModelMapper.js";
 import { packagedMembers } from "./SemantifyrReach.js";
+import { entriesByOxsts, type SemantifyrSysMLElement } from "./SemantifyrNameMap.js";
 import { SemantifyrTraceGenerator } from "./SemantifyrTraceGenerator.js";
-import { readTraceInput, type SemantifyrTraceParameters } from "./SemantifyrTraceInput.js";
+import {
+    readNameMap,
+    readNames,
+    readTraceInput,
+    type SemantifyrElementsParameters,
+    type SemantifyrTraceParameters,
+} from "./SemantifyrTraceInput.js";
 
 export type { SemantifyrDiagnostic, SemantifyrMapping } from "./SemantifyrModelMapper.js";
-export type { SemantifyrNameMap } from "./SemantifyrNameMap.js";
-export type { SemantifyrTraceParameters } from "./SemantifyrTraceInput.js";
+export type { SemantifyrNameMap, SemantifyrSysMLElement } from "./SemantifyrNameMap.js";
+export type {
+    SemantifyrElementsParameters,
+    SemantifyrTraceParameters,
+} from "./SemantifyrTraceInput.js";
 export { SemantifyrTraceError } from "./SemantifyrTraceInput.js";
 export { semantifyrConstructTable } from "./SemantifyrConstructs.js";
 
@@ -50,4 +60,20 @@ export function mapSemantifyrTraceToSysML(
     parameters: SemantifyrTraceParameters
 ): string {
     return new SemantifyrTraceGenerator(model, readTraceInput(parameters)).generate();
+}
+
+export function findSemantifyrSysMLElements(
+    parameters: SemantifyrElementsParameters
+): (SemantifyrSysMLElement | null)[] {
+    const entries = entriesByOxsts(readNameMap(parameters.nameMap));
+    return readNames(parameters.names).map((name) => {
+        const entry = entries.get(name);
+        if (!entry) {
+            return null;
+        }
+        return {
+            element: entry.sysml,
+            ...(entry.document !== undefined ? { document: entry.document } : {}),
+        };
+    });
 }

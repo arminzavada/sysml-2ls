@@ -52,6 +52,11 @@ export interface SemantifyrTraceParameters {
     nameMap: unknown;
 }
 
+export interface SemantifyrElementsParameters {
+    nameMap: unknown;
+    names: unknown;
+}
+
 export interface SemantifyrTraceInput {
     verificationCase: string;
     verdict: "pass" | "fail";
@@ -145,7 +150,7 @@ const call: Check = (value, location) => {
     })(value, location);
 };
 
-const checks: Record<"report" | "nameMap", Check> = {
+const checks: Record<"report" | "nameMap" | "names", Check> = {
     report: object(
         {
             verificationCase: string,
@@ -182,6 +187,7 @@ const checks: Record<"report" | "nameMap", Check> = {
         },
         ["documents"]
     ),
+    names: array(string),
 };
 
 const verdicts: Record<string, "pass" | "fail"> = {
@@ -214,9 +220,19 @@ function checkStates(trace: SemantifyrReportTrace): void {
     });
 }
 
+export function readNameMap(nameMap: unknown): SemantifyrNameMap {
+    checks.nameMap(nameMap, "names.json");
+    return nameMap as SemantifyrNameMap;
+}
+
+export function readNames(names: unknown): string[] {
+    checks.names(names, "names");
+    return names as string[];
+}
+
 export function readTraceInput(parameters: SemantifyrTraceParameters): SemantifyrTraceInput {
     checks.report(parameters.report, "report.json");
-    checks.nameMap(parameters.nameMap, "names.json");
+    const nameMap = readNameMap(parameters.nameMap);
     const report = parameters.report as SemantifyrReport;
     const verdict = verdicts[report.result.verdict];
     if (verdict === undefined) {
@@ -234,6 +250,6 @@ export function readTraceInput(parameters: SemantifyrTraceParameters): Semantify
         verificationCase: report.verificationCase,
         verdict,
         trace,
-        nameMap: parameters.nameMap as SemantifyrNameMap,
+        nameMap,
     };
 }

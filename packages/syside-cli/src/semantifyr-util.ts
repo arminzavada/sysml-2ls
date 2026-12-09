@@ -30,6 +30,7 @@ import {
     mapSysMLNamespaceToSemantifyr,
     semantifyrFileExtension,
     mapSemantifyrTraceToSysML,
+    findSemantifyrSysMLElements,
     semantifyrConstructTable,
     SysMLBuildOptions,
     SysMLSharedServices,
@@ -374,6 +375,27 @@ export const traceAction = async (
 
     await writeOutput(outputFile, sysmlTrace);
     console.log(chalk.green(`Generated ${reportFile} -> ${outputFile}`));
+};
+
+export const elementsAction = async (
+    nameMapFile: string,
+    names: string[],
+    options: OutputOptions
+): Promise<void> => {
+    if (!fs.existsSync(nameMapFile)) {
+        console.error(chalk.red(`File ${nameMapFile} doesn't exist.`));
+        process.exit(1);
+    }
+    const elements = findSemantifyrSysMLElements({
+        nameMap: JSON.parse(await fsp.readFile(nameMapFile, "utf-8")),
+        names,
+    });
+    const answer = JSON.stringify(elements, undefined, 4) + "\n";
+    if (options.output === undefined) {
+        process.stdout.write(answer);
+        return;
+    }
+    await writeOutput(options.output, answer);
 };
 
 export const constructsAction = async (options: OutputOptions): Promise<void> => {

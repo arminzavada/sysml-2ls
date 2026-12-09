@@ -15,6 +15,7 @@ import { startServer } from "../../launch/index.js";
 import { SysMLNodeFileSystem } from "../../node/node-file-system-provider.js";
 import type {
     SemantifyrMapping,
+    SemantifyrSysMLElement,
     SemantifyrVerificationCase,
 } from "../../services/lsp/semantifyr/SemantifyrMapper.js";
 import { ClientParams } from "../../testing/index.js";
@@ -153,6 +154,28 @@ describe("Semantifyr commands over the LSP connection", () => {
         });
 
         expect(model).toContain(`package ${caseName}Trace {`);
+    }, 120_000);
+
+    it("returns the SysML element the name map pairs with each OXSTS name, or null", async () => {
+        const mapping = await execute<SemantifyrMapping>("syside.semantifyr.sysml.oxsts", uri);
+
+        const elements = await execute<(SemantifyrSysMLElement | null)[]>(
+            "syside.semantifyr.sysml.elements",
+            {
+                nameMap: mapping.nameMap,
+                names: [
+                    "semantifyr::sysml::model::ControllerOperatingReachable",
+                    "semantifyr::sysml::model::Missing",
+                ],
+            }
+        );
+
+        expect(elements).toEqual([
+            {
+                element: "ControllerOperatingReachable",
+            },
+            null,
+        ]);
     }, 120_000);
 
     it("sees an edit made just before the command", async () => {

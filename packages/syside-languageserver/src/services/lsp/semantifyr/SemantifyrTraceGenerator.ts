@@ -26,7 +26,7 @@ import {
     transitionSource,
     transitionTarget,
 } from "./SemantifyrElementPath.js";
-import { hashModelText, type SemantifyrNameEntry } from "./SemantifyrNameMap.js";
+import { entriesByOxsts, hashModelText, type SemantifyrNameEntry } from "./SemantifyrNameMap.js";
 import { documentPath, reach } from "./SemantifyrReach.js";
 import {
     SemantifyrTraceError,
@@ -196,7 +196,7 @@ function parseDecimal(text: string): Fraction {
 }
 
 export class SemantifyrTraceGenerator {
-    private readonly byOxsts = new Map<string, SemantifyrNameEntry>();
+    private readonly byOxsts: Map<string, SemantifyrNameEntry>;
     private readonly states = new Map<string, StateInstance>();
     private readonly verificationCase: Element;
     private readonly caseClass: string;
@@ -237,9 +237,7 @@ export class SemantifyrTraceGenerator {
                 );
             }
         }
-        for (const entry of input.nameMap.entries) {
-            this.byOxsts.set(entry.oxsts, entry);
-        }
+        this.byOxsts = entriesByOxsts(input.nameMap);
         const caseEntry = input.nameMap.entries.find((entry) => {
             return (
                 entry.oxsts === input.verificationCase &&

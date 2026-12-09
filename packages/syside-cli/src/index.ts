@@ -22,6 +22,7 @@ import {
     compileAction,
     compileBatchAction,
     constructsAction,
+    elementsAction,
     traceAction,
     validateAction,
 } from "./semantifyr-util.js";
@@ -99,6 +100,14 @@ program
     )
     .description("Generate the SysML trace model of a Semantifyr trace")
     .action(traceAction);
+
+program
+    .command("elements")
+    .argument("<name map file>", "The names.json the compile command wrote beside the output")
+    .argument("<names...>", "The OXSTS qualified names to look up")
+    .option("-o, --output <file>", "Output file path (default: standard output)")
+    .description("Print the SysML elements the name map pairs with OXSTS qualified names, as JSON")
+    .action(elementsAction);
 
 program
     .command("constructs")
