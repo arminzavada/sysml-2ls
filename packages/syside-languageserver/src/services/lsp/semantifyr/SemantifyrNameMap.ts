@@ -19,7 +19,7 @@ export interface SemantifyrNameMap {
 }
 
 export interface SemantifyrSysMLElement {
-    element: string;
+    path: string;
     document?: string;
 }
 

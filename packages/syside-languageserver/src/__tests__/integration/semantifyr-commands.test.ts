@@ -172,7 +172,7 @@ describe("Semantifyr commands over the LSP connection", () => {
 
         expect(elements).toEqual([
             {
-                element: "ControllerOperatingReachable",
+                path: "ControllerOperatingReachable",
             },
             null,
         ]);

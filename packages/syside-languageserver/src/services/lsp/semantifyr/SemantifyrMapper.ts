@@ -72,7 +72,7 @@ export function findSemantifyrSysMLElements(
             return null;
         }
         return {
-            element: entry.sysml,
+            path: entry.sysml,
             ...(entry.document !== undefined ? { document: entry.document } : {}),
         };
     });

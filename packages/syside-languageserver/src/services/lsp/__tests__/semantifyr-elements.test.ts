@@ -26,7 +26,7 @@ describe("findSemantifyrSysMLElements", () => {
             })
         ).toEqual([
             {
-                element: "Library::Lamp",
+                path: "Library::Lamp",
                 document: "library/Lamp.sysml",
             },
         ]);
