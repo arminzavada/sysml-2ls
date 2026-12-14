@@ -103,15 +103,6 @@ const errorCases: ErrorCase[] = [
         model: waiting("accept Signal via input then Busy;"),
         located: "accept Signal via input then Busy;",
     },
-    {
-        error: "successionCycle",
-        model: machine(
-            "",
-            "state Busy { entry action steps { action one assign count := 1; action two assign count := 2; first one then two; first two then one; } }"
-        ),
-        located:
-            "action steps { action one assign count := 1; action two assign count := 2; first one then two; first two then one; }",
-    },
 ];
 
 const cases: ConstructCase[] = [
@@ -693,7 +684,7 @@ part def Special :> Plant {
             "",
             "state Busy { entry action { action later assign count := 2; action sooner assign count := 1; first sooner then later; } }"
         ),
-        emits: "contains sooner: AssignmentAction subsets children",
+        emits: "redefine refers earlierOccurrence: Action = sooner",
     },
     {
         construct: "actionOther",
@@ -1232,6 +1223,65 @@ part def Machine {
     }
     contains free: BooleanAttribute subsets attributes
 }
+`);
+    });
+
+    it("emits a composite action's children and successions as written, in source order, a cycle included", async () => {
+        const model = `
+${header}
+part def Machine {
+    attribute count : Integer := 0;
+    exhibit state Behaviour {
+        entry; then Idle;
+        state Idle {
+            entry action steps {
+                action later assign count := 2;
+                action sooner assign count := 1;
+                first sooner then later;
+                action waypoint;
+                first later then waypoint;
+                then action last;
+                first last then sooner;
+            }
+        }
+    }
+}
+`;
+        const { oxsts, diagnostics } = await translate(model);
+
+        expect(diagnostics).toEqual([]);
+        expect(oxsts).toContain(`            redefine contains entryAction: CompositeAction {
+                contains later: AssignmentAction subsets children {
+                    redefine refers attribute: Attribute = count
+                    redefine contains expression: LiteralIntegerExpression {
+                        redefine refers value: int = 2
+                    }
+                }
+                contains sooner: AssignmentAction subsets children {
+                    redefine refers attribute: Attribute = count
+                    redefine contains expression: LiteralIntegerExpression {
+                        redefine refers value: int = 1
+                    }
+                }
+                contains succession1: Succession subsets successions {
+                    redefine refers earlierOccurrence: Action = sooner
+                    redefine refers laterOccurrence: Action = later
+                }
+                contains waypoint: CompositeAction subsets children
+                contains succession2: Succession subsets successions {
+                    redefine refers earlierOccurrence: Action = later
+                    redefine refers laterOccurrence: Action = waypoint
+                }
+                contains succession3: Succession subsets successions {
+                    redefine refers earlierOccurrence: Action = waypoint
+                    redefine refers laterOccurrence: Action = last
+                }
+                contains last: CompositeAction subsets children
+                contains succession4: Succession subsets successions {
+                    redefine refers earlierOccurrence: Action = last
+                    redefine refers laterOccurrence: Action = sooner
+                }
+            }
 `);
     });
 });

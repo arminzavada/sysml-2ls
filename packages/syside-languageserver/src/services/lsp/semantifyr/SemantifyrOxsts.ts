@@ -107,6 +107,7 @@ export const libraryClasses = [
     "SendItemAction",
     "State",
     "StateNode",
+    "Succession",
     "TemporalOperatorExpression",
     "Transition",
     "UnaryMinusExpression",
@@ -185,7 +186,7 @@ export const transitionMembers = [
 
 export const anythingMembers = ["children", "parent"];
 
-export const compositeMembers = ["children"];
+export const compositeMembers = ["children", "successions"];
 
 export const requirementMembers = [
     "checkedConstraint",

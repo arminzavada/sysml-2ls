@@ -473,7 +473,6 @@ export const SemantifyrErrors = {
     assignmentToBound: "Semantifyr does not support an assignment to a bound attribute",
     initialGuardClosed: "This initial transition can never be taken",
     transitionWithoutSource: "No state usage precedes this transition without 'first'",
-    successionCycle: "Semantifyr requires the successions of a composite action to be acyclic",
     translationFailure: "Semantifyr cannot translate this element",
 } as const satisfies Record<string, string>;
 
