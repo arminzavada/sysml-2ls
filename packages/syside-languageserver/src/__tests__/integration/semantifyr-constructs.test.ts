@@ -684,12 +684,24 @@ part def Special :> Plant {
             "",
             "state Busy { entry action { action later assign count := 2; action sooner assign count := 1; first sooner then later; } }"
         ),
-        emits: "redefine refers earlierOccurrence: Action = sooner",
+        emits: "redefine refers earlierOccurrence: Occurrence = sooner",
     },
     {
         construct: "actionOther",
         model: machine("", "state Busy { entry action { if count > 1 { assign count := 1; } } }"),
         located: "if count > 1 { assign count := 1; }",
+    },
+    {
+        construct: "actionOther",
+        model: machine(
+            "",
+            `state Busy {
+            entry action {
+                then action only assign count := 1;
+            }
+        }`
+        ),
+        located: "then",
     },
     {
         construct: "actionAcceptOrControl",
@@ -1264,24 +1276,100 @@ part def Machine {
                     }
                 }
                 contains succession1: Succession subsets successions {
-                    redefine refers earlierOccurrence: Action = sooner
-                    redefine refers laterOccurrence: Action = later
+                    redefine refers earlierOccurrence: Occurrence = sooner
+                    redefine refers laterOccurrence: Occurrence = later
                 }
                 contains waypoint: CompositeAction subsets subactions
                 contains succession2: Succession subsets successions {
-                    redefine refers earlierOccurrence: Action = later
-                    redefine refers laterOccurrence: Action = waypoint
+                    redefine refers earlierOccurrence: Occurrence = later
+                    redefine refers laterOccurrence: Occurrence = waypoint
                 }
                 contains succession3: Succession subsets successions {
-                    redefine refers earlierOccurrence: Action = waypoint
-                    redefine refers laterOccurrence: Action = last
+                    redefine refers earlierOccurrence: Occurrence = waypoint
+                    redefine refers laterOccurrence: Occurrence = last
                 }
                 contains last: CompositeAction subsets subactions
                 contains succession4: Succession subsets successions {
-                    redefine refers earlierOccurrence: Action = last
-                    redefine refers laterOccurrence: Action = sooner
+                    redefine refers earlierOccurrence: Occurrence = last
+                    redefine refers laterOccurrence: Occurrence = sooner
                 }
             }
 `);
+    });
+
+    // each succession of the OXSTS as `earlier -> later`
+    const successions = async (body: string): Promise<string[]> => {
+        const { oxsts, diagnostics } = await translate(`
+${header}
+part def Machine {
+    attribute count : Integer := 0;
+    exhibit state Behaviour {
+        entry; then Idle;
+        state Idle {
+            entry action steps {${body}
+            }
+        }
+    }
+}
+`);
+        expect(diagnostics).toEqual([]);
+        const lines = (oxsts ?? "").split("\n").map((line) => {
+            return line.trim();
+        });
+        const ends = (feature: string): string[] => {
+            return lines.flatMap((line) => {
+                const end = new RegExp(`^redefine refers ${feature}: Occurrence = (.+)$`).exec(
+                    line
+                );
+                return end ? [end[1]] : [];
+            });
+        };
+        const later = ends("laterOccurrence");
+        return ends("earlierOccurrence").map((earlier, index) => {
+            return `${earlier} -> ${later[index]}`;
+        });
+    };
+
+    it.each([
+        {
+            form: "`first start then a`",
+            body: `
+                action a assign count := 1;
+                first start then a;`,
+            ends: ["start -> a"],
+        },
+        {
+            form: "`first a then done`",
+            body: `
+                action a assign count := 1;
+                first a then done;`,
+            ends: ["a -> done"],
+        },
+        {
+            form: "`then done` after an action",
+            body: `
+                action a assign count := 1;
+                then done;`,
+            ends: ["a -> done"],
+        },
+        {
+            form: "`first start; then action a`",
+            body: `
+                first start;
+                then action a assign count := 1;`,
+            ends: ["start -> a"],
+        },
+        {
+            form: "a nested end, `first a.x then b`",
+            body: `
+                action a {
+                    action x assign count := 1;
+                }
+                action b assign count := 2;
+                first a.x then b;`,
+            ends: ["a.x -> b"],
+        },
+    ])("emits $form with its ends as written", async ({ body, ends }) => {
+        expect(await successions(body)).toEqual(ends);
     });
 });

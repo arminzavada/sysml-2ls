@@ -362,7 +362,7 @@ export const SemantifyrConstructs = {
         "the children run one after another, never concurrently"
     ),
     succession: abstracted(
-        "Successions between the children of a composite action",
+        "Successions of a composite action between its actions, nested actions, `start` and `done`",
         "the children run in an order consistent with the successions"
     ),
     actionAcceptOrControl: planned(
@@ -370,7 +370,7 @@ export const SemantifyrConstructs = {
         "Semantifyr does not support accept actions inside actions and control nodes"
     ),
     actionOther: unsupported(
-        "Other action: if, loops, `perform` by reference, `then done`",
+        "Other action: if, loops, `perform` by reference, a succession end naming no action",
         "Semantifyr does not support this action"
     ),
     regionsAssignOne: warned(

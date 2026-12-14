@@ -98,6 +98,7 @@ export const libraryClasses = [
     "MultiplicationOperatorExpression",
     "MustAlways",
     "NormalPort",
+    "Occurrence",
     "OrOperatorExpression",
     "ParallelState",
     "Part",
@@ -186,7 +187,7 @@ export const transitionMembers = [
 
 export const anythingMembers = ["children", "parent"];
 
-export const compositeMembers = ["subactions", "successions"];
+export const compositeMembers = ["done", "start", "subactions", "successions"];
 
 export const requirementMembers = [
     "checkedConstraint",

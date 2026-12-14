@@ -31,6 +31,7 @@ import {
     isMultiplicityRange,
     isObjectiveMembership,
     isOperatorExpression,
+    isOccurrenceUsage,
     isOwningMembership,
     isPartDefinition,
     isPartUsage,
@@ -1616,7 +1617,7 @@ export class SemantifyrModelMapper {
         this.refuse(action, "actionOther");
     }
 
-    // a succession without an end takes the action before it as its source and the action after it as its target
+    // an end the succession leaves out is the nearest occurrence before it, `first x;` included, or the action after it
     private mapSuccession(
         parent: OxstsNode,
         action: ActionUsage,
@@ -1624,21 +1625,25 @@ export class SemantifyrModelMapper {
         members: Element[],
         index: number
     ): void {
-        const ends = succession.ends.map((end) => {
+        const [source, target] = succession.ends.map((end, position) => {
             const subsetting = (end.target as Feature | undefined)?.heritage.find(
                 isReferenceSubsetting
             );
-            return subsetting ? referenced(subsetting.targetRef) : undefined;
+            if (subsetting?.targetChain) {
+                return subsetting.targetChain.typeRelationships.flatMap((relationship) => {
+                    const element = referenced(relationship.targetRef);
+                    return element ? [element] : [];
+                });
+            }
+            const element = subsetting
+                ? referenced(subsetting.targetRef)
+                : position === 0
+                  ? this.previousOccurrence(action, succession)
+                  : members.slice(index + 1).find(isActionUsage);
+            return element ? [element] : [];
         });
-        const source = ends[0] ?? members.slice(0, index).reverse().find(isActionUsage);
-        const target = ends[1] ?? members.slice(index + 1).find(isActionUsage);
-        if (isLibraryFeature(target, "done", action) || !source || !target) {
-            this.refuse(succession, "actionOther");
-        }
-        // an end other than a child, such as `start`, has no counterpart in the library
-        if (!members.includes(source) || !members.includes(target)) {
-            return;
-        }
+        const earlier = this.successionEnd(succession, source);
+        const later = this.successionEnd(succession, target);
         const name = parent.scope.claim(succession.declaredName, "succession");
         const node = new OxstsNode(
             parent,
@@ -1646,14 +1651,65 @@ export class SemantifyrModelMapper {
             () => `contains ${name}: Succession subsets successions`
         );
         this.declare(succession, node);
-        const end = (feature: string, element: Element): void => {
-            const endNode = this.nodeOf(element, succession);
-            new OxstsNode(node, feature, () => {
-                return `redefine refers ${feature}: Action = ${endNode().relativeTo(node)}`;
+        new OxstsNode(node, "earlierOccurrence", () => {
+            return `redefine refers earlierOccurrence: Occurrence = ${earlier(node)}`;
+        });
+        new OxstsNode(node, "laterOccurrence", () => {
+            return `redefine refers laterOccurrence: Occurrence = ${later(node)}`;
+        });
+    }
+
+    private previousOccurrence(
+        action: ActionUsage,
+        succession: SuccessionAsUsage
+    ): Element | undefined {
+        const memberships = action.children.slice(
+            0,
+            action.children.indexOf(succession.$container as Membership)
+        );
+        for (const membership of memberships.reverse()) {
+            if (isImport(membership) || (membership as Membership).isAlias) {
+                continue;
+            }
+            const target = (membership as Membership).target as Element | undefined;
+            if (target?.$container !== membership) {
+                return referenced((membership as Membership).targetRef);
+            }
+            if (isOccurrenceUsage(target) && !isTransitionUsage(target)) {
+                return target;
+            }
+        }
+        return undefined;
+    }
+
+    // an end as written, `start` and `done` by name, an action by its path from the succession
+    private successionEnd(
+        succession: SuccessionAsUsage,
+        chain: Element[] = []
+    ): (from: OxstsNode) => string {
+        if (chain.length === 0) {
+            this.refuse(succession, "actionOther");
+        }
+        const segments = chain.map((element, position): ((from: OxstsNode) => string) => {
+            const snapshot = ["start", "done"].find((name) => {
+                return isLibraryFeature(element, name, succession);
             });
+            if (snapshot !== undefined) {
+                return () => snapshot;
+            }
+            if (!isActionUsage(element)) {
+                this.refuse(succession, "actionOther");
+            }
+            const node = this.nodeOf(element, succession);
+            return (from) => (position === 0 ? node().relativeTo(from) : node().name);
+        });
+        return (from) => {
+            return segments
+                .map((segment) => {
+                    return segment(from);
+                })
+                .join(".");
         };
-        end("earlierOccurrence", source);
-        end("laterOccurrence", target);
     }
 
     // `temporal` admits mustAlways and eventually here: at the root of a constraint, below its negations only
