@@ -1251,13 +1251,13 @@ part def Machine {
 
         expect(diagnostics).toEqual([]);
         expect(oxsts).toContain(`            redefine contains entryAction: CompositeAction {
-                contains later: AssignmentAction subsets children {
+                contains later: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = count
                     redefine contains expression: LiteralIntegerExpression {
                         redefine refers value: int = 2
                     }
                 }
-                contains sooner: AssignmentAction subsets children {
+                contains sooner: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = count
                     redefine contains expression: LiteralIntegerExpression {
                         redefine refers value: int = 1
@@ -1267,7 +1267,7 @@ part def Machine {
                     redefine refers earlierOccurrence: Action = sooner
                     redefine refers laterOccurrence: Action = later
                 }
-                contains waypoint: CompositeAction subsets children
+                contains waypoint: CompositeAction subsets subactions
                 contains succession2: Succession subsets successions {
                     redefine refers earlierOccurrence: Action = later
                     redefine refers laterOccurrence: Action = waypoint
@@ -1276,7 +1276,7 @@ part def Machine {
                     redefine refers earlierOccurrence: Action = waypoint
                     redefine refers laterOccurrence: Action = last
                 }
-                contains last: CompositeAction subsets children
+                contains last: CompositeAction subsets subactions
                 contains succession4: Succession subsets successions {
                     redefine refers earlierOccurrence: Action = last
                     redefine refers laterOccurrence: Action = sooner

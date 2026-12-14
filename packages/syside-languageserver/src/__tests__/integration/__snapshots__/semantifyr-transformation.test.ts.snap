@@ -1193,7 +1193,7 @@ class Spacecraft : Part {
                             }
                         }
                         redefine contains action: CompositeAction {
-                            contains assignment1: AssignmentAction subsets children {
+                            contains assignment1: AssignmentAction subsets subactions {
                                 redefine refers attribute: Attribute = data
                                 redefine contains expression: MinusOperatorExpression {
                                     redefine contains left: AttributeReferenceExpression {
@@ -1204,7 +1204,7 @@ class Spacecraft : Part {
                                     }
                                 }
                             }
-                            contains send1: SendItemAction subsets children {
+                            contains send1: SendItemAction subsets subactions {
                                 redefine refers viaPort: Port = dataPort
                                 redefine refers payload: Item = global_Data
                             }
@@ -2246,11 +2246,11 @@ class CentralController : Part {
                     redefine refers afterTime: int = 1
                 }
                 redefine contains action: CompositeAction {
-                    contains send1: SendItemAction subsets children {
+                    contains send1: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlA
                         redefine refers payload: Item = global_Toggle
                     }
-                    contains send2: SendItemAction subsets children {
+                    contains send2: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlB
                         redefine refers payload: Item = global_Toggle
                     }
@@ -2263,7 +2263,7 @@ class CentralController : Part {
                     redefine refers afterTime: int = 2
                 }
                 redefine contains action: CompositeAction {
-                    contains send1: SendItemAction subsets children {
+                    contains send1: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlA
                         redefine refers payload: Item = global_Toggle
                     }
@@ -2276,7 +2276,7 @@ class CentralController : Part {
                     redefine refers afterTime: int = 2
                 }
                 redefine contains action: CompositeAction {
-                    contains send1: SendItemAction subsets children {
+                    contains send1: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlA
                         redefine refers payload: Item = global_Toggle
                     }
@@ -2289,11 +2289,11 @@ class CentralController : Part {
                     redefine refers afterTime: int = 1
                 }
                 redefine contains action: CompositeAction {
-                    contains send1: SendItemAction subsets children {
+                    contains send1: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlA
                         redefine refers payload: Item = global_Toggle
                     }
-                    contains send2: SendItemAction subsets children {
+                    contains send2: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlB
                         redefine refers payload: Item = global_Toggle
                     }
@@ -2306,7 +2306,7 @@ class CentralController : Part {
                     redefine refers afterTime: int = 2
                 }
                 redefine contains action: CompositeAction {
-                    contains send1: SendItemAction subsets children {
+                    contains send1: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlB
                         redefine refers payload: Item = global_Toggle
                     }
@@ -2319,11 +2319,11 @@ class CentralController : Part {
                     redefine refers afterTime: int = 1
                 }
                 redefine contains action: CompositeAction {
-                    contains send1: SendItemAction subsets children {
+                    contains send1: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlA
                         redefine refers payload: Item = global_Toggle
                     }
-                    contains send2: SendItemAction subsets children {
+                    contains send2: SendItemAction subsets subactions {
                         redefine refers viaPort: Port = controlB
                         redefine refers payload: Item = global_Toggle
                     }
@@ -2332,21 +2332,21 @@ class CentralController : Part {
         }
         contains Interrupted: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = controlA
                     redefine refers payload: Item = global_Police
                 }
-                contains send2: SendItemAction subsets children {
+                contains send2: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = controlB
                     redefine refers payload: Item = global_Police
                 }
             }
             redefine contains exitAction: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = controlA
                     redefine refers payload: Item = global_Police
                 }
-                contains send2: SendItemAction subsets children {
+                contains send2: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = controlB
                     redefine refers payload: Item = global_Police
                 }
@@ -3124,7 +3124,7 @@ class AccessController : Part {
                 redefine refers payload: Item = global_BadgeScanned
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = step
                     redefine contains expression: LiteralIntegerExpression {
                         redefine refers value: int = 1
@@ -3140,7 +3140,7 @@ class AccessController : Part {
                 redefine refers payload: Item = global_AccessGranted
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = step
                     redefine contains expression: LiteralIntegerExpression {
                         redefine refers value: int = 2
@@ -3156,7 +3156,7 @@ class AccessController : Part {
                 redefine refers payload: Item = global_DoorOpened
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = step
                     redefine contains expression: LiteralIntegerExpression {
                         redefine refers value: int = 3
@@ -3172,7 +3172,7 @@ class AccessController : Part {
                 redefine refers payload: Item = global_DoorClosed
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = step
                     redefine contains expression: LiteralIntegerExpression {
                         redefine refers value: int = 4
@@ -3378,7 +3378,7 @@ class Producer : Part {
             redefine refers from: StateNode = Idle
             redefine refers to: StateNode = SentOldest
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = output
                     redefine refers payload: Item = global_Oldest
                 }
@@ -3388,7 +3388,7 @@ class Producer : Part {
             redefine refers from: StateNode = SentOldest
             redefine refers to: StateNode = SentMiddle
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = output
                     redefine refers payload: Item = global_Middle
                 }
@@ -3398,7 +3398,7 @@ class Producer : Part {
             redefine refers from: StateNode = SentMiddle
             redefine refers to: StateNode = SentNewest
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = output
                     redefine refers payload: Item = global_Newest
                 }
@@ -3622,7 +3622,7 @@ class Track : Part {
                 redefine refers payload: Item = global_ApproachSignal
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = controller
                     redefine refers payload: Item = global_TrainApproaching
                 }
@@ -3652,7 +3652,7 @@ class Track : Part {
                 redefine refers payload: Item = global_LeaveSignal
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = controller
                     redefine refers payload: Item = global_TrainLeft
                 }
@@ -3680,7 +3680,7 @@ class Controller : Part {
                 redefine refers payload: Item = global_TrainApproaching
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = barrier
                     redefine refers payload: Item = global_Lower
                 }
@@ -3694,7 +3694,7 @@ class Controller : Part {
                 redefine refers payload: Item = global_TrainApproaching
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = barrier
                     redefine refers payload: Item = global_Lower
                 }
@@ -3708,7 +3708,7 @@ class Controller : Part {
                 redefine refers payload: Item = global_TrainLeft
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = barrier
                     redefine refers payload: Item = global_Lift
                 }
@@ -3722,7 +3722,7 @@ class Controller : Part {
                 redefine refers payload: Item = global_TrainLeft
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = barrier
                     redefine refers payload: Item = global_Lift
                 }
@@ -3913,7 +3913,7 @@ class Orion_Master_SM : Part {
         contains Connecting: State subsets states
         contains Connected: ParallelState subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = is_Connected
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -3921,7 +3921,7 @@ class Orion_Master_SM : Part {
                 }
             }
             redefine contains exitAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = is_Connected
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = false
@@ -3941,7 +3941,7 @@ class Orion_Master_SM : Part {
                         redefine refers afterTime: int = 4
                     }
                     redefine contains action: CompositeAction {
-                        contains send1: SendItemAction subsets children {
+                        contains send1: SendItemAction subsets subactions {
                             redefine refers viaPort: Port = Send_StateMachine_Port
                             redefine refers payload: Item = global_OrionKeepAlive
                         }
@@ -3955,7 +3955,7 @@ class Orion_Master_SM : Part {
                         redefine refers payload: Item = global_Operation_Call_SendData
                     }
                     redefine contains action: CompositeAction {
-                        contains send1: SendItemAction subsets children {
+                        contains send1: SendItemAction subsets subactions {
                             redefine refers viaPort: Port = Send_StateMachine_Port
                             redefine refers payload: Item = global_OrionAppData
                         }
@@ -3983,7 +3983,7 @@ class Orion_Master_SM : Part {
                         redefine refers payload: Item = global_OrionAppData
                     }
                     redefine contains action: CompositeAction {
-                        contains send1: SendItemAction subsets children {
+                        contains send1: SendItemAction subsets subactions {
                             redefine refers viaPort: Port = Process_StateMachine_Port
                             redefine refers payload: Item = global_OrionAppData
                         }
@@ -4012,7 +4012,7 @@ class Orion_Master_SM : Part {
                 redefine refers afterTime: int = 5
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionConnReq
                 }
@@ -4026,7 +4026,7 @@ class Orion_Master_SM : Part {
                 redefine refers payload: Item = global_Operation_Call_Connect
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionConnReq
                 }
@@ -4040,7 +4040,7 @@ class Orion_Master_SM : Part {
                 redefine refers payload: Item = global_OrionConnResp
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionConnConf
                 }
@@ -4158,7 +4158,7 @@ class Orion_Master_SM : Part {
                 }
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionDisconn
                 }
@@ -4173,7 +4173,7 @@ class Orion_Master_SM : Part {
                 }
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionDisconn
                 }
@@ -4206,7 +4206,7 @@ class Orion_Slave_SM : Part {
                         redefine refers afterTime: int = 4
                     }
                     redefine contains action: CompositeAction {
-                        contains send1: SendItemAction subsets children {
+                        contains send1: SendItemAction subsets subactions {
                             redefine refers viaPort: Port = Send_StateMachine_Port
                             redefine refers payload: Item = global_OrionKeepAlive
                         }
@@ -4220,7 +4220,7 @@ class Orion_Slave_SM : Part {
                         redefine refers payload: Item = global_Operation_Call_SendData
                     }
                     redefine contains action: CompositeAction {
-                        contains send1: SendItemAction subsets children {
+                        contains send1: SendItemAction subsets subactions {
                             redefine refers viaPort: Port = Send_StateMachine_Port
                             redefine refers payload: Item = global_OrionAppData
                         }
@@ -4248,7 +4248,7 @@ class Orion_Slave_SM : Part {
                         redefine refers payload: Item = global_OrionAppData
                     }
                     redefine contains action: CompositeAction {
-                        contains send1: SendItemAction subsets children {
+                        contains send1: SendItemAction subsets subactions {
                             redefine refers viaPort: Port = Process_StateMachine_Port
                             redefine refers payload: Item = global_OrionAppData
                         }
@@ -4278,7 +4278,7 @@ class Orion_Slave_SM : Part {
                 redefine refers payload: Item = global_OrionConnReq
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionConnResp
                 }
@@ -4292,7 +4292,7 @@ class Orion_Slave_SM : Part {
                 redefine refers payload: Item = global_OrionConnConf
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Handle_StateMachine_Port
                     redefine refers payload: Item = global_OrionConnConf
                 }
@@ -4410,7 +4410,7 @@ class Orion_Slave_SM : Part {
                 }
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionDisconn
                 }
@@ -4425,7 +4425,7 @@ class Orion_Slave_SM : Part {
                 }
             }
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = Send_StateMachine_Port
                     redefine refers payload: Item = global_OrionDisconn
                 }
@@ -4659,7 +4659,7 @@ class PowerManager : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains On: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = charge
                     redefine contains expression: MinusOperatorExpression {
                         redefine contains left: AttributeReferenceExpression {
@@ -4674,7 +4674,7 @@ class PowerManager : Part {
         }
         contains PowerCritical: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = charge
                     redefine contains expression: MinusOperatorExpression {
                         redefine contains left: AttributeReferenceExpression {
@@ -4980,7 +4980,7 @@ class EntryActionModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains S1: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = entered
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5006,7 +5006,7 @@ class ExitActionModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains S1: State subsets states {
             redefine contains exitAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = exited
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5053,7 +5053,7 @@ class TransitionDoActionModel : Part {
                 redefine refers payload: Item = global_EventE
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = actionFired
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5091,7 +5091,7 @@ class HierarchicalExitModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             redefine contains exitAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = outerExited
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5150,7 +5150,7 @@ class TransitionPriorityModel : Part {
                     redefine refers payload: Item = global_EventE
                 }
                 redefine contains action: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = innerFired
                         redefine contains expression: LiteralBooleanExpression {
                             redefine refers value: bool = true
@@ -5172,7 +5172,7 @@ class TransitionPriorityModel : Part {
                 redefine refers payload: Item = global_EventE
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = outerFired
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5267,7 +5267,7 @@ class GuardedTransitionModel : Part {
                 }
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = counter
                     redefine contains expression: PlusOperatorExpression {
                         redefine contains left: AttributeReferenceExpression {
@@ -5310,7 +5310,7 @@ class SenderPartModel : Part {
             redefine refers from: StateNode = Idle
             redefine refers to: StateNode = Sent
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = output
                     redefine refers payload: Item = global_MessageM
                 }
@@ -5331,7 +5331,7 @@ class ReceiverPartModel : Part {
         contains Idle: State subsets states
         contains Got: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = received
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5392,7 +5392,7 @@ class CrossHierarchyTransitionModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             redefine contains exitAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = outerExited
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5401,7 +5401,7 @@ class CrossHierarchyTransitionModel : Part {
             }
             contains Middle: State subsets states {
                 redefine contains exitAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = middleExited
                         redefine contains expression: LiteralBooleanExpression {
                             redefine refers value: bool = true
@@ -5421,7 +5421,7 @@ class CrossHierarchyTransitionModel : Part {
         }
         contains Other: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = otherEntered
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5430,7 +5430,7 @@ class CrossHierarchyTransitionModel : Part {
             }
             contains Deep: State subsets states {
                 redefine contains entryAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = deepEntered
                         redefine contains expression: LiteralBooleanExpression {
                             redefine refers value: bool = true
@@ -5487,13 +5487,13 @@ class ExitActionOrderModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains Outer: State subsets states {
             redefine contains exitAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = outerExitStep
                     redefine contains expression: AttributeReferenceExpression {
                         redefine refers attribute: Attribute = step
                     }
                 }
-                contains assignment2: AssignmentAction subsets children {
+                contains assignment2: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = step
                     redefine contains expression: PlusOperatorExpression {
                         redefine contains left: AttributeReferenceExpression {
@@ -5507,13 +5507,13 @@ class ExitActionOrderModel : Part {
             }
             contains Middle: State subsets states {
                 redefine contains exitAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = middleExitStep
                         redefine contains expression: AttributeReferenceExpression {
                             redefine refers attribute: Attribute = step
                         }
                     }
-                    contains assignment2: AssignmentAction subsets children {
+                    contains assignment2: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = step
                         redefine contains expression: PlusOperatorExpression {
                             redefine contains left: AttributeReferenceExpression {
@@ -5527,13 +5527,13 @@ class ExitActionOrderModel : Part {
                 }
                 contains Inner: State subsets states {
                     redefine contains exitAction: CompositeAction {
-                        contains assignment1: AssignmentAction subsets children {
+                        contains assignment1: AssignmentAction subsets subactions {
                             redefine refers attribute: Attribute = innerExitStep
                             redefine contains expression: AttributeReferenceExpression {
                                 redefine refers attribute: Attribute = step
                             }
                         }
-                        contains assignment2: AssignmentAction subsets children {
+                        contains assignment2: AssignmentAction subsets subactions {
                             redefine refers attribute: Attribute = step
                             redefine contains expression: PlusOperatorExpression {
                                 redefine contains left: AttributeReferenceExpression {
@@ -5602,13 +5602,13 @@ class EntryActionOrderModel : Part {
         contains Source: State subsets states
         contains Target: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = targetEntryStep
                     redefine contains expression: AttributeReferenceExpression {
                         redefine refers attribute: Attribute = step
                     }
                 }
-                contains assignment2: AssignmentAction subsets children {
+                contains assignment2: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = step
                     redefine contains expression: PlusOperatorExpression {
                         redefine contains left: AttributeReferenceExpression {
@@ -5622,13 +5622,13 @@ class EntryActionOrderModel : Part {
             }
             contains Middle: State subsets states {
                 redefine contains entryAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = middleEntryStep
                         redefine contains expression: AttributeReferenceExpression {
                             redefine refers attribute: Attribute = step
                         }
                     }
-                    contains assignment2: AssignmentAction subsets children {
+                    contains assignment2: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = step
                         redefine contains expression: PlusOperatorExpression {
                             redefine contains left: AttributeReferenceExpression {
@@ -5642,13 +5642,13 @@ class EntryActionOrderModel : Part {
                 }
                 contains Inner: State subsets states {
                     redefine contains entryAction: CompositeAction {
-                        contains assignment1: AssignmentAction subsets children {
+                        contains assignment1: AssignmentAction subsets subactions {
                             redefine refers attribute: Attribute = innerEntryStep
                             redefine contains expression: AttributeReferenceExpression {
                                 redefine refers attribute: Attribute = step
                             }
                         }
-                        contains assignment2: AssignmentAction subsets children {
+                        contains assignment2: AssignmentAction subsets subactions {
                             redefine refers attribute: Attribute = step
                             redefine contains expression: PlusOperatorExpression {
                                 redefine contains left: AttributeReferenceExpression {
@@ -5785,7 +5785,7 @@ class SpontaneousTransitionModel : Part {
                 }
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = transitioned
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5824,7 +5824,7 @@ class GuardedSpontaneousTransitionModel : Part {
                 }
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = counter
                     redefine contains expression: PlusOperatorExpression {
                         redefine contains left: AttributeReferenceExpression {
@@ -5865,7 +5865,7 @@ class ParallelStateRegionExitModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             redefine contains exitAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = parallelExited
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true
@@ -5921,7 +5921,7 @@ class ParallelRegionExitActionModel : Part {
         contains Running: ParallelState subsets states {
             contains R1: State subsets states {
                 redefine contains exitAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = regionExited
                         redefine contains expression: LiteralBooleanExpression {
                             redefine refers value: bool = true
@@ -5945,7 +5945,7 @@ class ParallelRegionExitActionModel : Part {
         contains Other: State subsets states {
             contains Idle: ParallelState subsets states {
                 redefine contains exitAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = idleExited
                         redefine contains expression: LiteralBooleanExpression {
                             redefine refers value: bool = true
@@ -6005,7 +6005,7 @@ class ExhibitedStateEntryActionModel : Part {
     }
     contains Behaviour: ExhibitedState subsets exhibitState {
         redefine contains entryAction: CompositeAction {
-            contains assignment1: AssignmentAction subsets children {
+            contains assignment1: AssignmentAction subsets subactions {
                 redefine refers attribute: Attribute = entered
                 redefine contains expression: LiteralBooleanExpression {
                     redefine refers value: bool = true
@@ -6014,7 +6014,7 @@ class ExhibitedStateEntryActionModel : Part {
         }
         contains S1: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = enteredBeforeS1
                     redefine contains expression: AttributeReferenceExpression {
                         redefine refers attribute: Attribute = entered
@@ -6040,7 +6040,7 @@ class ParallelExitOrderModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains Running: ParallelState subsets states {
             redefine contains exitAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = order
                     redefine contains expression: PlusOperatorExpression {
                         redefine contains left: MultiplicationOperatorExpression {
@@ -6059,7 +6059,7 @@ class ParallelExitOrderModel : Part {
             }
             contains R1: State subsets states {
                 redefine contains exitAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = order
                         redefine contains expression: PlusOperatorExpression {
                             redefine contains left: MultiplicationOperatorExpression {
@@ -6078,7 +6078,7 @@ class ParallelExitOrderModel : Part {
                 }
                 contains A: State subsets states {
                     redefine contains exitAction: CompositeAction {
-                        contains assignment1: AssignmentAction subsets children {
+                        contains assignment1: AssignmentAction subsets subactions {
                             redefine refers attribute: Attribute = order
                             redefine contains expression: PlusOperatorExpression {
                                 redefine contains left: MultiplicationOperatorExpression {
@@ -6108,7 +6108,7 @@ class ParallelExitOrderModel : Part {
                         redefine refers payload: Item = global_EventE
                     }
                     redefine contains action: CompositeAction {
-                        contains assignment1: AssignmentAction subsets children {
+                        contains assignment1: AssignmentAction subsets subactions {
                             redefine refers attribute: Attribute = order
                             redefine contains expression: PlusOperatorExpression {
                                 redefine contains left: MultiplicationOperatorExpression {
@@ -6129,7 +6129,7 @@ class ParallelExitOrderModel : Part {
             }
             contains R2: State subsets states {
                 redefine contains exitAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = order
                         redefine contains expression: PlusOperatorExpression {
                             redefine contains left: MultiplicationOperatorExpression {
@@ -6148,7 +6148,7 @@ class ParallelExitOrderModel : Part {
                 }
                 contains C: State subsets states {
                     redefine contains exitAction: CompositeAction {
-                        contains assignment1: AssignmentAction subsets children {
+                        contains assignment1: AssignmentAction subsets subactions {
                             redefine refers attribute: Attribute = order
                             redefine contains expression: PlusOperatorExpression {
                                 redefine contains left: MultiplicationOperatorExpression {
@@ -6174,7 +6174,7 @@ class ParallelExitOrderModel : Part {
         }
         contains Done: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = order
                     redefine contains expression: PlusOperatorExpression {
                         redefine contains left: MultiplicationOperatorExpression {
@@ -6210,7 +6210,7 @@ class RegionEntryActionModel : Part {
         contains Running: ParallelState subsets states {
             contains R1: State subsets states {
                 redefine contains entryAction: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = regionEntered
                         redefine contains expression: LiteralBooleanExpression {
                             redefine refers value: bool = true
@@ -6295,7 +6295,7 @@ class InitSenderModel : Part {
     contains Behaviour: ExhibitedState subsets exhibitState {
         contains Sending: State subsets states {
             redefine contains entryAction: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = output
                     redefine refers payload: Item = global_MessageM
                 }
@@ -6372,7 +6372,7 @@ class ExhibitedDoneModel : Part {
     }
     contains Behaviour: ExhibitedState subsets exhibitState {
         redefine contains exitAction: CompositeAction {
-            contains assignment1: AssignmentAction subsets children {
+            contains assignment1: AssignmentAction subsets subactions {
                 redefine refers attribute: Attribute = exited
                 redefine contains expression: LiteralBooleanExpression {
                     redefine refers value: bool = true
@@ -6622,7 +6622,7 @@ class DoubleSenderModel : Part {
             redefine refers from: StateNode = Idle
             redefine refers to: StateNode = Sent
             redefine contains action: CompositeAction {
-                contains send1: SendItemAction subsets children {
+                contains send1: SendItemAction subsets subactions {
                     redefine refers viaPort: Port = output
                     redefine refers payload: Item = global_EventE
                 }
@@ -8532,7 +8532,7 @@ class Spacecraft : Part {
                             }
                         }
                         redefine contains action: CompositeAction {
-                            contains assignment1: AssignmentAction subsets children {
+                            contains assignment1: AssignmentAction subsets subactions {
                                 redefine refers attribute: Attribute = data
                                 redefine contains expression: MinusOperatorExpression {
                                     redefine contains left: AttributeReferenceExpression {
@@ -8543,7 +8543,7 @@ class Spacecraft : Part {
                                     }
                                 }
                             }
-                            contains send1: SendItemAction subsets children {
+                            contains send1: SendItemAction subsets subactions {
                                 redefine refers viaPort: Port = dataPort
                                 redefine refers payload: Item = global_Data
                             }
@@ -9576,7 +9576,7 @@ class TransitionPriorityTopDownModel : Part {
                     redefine refers payload: Item = global_VarEventE
                 }
                 redefine contains action: CompositeAction {
-                    contains assignment1: AssignmentAction subsets children {
+                    contains assignment1: AssignmentAction subsets subactions {
                         redefine refers attribute: Attribute = innerFired
                         redefine contains expression: LiteralBooleanExpression {
                             redefine refers value: bool = true
@@ -9598,7 +9598,7 @@ class TransitionPriorityTopDownModel : Part {
                 redefine refers payload: Item = global_VarEventE
             }
             redefine contains action: CompositeAction {
-                contains assignment1: AssignmentAction subsets children {
+                contains assignment1: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = outerFired
                     redefine contains expression: LiteralBooleanExpression {
                         redefine refers value: bool = true

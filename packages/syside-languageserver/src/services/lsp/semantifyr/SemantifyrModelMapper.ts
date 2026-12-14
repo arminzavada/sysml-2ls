@@ -1509,7 +1509,7 @@ export class SemantifyrModelMapper {
             if (feature) {
                 return (): string => `redefine contains ${feature}: ${type}`;
             }
-            return (): string => `contains ${name}: ${type} subsets children`;
+            return (): string => `contains ${name}: ${type} subsets subactions`;
         };
         const nameOf = (fallback: string): string => {
             return feature ?? parent.scope.claim(action.declaredName, fallback);

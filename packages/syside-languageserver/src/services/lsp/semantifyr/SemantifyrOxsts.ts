@@ -186,7 +186,7 @@ export const transitionMembers = [
 
 export const anythingMembers = ["children", "parent"];
 
-export const compositeMembers = ["children", "successions"];
+export const compositeMembers = ["subactions", "successions"];
 
 export const requirementMembers = [
     "checkedConstraint",
