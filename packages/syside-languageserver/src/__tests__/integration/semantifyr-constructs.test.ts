@@ -443,17 +443,17 @@ part def Special :> Plant {
     {
         construct: "attributeBinding",
         model: machine("attribute doubled : Integer = count * 2;"),
-        emits: "contains doubled: DerivedAttribute subsets attributes",
+        emits: "redefine contains value: MultiplicationOperatorExpression",
     },
     {
         construct: "attributeInitial",
         model: machine("attribute start : Integer default := -1;"),
-        emits: "redefine contains initialValue: UnaryMinusExpression",
+        emits: "redefine contains value: UnaryMinusExpression",
     },
     {
         construct: "attributeDefault",
         model: machine("attribute limit : Integer default 3;"),
-        emits: "contains limit: DerivedAttribute subsets attributes",
+        emits: "redefine refers isDefault: bool = true",
     },
     {
         construct: "attributeUnvalued",
@@ -716,7 +716,7 @@ part def Special :> Plant {
     {
         construct: "literal",
         model: machine("attribute flag : Boolean := true;"),
-        emits: "redefine contains initialValue: LiteralBooleanExpression",
+        emits: "redefine contains value: LiteralBooleanExpression",
     },
     {
         construct: "literalReal",
@@ -741,12 +741,12 @@ part def Special :> Plant {
     {
         construct: "operator",
         model: machine("attribute next : Integer := count + 1;"),
-        emits: "redefine contains initialValue: PlusOperatorExpression",
+        emits: "redefine contains value: PlusOperatorExpression",
     },
     {
         construct: "operatorDivision",
         model: machine("attribute half : Integer := count / 2;"),
-        emits: "redefine contains initialValue: DivisionOperatorExpression",
+        emits: "redefine contains value: DivisionOperatorExpression",
     },
     {
         construct: "operatorModuloPower",
@@ -761,7 +761,7 @@ part def Special :> Plant {
     {
         construct: "reference",
         model: machine("attribute next : Integer := count;"),
-        emits: "redefine contains initialValue: AttributeReferenceExpression",
+        emits: "redefine contains value: AttributeReferenceExpression",
     },
     {
         construct: "referenceOtherPart",
@@ -1148,5 +1148,49 @@ part def Machine :> Base {
             "initial1: start -> Idle",
             "transition1: Busy -> Idle",
         ]);
+    });
+
+    it("emits every attribute value with the flags its keywords set, the class following the attribute's type alone", async () => {
+        const model = `
+${header}
+part def Machine {
+    attribute bound : Integer = 1;
+    attribute initial : Integer := 2;
+    attribute fallback : Integer default 3;
+    attribute initialFallback : Integer default := 4;
+    attribute free : Boolean;
+}
+`;
+        const { oxsts, diagnostics } = await translate(model);
+
+        expect(diagnostics).toEqual([]);
+        expect(oxsts).toContain(`class Machine : Part {
+    contains bound: IntegerAttribute subsets attributes {
+        redefine contains value: LiteralIntegerExpression {
+            redefine refers value: int = 1
+        }
+    }
+    contains initial: IntegerAttribute subsets attributes {
+        redefine refers isInitial: bool = true
+        redefine contains value: LiteralIntegerExpression {
+            redefine refers value: int = 2
+        }
+    }
+    contains fallback: IntegerAttribute subsets attributes {
+        redefine refers isDefault: bool = true
+        redefine contains value: LiteralIntegerExpression {
+            redefine refers value: int = 3
+        }
+    }
+    contains initialFallback: IntegerAttribute subsets attributes {
+        redefine refers isDefault: bool = true
+        redefine refers isInitial: bool = true
+        redefine contains value: LiteralIntegerExpression {
+            redefine refers value: int = 4
+        }
+    }
+    contains free: BooleanAttribute subsets attributes
+}
+`);
     });
 });

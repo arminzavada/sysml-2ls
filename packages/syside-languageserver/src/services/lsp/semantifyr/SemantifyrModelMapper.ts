@@ -1077,26 +1077,25 @@ export class SemantifyrModelMapper {
         const featureValue = attribute.value;
         const value = featureValue?.target as Expression | undefined;
         const name = parent.scope.claim(attribute.declaredName, "attribute");
-        const isDerived = featureValue !== undefined && !featureValue.isInitial;
-        if (isDerived) {
+        if (featureValue !== undefined && !featureValue.isInitial) {
             this.derived.add(attribute);
         }
         const node = new OxstsNode(parent, name, () => {
-            return `contains ${name}: ${isDerived ? "DerivedAttribute" : kind} subsets attributes`;
+            return `contains ${name}: ${kind} subsets attributes`;
         });
         this.declare(attribute, node);
+        if (featureValue?.isDefault) {
+            new OxstsNode(node, "isDefault", () => "redefine refers isDefault: bool = true");
+        }
+        if (featureValue?.isInitial) {
+            new OxstsNode(node, "isInitial", () => "redefine refers isInitial: bool = true");
+        }
         if (value) {
-            const expressionContext: ExpressionContext = {
+            this.mapExpression(node, "value", value, {
                 kind: "part",
                 definition: context.definition,
                 node,
-            };
-            this.mapExpression(
-                node,
-                isDerived ? "expression" : "initialValue",
-                value,
-                expressionContext
-            );
+            });
         }
     }
 
