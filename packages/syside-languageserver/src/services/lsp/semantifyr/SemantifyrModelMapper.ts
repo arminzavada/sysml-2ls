@@ -601,7 +601,7 @@ export class SemantifyrModelMapper {
                 }
             }
         }
-        const performed = this.performedStates(members);
+        const states = this.partStates(members);
         const isStructure = (member: Element): boolean => {
             return isPortUsage(member) || isPartUsage(member) || isAttributeUsage(member);
         };
@@ -611,7 +611,7 @@ export class SemantifyrModelMapper {
             ...members.filter((member) => !isStructure(member)),
         ]) {
             this.guard(member, () => {
-                this.mapPartMember(context, node, member, rebound, performed);
+                this.mapPartMember(context, node, member, rebound, states);
             });
         }
     }
@@ -651,7 +651,8 @@ export class SemantifyrModelMapper {
         return owner !== undefined && lineage(definition).includes(owner);
     }
 
-    private performedStates(members: Element[]): Set<Element> {
+    // the feature each state of the part subsets, a plain state only where no state is exhibited
+    private partStates(members: Element[]): Map<Element, string> {
         const plainStates = members.filter((member): member is StateUsage => {
             return isStateUsage(member) && !isExhibitStateUsage(member);
         });
@@ -667,15 +668,19 @@ export class SemantifyrModelMapper {
             }
             return true;
         });
-        const performed = new Set<Element>([...exhibits, ...referenced]);
+        const states = new Map<Element, string>(
+            [...exhibits, ...referenced].map((state) => {
+                return [state, "exhibitState"];
+            })
+        );
         const unreferenced = plainStates.filter((state) => !referenced.has(state));
-        if (performed.size === 0 && unreferenced.length > 0) {
-            performed.add(unreferenced.shift()!);
+        if (states.size === 0 && unreferenced.length > 0) {
+            states.set(unreferenced.shift()!, "ownedStates");
         }
         for (const extra of unreferenced) {
             this.report(extra, "partStateSecond");
         }
-        return performed;
+        return states;
     }
 
     private exhibitReference(exhibit: StateUsage): Element | undefined {
@@ -688,7 +693,7 @@ export class SemantifyrModelMapper {
         node: OxstsNode,
         member: Element,
         rebound: Map<Element, BindingConnectorAsUsage>,
-        performed: Set<Element>
+        states: Map<Element, string>
     ): void {
         if (isAnnotation(member)) {
             return;
@@ -717,21 +722,16 @@ export class SemantifyrModelMapper {
         if (isAttributeUsage(member)) {
             return this.mapAttribute(context, node, member);
         }
-        if (isExhibitStateUsage(member)) {
-            if (!performed.has(member)) {
-                const target = this.exhibitReference(member);
-                if (target && performed.has(target)) {
-                    return;
-                }
-                throw new Refusal();
-            }
-            return this.mapExhibitState(context, node, member);
-        }
         if (isStateUsage(member)) {
-            if (!performed.has(member)) {
-                throw new Refusal();
+            const feature = states.get(member);
+            if (feature !== undefined) {
+                return this.mapPartState(context, node, member, feature);
             }
-            return this.mapExhibitState(context, node, member, true);
+            const target = isExhibitStateUsage(member) ? this.exhibitReference(member) : undefined;
+            if (target && states.has(target)) {
+                return;
+            }
+            throw new Refusal();
         }
         if (isActionUsage(member) && !isCalculationUsage(member)) {
             this.refuse(member, "partAction");
@@ -1099,18 +1099,20 @@ export class SemantifyrModelMapper {
         }
     }
 
-    private mapExhibitState(
+    private mapPartState(
         context: PartContext,
         parent: OxstsNode,
-        exhibit: StateUsage,
-        plain = false
+        usage: StateUsage,
+        feature: string
     ): void {
-        const referencedState = plain ? undefined : this.exhibitReference(exhibit);
-        const state = referencedState && isStateUsage(referencedState) ? referencedState : exhibit;
-        if (state !== exhibit && ownedElements(exhibit).length > 0) {
-            this.refuse(exhibit, "usageBody");
+        const referencedState = isExhibitStateUsage(usage)
+            ? this.exhibitReference(usage)
+            : undefined;
+        const state = referencedState && isStateUsage(referencedState) ? referencedState : usage;
+        if (state !== usage && ownedElements(usage).length > 0) {
+            this.refuse(usage, "usageBody");
         }
-        if (hasFeatureSpecialization(state) && state === exhibit && !referencedState) {
+        if (hasFeatureSpecialization(state) && state === usage && !referencedState) {
             this.refuse(state, "usageSpecialization");
         }
         const types = typings(state);
@@ -1133,11 +1135,11 @@ export class SemantifyrModelMapper {
             const node = new OxstsNode(
                 parent,
                 name,
-                () => `contains ${name}: ${type} subsets exhibitState`
+                () => `contains ${name}: ${type} subsets ${feature}`
             );
             this.declare(state, node, "", type);
-            if (state !== exhibit) {
-                this.declare(exhibit, node, "", type);
+            if (state !== usage) {
+                this.declare(usage, node, "", type);
             }
             return;
         }
@@ -1145,12 +1147,12 @@ export class SemantifyrModelMapper {
         const node = new OxstsNode(
             parent,
             name,
-            () => `contains ${name}: ${type} subsets exhibitState`,
+            () => `contains ${name}: ${type} subsets ${feature}`,
             stateMembers
         );
         this.declare(state, node);
-        if (state !== exhibit) {
-            this.declare(exhibit, node);
+        if (state !== usage) {
+            this.declare(usage, node);
         }
         this.mapStateBody(context, node, state, state);
     }

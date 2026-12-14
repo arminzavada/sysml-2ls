@@ -483,7 +483,7 @@ part def Special :> Plant {
     {
         construct: "partState",
         model: `${header}\npart def Machine { state behaviour { entry; then Idle; state Idle; } }`,
-        emits: "contains behaviour: ExhibitedState subsets exhibitState",
+        emits: "contains behaviour: ExhibitedState subsets ownedStates",
     },
     {
         construct: "exhibitStateSeveral",
@@ -1148,6 +1148,47 @@ part def Machine :> Base {
             "initial1: start -> Idle",
             "transition1: Busy -> Idle",
         ]);
+    });
+
+    it("emits a plain state in the part's owned states beside the exhibited ones, so a specialization exhibiting another keeps both", async () => {
+        const model = `
+${header}
+part def Base {
+    state supervising {
+        entry; then Idle;
+        state Idle;
+    }
+}
+part def Machine :> Base {
+    exhibit state working {
+        entry; then Busy;
+        state Busy;
+    }
+}
+`;
+        const { oxsts, diagnostics } = await translate(model);
+
+        expect(diagnostics).toEqual([]);
+        expect(oxsts).toContain(`class Base : Part {
+    contains supervising: ExhibitedState subsets ownedStates {
+        contains Idle: State subsets states
+        contains initial1: Transition subsets transitions {
+            redefine refers from: StateNode = start
+            redefine refers to: StateNode = Idle
+        }
+    }
+}
+`);
+        expect(oxsts).toContain(`class Machine : Base {
+    contains working: ExhibitedState subsets exhibitState {
+        contains Busy: State subsets states
+        contains initial1: Transition subsets transitions {
+            redefine refers from: StateNode = start
+            redefine refers to: StateNode = Busy
+        }
+    }
+}
+`);
     });
 
     it("emits every attribute value with the flags its keywords set, the class following the attribute's type alone", async () => {

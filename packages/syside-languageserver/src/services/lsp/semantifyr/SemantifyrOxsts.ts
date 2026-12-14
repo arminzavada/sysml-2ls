@@ -124,6 +124,7 @@ export const partMembers = [
     "exhibitState",
     "flows",
     "havocInputEvents",
+    "ownedStates",
     "parts",
     "ports",
     "resetInputEvents",
