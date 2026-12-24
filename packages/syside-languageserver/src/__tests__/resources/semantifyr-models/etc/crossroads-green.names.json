@@ -1,10 +1,6 @@
 {
     "modelHash": "fnv1a64:1f9db22ff235e2b7",
     "package": "semantifyr::sysml::model",
-    "tick": {
-        "value": "1",
-        "unit": "s"
-    },
     "entries": [
         {
             "sysml": "Police",

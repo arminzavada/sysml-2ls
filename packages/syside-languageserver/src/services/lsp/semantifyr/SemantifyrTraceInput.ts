@@ -20,8 +20,31 @@ interface SemantifyrReportInitialEntry {
     calls: SemantifyrReportCall[];
 }
 
+interface SemantifyrReportAnnotation {
+    annotation: string;
+}
+
+interface SemantifyrObservedTransition {
+    transition: string;
+    annotations: SemantifyrReportAnnotation[];
+}
+
+interface SemantifyrObservedProperty {
+    property: string;
+    annotations: SemantifyrReportAnnotation[];
+}
+
+export interface SemantifyrReportObservation {
+    self: string;
+    property: string;
+}
+
+export interface SemantifyrReportPropertyValue extends SemantifyrReportObservation {
+    value: SemantifyrReportValue;
+}
+
 interface SemantifyrReportState {
-    values: Record<string, SemantifyrReportValue>;
+    properties: SemantifyrReportPropertyValue[];
 }
 
 interface SemantifyrReportStep {
@@ -32,6 +55,10 @@ interface SemantifyrReportStep {
 }
 
 export interface SemantifyrReportTrace {
+    transitions: SemantifyrObservedTransition[];
+    properties: SemantifyrObservedProperty[];
+    constants: SemantifyrReportPropertyValue[];
+    absent: SemantifyrReportObservation[];
     initial: SemantifyrReportInitialEntry;
     states: SemantifyrReportState[];
     steps: SemantifyrReportStep[];
@@ -150,6 +177,19 @@ const call: Check = (value, location) => {
     })(value, location);
 };
 
+const annotations = array(object({ annotation: string }));
+
+const observation = { self: string, property: string };
+
+// a value of null is the library's `nothing`
+const present: Check = (value, location) => {
+    if (value === undefined) {
+        fail(location, "a value");
+    }
+};
+
+const propertyValues = array(object({ ...observation, value: present }));
+
 const checks: Record<"report" | "nameMap" | "names", Check> = {
     report: object(
         {
@@ -157,8 +197,12 @@ const checks: Record<"report" | "nameMap" | "names", Check> = {
             result: object({ verdict: string }),
             trace: nullable(
                 object({
+                    transitions: array(object({ transition: string, annotations })),
+                    properties: array(object({ property: string, annotations })),
+                    constants: propertyValues,
+                    absent: array(object(observation)),
                     initial: object({ state: index, calls: array(call) }),
-                    states: array(object({ values: object({}) })),
+                    states: array(object({ properties: propertyValues })),
                     steps: array(
                         object({
                             source: index,
@@ -176,7 +220,6 @@ const checks: Record<"report" | "nameMap" | "names", Check> = {
         {
             modelHash: string,
             package: string,
-            tick: object({ value: string, unit: string }),
             entries: array(
                 object({ sysml: string, oxsts: string, type: string, document: string }, [
                     "type",

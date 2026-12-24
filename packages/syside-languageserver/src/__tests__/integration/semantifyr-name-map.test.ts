@@ -62,12 +62,11 @@ describe("the name map of a translation", () => {
         });
     });
 
-    it("carries the hash of the model text and the tick of its durations", () => {
+    it("carries the hash of the model text", () => {
         const nameMap = mapSysMLNamespaceToSemantifyr(
             document.parseResult.value as Namespace
         ).nameMap!;
 
         expect(nameMap.modelHash).toEqual(hashModelText(document.textDocument.getText()));
-        expect(nameMap.tick).toEqual({ value: "1", unit: "s" });
     });
 });

@@ -15,65 +15,66 @@
             "VariableLiveness"
         ]
     },
-    "timeout": "PT2M",
+    "timeout": "PT5M",
     "result": {
         "metadata": {
             "backendId": "theta:cegar-pred-cart",
-            "startedAt": "2026-11-20T07:56:32.467945855Z"
+            "startedAt": "2026-12-24T14:56:20.552241590Z"
         },
         "verdict": "Failed",
         "soundness": "Exact",
         "isTrusted": true,
         "metrics": {
-            "totalDuration": "PT2.797525151S",
+            "totalDuration": "PT1.461759434S",
             "backend": {
-                "preparationDuration": "PT0.648816339S",
-                "verificationDuration": "PT1.938976901S",
-                "backAnnotationDuration": "PT0.121152508S"
+                "preparationDuration": "PT0.372007083S",
+                "verificationDuration": "PT0.963895375S",
+                "backAnnotationDuration": "PT0.073166602S"
             },
             "verifier": {
-                "compilationDuration": "PT3.143838941S",
+                "compilationDuration": "PT2.128352111S",
                 "compilation": {
-                    "createDuration": "PT0.124903960S",
-                    "instantiationDuration": "PT0.082150991S",
-                    "inliningDuration": "PT2.313692671S",
-                    "flatteningDuration": "PT0.623091319S",
+                    "createDuration": "PT0.055143638S",
+                    "instantiationDuration": "PT0.043302415S",
+                    "patternsDuration": "PT0.514345154S",
+                    "inliningDuration": "PT1.115925003S",
+                    "flatteningDuration": "PT0.399635901S",
                     "inliningOptimization": {
-                        "duration": "PT0.199658837S",
+                        "duration": "PT0.091302124S",
                         "passes": [
                             {
                                 "name": "OperationCallInlining",
-                                "duration": "PT0.071746368S",
-                                "runs": 2195,
-                                "firings": 376
+                                "duration": "PT0.035585183S",
+                                "runs": 2301,
+                                "firings": 421
                             },
                             {
                                 "name": "ExpressionSimplificationPass",
-                                "duration": "PT0.048533252S",
+                                "duration": "PT0.023829568S",
                                 "runs": 5,
                                 "firings": 4
                             },
                             {
                                 "name": "OperationFlatteningPass",
-                                "duration": "PT0.039155509S",
+                                "duration": "PT0.015455455S",
                                 "runs": 5,
                                 "firings": 3
                             },
                             {
                                 "name": "RedundantOperationRemovalPass",
-                                "duration": "PT0.026394756S",
+                                "duration": "PT0.007868402S",
                                 "runs": 5,
                                 "firings": 1
                             },
                             {
                                 "name": "AssumeFalsePropagationPass",
-                                "duration": "PT0.012964698S",
+                                "duration": "PT0.008303954S",
                                 "runs": 5,
                                 "firings": 2
                             },
                             {
                                 "name": "PropertyExpressionNormalization",
-                                "duration": "PT0.000052223S",
+                                "duration": "PT0.000013040S",
                                 "runs": 1,
                                 "firings": 0
                             }
@@ -81,59 +82,59 @@
                         "analyses": []
                     },
                     "flatteningOptimization": {
-                        "duration": "PT0.357707416S",
+                        "duration": "PT0.198536069S",
                         "passes": [
                             {
                                 "name": "ExpressionSimplificationPass",
-                                "duration": "PT0.006434975S",
+                                "duration": "PT0.003707359S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "OperationFlatteningPass",
-                                "duration": "PT0.002257119S",
+                                "duration": "PT0.001132995S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "RedundantOperationRemovalPass",
-                                "duration": "PT0.001794632S",
+                                "duration": "PT0.001006276S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "AssumeFalsePropagationPass",
-                                "duration": "PT0.001729446S",
+                                "duration": "PT0.001085065S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "ConstantVariableSubstitutionPass",
-                                "duration": "PT0.050007647S",
+                                "duration": "PT0.033712022S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "CopyPropagationPass",
-                                "duration": "PT0.126092717S",
+                                "duration": "PT0.076854994S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "DeadStoreEliminationPass",
-                                "duration": "PT0.079427727S",
+                                "duration": "PT0.036294354S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "DeadCodeRemovalPass",
-                                "duration": "PT0.047444654S",
+                                "duration": "PT0.027695489S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "VariableLivenessPass",
-                                "duration": "PT0.041778706S",
+                                "duration": "PT0.016778251S",
                                 "runs": 3,
                                 "firings": 1
                             }
@@ -141,17 +142,22 @@
                         "analyses": [
                             {
                                 "name": "ConstantValueAnalysis",
-                                "duration": "PT0.024448953S",
+                                "duration": "PT0.012174065S",
                                 "computations": 2
                             },
                             {
                                 "name": "ReachingDefinitionsAnalysis",
-                                "duration": "PT0.196728865S",
+                                "duration": "PT0.108864995S",
                                 "computations": 3
                             },
                             {
                                 "name": "ConeOfInfluenceAnalysis",
-                                "duration": "PT0.043469982S",
+                                "duration": "PT0.025946939S",
+                                "computations": 2
+                            },
+                            {
+                                "name": "LivenessAnalysis",
+                                "duration": "PT0.012087405S",
                                 "computations": 2
                             }
                         ]
@@ -159,21 +165,21 @@
                     "inputSize": {
                         "variables": 0,
                         "operations": 0,
-                        "expressions": 410
+                        "expressions": 445
                     },
                     "inlinedSize": {
                         "variables": 76,
-                        "operations": 731,
-                        "expressions": 5013
+                        "operations": 819,
+                        "expressions": 5761
                     },
                     "flattenedSize": {
-                        "variables": 152,
-                        "operations": 690,
-                        "expressions": 1811
+                        "variables": 196,
+                        "operations": 778,
+                        "expressions": 2083
                     }
                 },
-                "backAnnotationDuration": "PT0.025989505S",
-                "portfolioDuration": "PT2.792293291S"
+                "backAnnotationDuration": "PT0.015452603S",
+                "portfolioDuration": "PT1.458881418S"
             }
         },
         "message": null
@@ -181,47 +187,57 @@
     "trace": {
         "transitions": [
             {
-                "transition": "semantifyr::sysml::states::State::enter",
-                "parameters": [
+                "transition": "semantifyr::sysml::states::ExhibitedState::activate",
+                "parameters": [],
+                "annotations": [
                     {
-                        "parameter": "commonState",
-                        "type": {
-                            "kind": "class",
-                            "name": "semantifyr::sysml::states::StateNode"
-                        }
+                        "annotation": "semantifyr::sysml::traces::StateEntry",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "transition": "semantifyr::sysml::states::State::activate",
+                "parameters": [],
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::StateEntry",
+                        "arguments": {}
                     }
                 ]
             },
             {
                 "transition": "semantifyr::sysml::actions::SendItemAction::send",
-                "parameters": []
+                "parameters": [],
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::ItemSend",
+                        "arguments": {}
+                    }
+                ]
             },
             {
                 "transition": "semantifyr::sysml::states::Transition::fire",
-                "parameters": []
+                "parameters": [],
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::TransitionFiring",
+                        "arguments": {}
+                    }
+                ]
             },
             {
-                "transition": "semantifyr::sysml::states::State::exit",
-                "parameters": [
+                "transition": "semantifyr::sysml::states::State::leave",
+                "parameters": [],
+                "annotations": [
                     {
-                        "parameter": "commonState",
-                        "type": {
-                            "kind": "class",
-                            "name": "semantifyr::sysml::states::StateNode"
-                        }
+                        "annotation": "semantifyr::sysml::traces::StateExit",
+                        "arguments": {}
                     }
                 ]
             }
         ],
         "variables": [
-            {
-                "variable": "root.system.controller.Behaviour.activeState",
-                "type": {
-                    "kind": "feature",
-                    "name": "semantifyr::sysml::states::AbstractState::states"
-                },
-                "slot": null
-            },
             {
                 "variable": "root.system.controller.control.incomingItem",
                 "type": {
@@ -255,7 +271,7 @@
                 "slot": null
             },
             {
-                "variable": "root.system.trafficLightA.Behaviour.activeState",
+                "variable": "root.system.controller.Behaviour.activeState",
                 "type": {
                     "kind": "feature",
                     "name": "semantifyr::sysml::states::AbstractState::states"
@@ -279,7 +295,7 @@
                 "slot": null
             },
             {
-                "variable": "root.system.trafficLightB.Behaviour.activeState",
+                "variable": "root.system.trafficLightA.Behaviour.activeState",
                 "type": {
                     "kind": "feature",
                     "name": "semantifyr::sysml::states::AbstractState::states"
@@ -299,6 +315,14 @@
                 "type": {
                     "kind": "datatype",
                     "name": "semantifyr::bool"
+                },
+                "slot": null
+            },
+            {
+                "variable": "root.system.trafficLightB.Behaviour.activeState",
+                "type": {
+                    "kind": "feature",
+                    "name": "semantifyr::sysml::states::AbstractState::states"
                 },
                 "slot": null
             },
@@ -507,67 +531,70 @@
             "state": 0,
             "calls": [
                 {
+                    "self": "root.system.controller.Behaviour",
+                    "transition": "semantifyr::sysml::states::ExhibitedState::activate",
+                    "arguments": {},
+                    "calls": []
+                },
+                {
                     "self": "root.system.controller.Behaviour.Operating",
-                    "transition": "semantifyr::sysml::states::State::enter",
-                    "arguments": {
-                        "commonState": "root.system.controller.Behaviour"
-                    },
+                    "transition": "semantifyr::sysml::states::State::activate",
+                    "arguments": {},
+                    "calls": []
+                },
+                {
+                    "self": "root.system.controller.Behaviour.Operating.BothYellow",
+                    "transition": "semantifyr::sysml::states::State::activate",
+                    "arguments": {},
+                    "calls": []
+                },
+                {
+                    "self": "root.system.trafficLightA.Behaviour",
+                    "transition": "semantifyr::sysml::states::ExhibitedState::activate",
+                    "arguments": {},
+                    "calls": []
+                },
+                {
+                    "self": "root.system.trafficLightA.Behaviour.Normal",
+                    "transition": "semantifyr::sysml::states::State::activate",
+                    "arguments": {},
+                    "calls": []
+                },
+                {
+                    "self": "root.system.trafficLightA.Behaviour.Normal.Yellow",
+                    "transition": "semantifyr::sysml::states::State::activate",
+                    "arguments": {},
                     "calls": [
                         {
-                            "self": "root.system.controller.Behaviour.Operating.BothYellow",
-                            "transition": "semantifyr::sysml::states::State::enter",
-                            "arguments": {
-                                "commonState": "root.system.controller.Behaviour.Operating"
-                            },
+                            "self": "root.system.trafficLightA.Behaviour.Normal.Yellow.entryAction",
+                            "transition": "semantifyr::sysml::actions::SendItemAction::send",
+                            "arguments": {},
                             "calls": []
                         }
                     ]
                 },
                 {
-                    "self": "root.system.trafficLightA.Behaviour.Normal",
-                    "transition": "semantifyr::sysml::states::State::enter",
-                    "arguments": {
-                        "commonState": "root.system.trafficLightA.Behaviour"
-                    },
-                    "calls": [
-                        {
-                            "self": "root.system.trafficLightA.Behaviour.Normal.Yellow",
-                            "transition": "semantifyr::sysml::states::State::enter",
-                            "arguments": {
-                                "commonState": "root.system.trafficLightA.Behaviour.Normal"
-                            },
-                            "calls": [
-                                {
-                                    "self": "root.system.trafficLightA.Behaviour.Normal.Yellow.entryAction",
-                                    "transition": "semantifyr::sysml::actions::SendItemAction::send",
-                                    "arguments": {},
-                                    "calls": []
-                                }
-                            ]
-                        }
-                    ]
+                    "self": "root.system.trafficLightB.Behaviour",
+                    "transition": "semantifyr::sysml::states::ExhibitedState::activate",
+                    "arguments": {},
+                    "calls": []
                 },
                 {
                     "self": "root.system.trafficLightB.Behaviour.Normal",
-                    "transition": "semantifyr::sysml::states::State::enter",
-                    "arguments": {
-                        "commonState": "root.system.trafficLightB.Behaviour"
-                    },
+                    "transition": "semantifyr::sysml::states::State::activate",
+                    "arguments": {},
+                    "calls": []
+                },
+                {
+                    "self": "root.system.trafficLightB.Behaviour.Normal.Yellow",
+                    "transition": "semantifyr::sysml::states::State::activate",
+                    "arguments": {},
                     "calls": [
                         {
-                            "self": "root.system.trafficLightB.Behaviour.Normal.Yellow",
-                            "transition": "semantifyr::sysml::states::State::enter",
-                            "arguments": {
-                                "commonState": "root.system.trafficLightB.Behaviour.Normal"
-                            },
-                            "calls": [
-                                {
-                                    "self": "root.system.trafficLightB.Behaviour.Normal.Yellow.entryAction",
-                                    "transition": "semantifyr::sysml::actions::SendItemAction::send",
-                                    "arguments": {},
-                                    "calls": []
-                                }
-                            ]
+                            "self": "root.system.trafficLightB.Behaviour.Normal.Yellow.entryAction",
+                            "transition": "semantifyr::sysml::actions::SendItemAction::send",
+                            "arguments": {},
+                            "calls": []
                         }
                     ]
                 }
@@ -576,17 +603,17 @@
         "states": [
             {
                 "values": {
-                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.controller.control.incomingItem": null,
                     "root.system.controller.control.consumed": false,
                     "root.system.controller.controlA.outgoingItem": null,
                     "root.system.controller.controlB.outgoingItem": null,
-                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
+                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.trafficLightA.control.incomingItem": null,
                     "root.system.trafficLightA.control.consumed": false,
-                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
+                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
                     "root.system.trafficLightB.control.incomingItem": null,
                     "root.system.trafficLightB.control.consumed": false,
+                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
                     "root.system.controller.Behaviour.Operating.activeState": "root.system.controller.Behaviour.Operating.BothYellow",
                     "root.system.trafficLightA.Behaviour.Normal.activeState": "root.system.trafficLightA.Behaviour.Normal.Yellow",
                     "root.system.trafficLightA.Behaviour.Interrupted.activeState": null,
@@ -612,21 +639,148 @@
                     "root.system.trafficLightA.Behaviour.Interrupted.transition2.acceptAction.waited": 0,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition1.acceptAction.waited": 0,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition2.acceptAction.waited": 0
-                }
+                },
+                "properties": [
+                    {
+                        "self": "root.system.controller.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothYellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothRed",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    }
+                ]
             },
             {
                 "values": {
-                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.controller.control.incomingItem": null,
                     "root.system.controller.control.consumed": false,
                     "root.system.controller.controlA.outgoingItem": "semantifyr::sysml::model::global_Toggle",
                     "root.system.controller.controlB.outgoingItem": "semantifyr::sysml::model::global_Toggle",
-                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
+                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.trafficLightA.control.incomingItem": "semantifyr::sysml::model::global_Toggle",
                     "root.system.trafficLightA.control.consumed": false,
-                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
+                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
                     "root.system.trafficLightB.control.incomingItem": "semantifyr::sysml::model::global_Toggle",
                     "root.system.trafficLightB.control.consumed": false,
+                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
                     "root.system.controller.Behaviour.Operating.activeState": "root.system.controller.Behaviour.Operating.BothRed",
                     "root.system.trafficLightA.Behaviour.Normal.activeState": "root.system.trafficLightA.Behaviour.Normal.Yellow",
                     "root.system.trafficLightA.Behaviour.Interrupted.activeState": null,
@@ -652,21 +806,148 @@
                     "root.system.trafficLightA.Behaviour.Interrupted.transition2.acceptAction.waited": 1,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition1.acceptAction.waited": 1,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition2.acceptAction.waited": 1
-                }
+                },
+                "properties": [
+                    {
+                        "self": "root.system.controller.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothYellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothRed",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    }
+                ]
             },
             {
                 "values": {
-                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.controller.control.incomingItem": null,
                     "root.system.controller.control.consumed": false,
                     "root.system.controller.controlA.outgoingItem": "semantifyr::sysml::model::global_Toggle",
                     "root.system.controller.controlB.outgoingItem": null,
-                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
+                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.trafficLightA.control.incomingItem": "semantifyr::sysml::model::global_Toggle",
                     "root.system.trafficLightA.control.consumed": false,
-                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
+                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
                     "root.system.trafficLightB.control.incomingItem": null,
                     "root.system.trafficLightB.control.consumed": false,
+                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
                     "root.system.controller.Behaviour.Operating.activeState": "root.system.controller.Behaviour.Operating.TrafficOnA",
                     "root.system.trafficLightA.Behaviour.Normal.activeState": "root.system.trafficLightA.Behaviour.Normal.Red",
                     "root.system.trafficLightA.Behaviour.Interrupted.activeState": null,
@@ -692,21 +973,148 @@
                     "root.system.trafficLightA.Behaviour.Interrupted.transition2.acceptAction.waited": 3,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition1.acceptAction.waited": 3,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition2.acceptAction.waited": 3
-                }
+                },
+                "properties": [
+                    {
+                        "self": "root.system.controller.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothYellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothRed",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    }
+                ]
             },
             {
                 "values": {
-                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.controller.control.incomingItem": null,
                     "root.system.controller.control.consumed": false,
                     "root.system.controller.controlA.outgoingItem": null,
                     "root.system.controller.controlB.outgoingItem": null,
-                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
+                    "root.system.controller.Behaviour.activeState": "root.system.controller.Behaviour.Operating",
                     "root.system.trafficLightA.control.incomingItem": null,
                     "root.system.trafficLightA.control.consumed": false,
-                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
+                    "root.system.trafficLightA.Behaviour.activeState": "root.system.trafficLightA.Behaviour.Normal",
                     "root.system.trafficLightB.control.incomingItem": null,
                     "root.system.trafficLightB.control.consumed": false,
+                    "root.system.trafficLightB.Behaviour.activeState": "root.system.trafficLightB.Behaviour.Normal",
                     "root.system.controller.Behaviour.Operating.activeState": "root.system.controller.Behaviour.Operating.TrafficOnA",
                     "root.system.trafficLightA.Behaviour.Normal.activeState": "root.system.trafficLightA.Behaviour.Normal.Green",
                     "root.system.trafficLightA.Behaviour.Interrupted.activeState": null,
@@ -732,7 +1140,134 @@
                     "root.system.trafficLightA.Behaviour.Interrupted.transition2.acceptAction.waited": 3,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition1.acceptAction.waited": 3,
                     "root.system.trafficLightB.Behaviour.Interrupted.transition2.acceptAction.waited": 3
-                }
+                },
+                "properties": [
+                    {
+                        "self": "root.system.controller.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothYellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.BothRed",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingA",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.TrafficOnB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.controller.Behaviour.Operating.StoppingB",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightA.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Red",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Normal.Green",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Yellow",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.trafficLightB.Behaviour.Interrupted.Black",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    }
+                ]
             }
         ],
         "steps": [
@@ -748,10 +1283,8 @@
                         "calls": [
                             {
                                 "self": "root.system.controller.Behaviour.Operating.BothYellow",
-                                "transition": "semantifyr::sysml::states::State::exit",
-                                "arguments": {
-                                    "commonState": "root.system.controller.Behaviour.Operating"
-                                },
+                                "transition": "semantifyr::sysml::states::State::leave",
+                                "arguments": {},
                                 "calls": []
                             },
                             {
@@ -768,10 +1301,8 @@
                             },
                             {
                                 "self": "root.system.controller.Behaviour.Operating.BothRed",
-                                "transition": "semantifyr::sysml::states::State::enter",
-                                "arguments": {
-                                    "commonState": "root.system.controller.Behaviour.Operating"
-                                },
+                                "transition": "semantifyr::sysml::states::State::activate",
+                                "arguments": {},
                                 "calls": []
                             }
                         ]
@@ -790,10 +1321,8 @@
                         "calls": [
                             {
                                 "self": "root.system.controller.Behaviour.Operating.BothRed",
-                                "transition": "semantifyr::sysml::states::State::exit",
-                                "arguments": {
-                                    "commonState": "root.system.controller.Behaviour.Operating"
-                                },
+                                "transition": "semantifyr::sysml::states::State::leave",
+                                "arguments": {},
                                 "calls": []
                             },
                             {
@@ -804,10 +1333,8 @@
                             },
                             {
                                 "self": "root.system.controller.Behaviour.Operating.TrafficOnA",
-                                "transition": "semantifyr::sysml::states::State::enter",
-                                "arguments": {
-                                    "commonState": "root.system.controller.Behaviour.Operating"
-                                },
+                                "transition": "semantifyr::sysml::states::State::activate",
+                                "arguments": {},
                                 "calls": []
                             }
                         ]
@@ -819,18 +1346,14 @@
                         "calls": [
                             {
                                 "self": "root.system.trafficLightA.Behaviour.Normal.Yellow",
-                                "transition": "semantifyr::sysml::states::State::exit",
-                                "arguments": {
-                                    "commonState": "root.system.trafficLightA.Behaviour.Normal"
-                                },
+                                "transition": "semantifyr::sysml::states::State::leave",
+                                "arguments": {},
                                 "calls": []
                             },
                             {
                                 "self": "root.system.trafficLightA.Behaviour.Normal.Red",
-                                "transition": "semantifyr::sysml::states::State::enter",
-                                "arguments": {
-                                    "commonState": "root.system.trafficLightA.Behaviour.Normal"
-                                },
+                                "transition": "semantifyr::sysml::states::State::activate",
+                                "arguments": {},
                                 "calls": [
                                     {
                                         "self": "root.system.trafficLightA.Behaviour.Normal.Red.entryAction",
@@ -849,18 +1372,14 @@
                         "calls": [
                             {
                                 "self": "root.system.trafficLightB.Behaviour.Normal.Yellow",
-                                "transition": "semantifyr::sysml::states::State::exit",
-                                "arguments": {
-                                    "commonState": "root.system.trafficLightB.Behaviour.Normal"
-                                },
+                                "transition": "semantifyr::sysml::states::State::leave",
+                                "arguments": {},
                                 "calls": []
                             },
                             {
                                 "self": "root.system.trafficLightB.Behaviour.Normal.Red",
-                                "transition": "semantifyr::sysml::states::State::enter",
-                                "arguments": {
-                                    "commonState": "root.system.trafficLightB.Behaviour.Normal"
-                                },
+                                "transition": "semantifyr::sysml::states::State::activate",
+                                "arguments": {},
                                 "calls": [
                                     {
                                         "self": "root.system.trafficLightB.Behaviour.Normal.Red.entryAction",
@@ -886,18 +1405,14 @@
                         "calls": [
                             {
                                 "self": "root.system.trafficLightA.Behaviour.Normal.Red",
-                                "transition": "semantifyr::sysml::states::State::exit",
-                                "arguments": {
-                                    "commonState": "root.system.trafficLightA.Behaviour.Normal"
-                                },
+                                "transition": "semantifyr::sysml::states::State::leave",
+                                "arguments": {},
                                 "calls": []
                             },
                             {
                                 "self": "root.system.trafficLightA.Behaviour.Normal.Green",
-                                "transition": "semantifyr::sysml::states::State::enter",
-                                "arguments": {
-                                    "commonState": "root.system.trafficLightA.Behaviour.Normal"
-                                },
+                                "transition": "semantifyr::sysml::states::State::activate",
+                                "arguments": {},
                                 "calls": [
                                     {
                                         "self": "root.system.trafficLightA.Behaviour.Normal.Green.entryAction",
@@ -911,6 +1426,73 @@
                     }
                 ]
             }
-        ]
+        ],
+        "properties": [
+            {
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::observedTimeUnit",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::string"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::TimeUnit",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::endsStep",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::bool"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::StepEnd",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::bool"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::ActiveState",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "property": "semantifyr::sysml::states::AbstractState::isActive",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::bool"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::ActiveState",
+                        "arguments": {}
+                    }
+                ]
+            }
+        ],
+        "constants": [
+            {
+                "self": "root",
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::observedTimeUnit",
+                "value": "1 [s]"
+            },
+            {
+                "self": "root",
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::endsStep",
+                "value": true
+            }
+        ],
+        "absent": []
     }
 }

@@ -1,8 +1,3 @@
-export interface SemantifyrTick {
-    value: string;
-    unit: string;
-}
-
 export interface SemantifyrNameEntry {
     sysml: string;
     oxsts: string;
@@ -13,7 +8,6 @@ export interface SemantifyrNameEntry {
 export interface SemantifyrNameMap {
     modelHash: string;
     package: string;
-    tick: SemantifyrTick;
     entries: SemantifyrNameEntry[];
     documents?: Record<string, string>;
 }

@@ -1,7 +1,7 @@
 {
     "kind": "run",
     "verificationCase": "semantifyr::sysml::model::CheckWalkEventuallyShown",
-    "portfolioId": "smart",
+    "portfolioId": "nuxmv-ic3-invar",
     "optimization": {
         "enabled": [
             "ExpressionSimplification",
@@ -19,61 +19,62 @@
     "result": {
         "metadata": {
             "backendId": "nuxmv:ic3-invar",
-            "startedAt": "2026-12-02T11:57:19.161248397Z"
+            "startedAt": "2026-12-24T14:56:32.617925220Z"
         },
         "verdict": "Passed",
         "soundness": "Exact",
         "isTrusted": true,
         "metrics": {
-            "totalDuration": "PT0.332488221S",
+            "totalDuration": "PT0.147178126S",
             "backend": {
-                "preparationDuration": "PT0.003955043S",
-                "verificationDuration": "PT0.158940106S",
-                "backAnnotationDuration": "PT0.002495925S"
+                "preparationDuration": "PT0.011243918S",
+                "verificationDuration": "PT0.087155524S",
+                "backAnnotationDuration": "PT0.004509623S"
             },
             "verifier": {
-                "compilationDuration": "PT0.280764467S",
+                "compilationDuration": "PT0.920833869S",
                 "compilation": {
-                    "createDuration": "PT0.010329030S",
-                    "instantiationDuration": "PT0.012214321S",
-                    "inliningDuration": "PT0.179077616S",
-                    "flatteningDuration": "PT0.079143500S",
+                    "createDuration": "PT0.065960864S",
+                    "instantiationDuration": "PT0.039224455S",
+                    "patternsDuration": "PT0.458532560S",
+                    "inliningDuration": "PT0.254006743S",
+                    "flatteningDuration": "PT0.103109247S",
                     "inliningOptimization": {
-                        "duration": "PT0.013274388S",
+                        "duration": "PT0.017290604S",
                         "passes": [
                             {
                                 "name": "OperationCallInlining",
-                                "duration": "PT0.006963362S",
-                                "runs": 259,
-                                "firings": 40
+                                "duration": "PT0.009194631S",
+                                "runs": 284,
+                                "firings": 49
                             },
                             {
                                 "name": "ExpressionSimplificationPass",
-                                "duration": "PT0.003072242S",
+                                "duration": "PT0.004607694S",
                                 "runs": 5,
                                 "firings": 4
                             },
                             {
                                 "name": "OperationFlatteningPass",
-                                "duration": "PT0.001535223S",
+                                "duration": "PT0.001470258S",
                                 "runs": 5,
                                 "firings": 1
                             },
                             {
                                 "name": "RedundantOperationRemovalPass",
-                                "duration": "PT0.000735770S",
+                                "duration": "PT0.000914805S",
                                 "runs": 5,
                                 "firings": 1
                             },
                             {
                                 "name": "AssumeFalsePropagationPass",
-                                "duration": "PT0.000707350S",
+                                "duration": "PT0.000834693S",
                                 "runs": 5,
                                 "firings": 1
                             },
                             {
                                 "name": "PropertyExpressionNormalization",
-                                "duration": "PT0.000006747S",
+                                "duration": "PT0.000010481S",
                                 "runs": 1,
                                 "firings": 0
                             }
@@ -81,59 +82,59 @@
                         "analyses": []
                     },
                     "flatteningOptimization": {
-                        "duration": "PT0.038226669S",
+                        "duration": "PT0.054230442S",
                         "passes": [
                             {
                                 "name": "ExpressionSimplificationPass",
-                                "duration": "PT0.002093462S",
+                                "duration": "PT0.001600879S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "OperationFlatteningPass",
-                                "duration": "PT0.000580014S",
+                                "duration": "PT0.000309161S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "RedundantOperationRemovalPass",
-                                "duration": "PT0.000579137S",
+                                "duration": "PT0.000290271S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "AssumeFalsePropagationPass",
-                                "duration": "PT0.000585823S",
+                                "duration": "PT0.000346692S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "ConstantVariableSubstitutionPass",
-                                "duration": "PT0.004736393S",
+                                "duration": "PT0.009443569S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "CopyPropagationPass",
-                                "duration": "PT0.013768485S",
+                                "duration": "PT0.019475951S",
                                 "runs": 3,
-                                "firings": 0
+                                "firings": 1
                             },
                             {
                                 "name": "DeadStoreEliminationPass",
-                                "duration": "PT0.001091374S",
+                                "duration": "PT0.009594160S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "DeadCodeRemovalPass",
-                                "duration": "PT0.007585918S",
+                                "duration": "PT0.008476764S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "VariableLivenessPass",
-                                "duration": "PT0.006756643S",
+                                "duration": "PT0.004513563S",
                                 "runs": 3,
                                 "firings": 1
                             }
@@ -141,17 +142,22 @@
                         "analyses": [
                             {
                                 "name": "ConstantValueAnalysis",
-                                "duration": "PT0.002614300S",
+                                "duration": "PT0.004446803S",
                                 "computations": 2
                             },
                             {
                                 "name": "ReachingDefinitionsAnalysis",
-                                "duration": "PT0.013620994S",
-                                "computations": 2
+                                "duration": "PT0.027095891S",
+                                "computations": 3
                             },
                             {
                                 "name": "ConeOfInfluenceAnalysis",
-                                "duration": "PT0.007087270S",
+                                "duration": "PT0.007497370S",
+                                "computations": 2
+                            },
+                            {
+                                "name": "LivenessAnalysis",
+                                "duration": "PT0.002367142S",
                                 "computations": 2
                             }
                         ]
@@ -159,21 +165,21 @@
                     "inputSize": {
                         "variables": 0,
                         "operations": 0,
-                        "expressions": 37
+                        "expressions": 41
                     },
                     "inlinedSize": {
                         "variables": 15,
-                        "operations": 90,
-                        "expressions": 438
+                        "operations": 104,
+                        "expressions": 539
                     },
                     "flattenedSize": {
-                        "variables": 20,
-                        "operations": 87,
-                        "expressions": 197
+                        "variables": 27,
+                        "operations": 101,
+                        "expressions": 238
                     }
                 },
-                "backAnnotationDuration": "PT0.002763190S",
-                "portfolioDuration": "PT0.331641816S"
+                "backAnnotationDuration": "PT0.011859622S",
+                "portfolioDuration": "PT0.144034980S"
             }
         },
         "message": null
@@ -181,47 +187,57 @@
     "trace": {
         "transitions": [
             {
-                "transition": "semantifyr::sysml::states::State::enter",
-                "parameters": [
+                "transition": "semantifyr::sysml::states::ExhibitedState::activate",
+                "parameters": [],
+                "annotations": [
                     {
-                        "parameter": "commonState",
-                        "type": {
-                            "kind": "class",
-                            "name": "semantifyr::sysml::states::StateNode"
-                        }
+                        "annotation": "semantifyr::sysml::traces::StateEntry",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "transition": "semantifyr::sysml::states::State::activate",
+                "parameters": [],
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::StateEntry",
+                        "arguments": {}
                     }
                 ]
             },
             {
                 "transition": "semantifyr::sysml::states::Transition::fire",
-                "parameters": []
+                "parameters": [],
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::TransitionFiring",
+                        "arguments": {}
+                    }
+                ]
             },
             {
-                "transition": "semantifyr::sysml::states::State::exit",
-                "parameters": [
+                "transition": "semantifyr::sysml::states::State::leave",
+                "parameters": [],
+                "annotations": [
                     {
-                        "parameter": "commonState",
-                        "type": {
-                            "kind": "class",
-                            "name": "semantifyr::sysml::states::StateNode"
-                        }
+                        "annotation": "semantifyr::sysml::traces::StateExit",
+                        "arguments": {}
                     }
                 ]
             },
             {
                 "transition": "semantifyr::sysml::actions::SendItemAction::send",
-                "parameters": []
+                "parameters": [],
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::ItemSend",
+                        "arguments": {}
+                    }
+                ]
             }
         ],
         "variables": [
-            {
-                "variable": "root.system.behaviour.activeState",
-                "type": {
-                    "kind": "feature",
-                    "name": "semantifyr::sysml::states::AbstractState::states"
-                },
-                "slot": null
-            },
             {
                 "variable": "root.system.pedestrian.incomingItem",
                 "type": {
@@ -239,7 +255,7 @@
                 "slot": null
             },
             {
-                "variable": "root.system.walkShown.value",
+                "variable": "root.system.walkShown.currentValue",
                 "type": {
                     "kind": "datatype",
                     "name": "semantifyr::bool"
@@ -247,10 +263,18 @@
                 "slot": null
             },
             {
-                "variable": "root.system.allRed.value",
+                "variable": "root.system.allRed.currentValue",
                 "type": {
                     "kind": "datatype",
                     "name": "semantifyr::bool"
+                },
+                "slot": null
+            },
+            {
+                "variable": "root.system.behaviour.activeState",
+                "type": {
+                    "kind": "feature",
+                    "name": "semantifyr::sysml::states::AbstractState::states"
                 },
                 "slot": null
             },
@@ -291,11 +315,15 @@
             "state": 0,
             "calls": [
                 {
+                    "self": "root.system.behaviour",
+                    "transition": "semantifyr::sysml::states::ExhibitedState::activate",
+                    "arguments": {},
+                    "calls": []
+                },
+                {
                     "self": "root.system.behaviour.servingTraffic",
-                    "transition": "semantifyr::sysml::states::State::enter",
-                    "arguments": {
-                        "commonState": "root.system.behaviour"
-                    },
+                    "transition": "semantifyr::sysml::states::State::activate",
+                    "arguments": {},
                     "calls": []
                 }
             ]
@@ -303,49 +331,145 @@
         "states": [
             {
                 "values": {
-                    "root.system.behaviour.activeState": "root.system.behaviour.servingTraffic",
                     "root.system.pedestrian.incomingItem": null,
                     "root.system.pedestrian.consumed": false,
-                    "root.system.walkShown.value": false,
-                    "root.system.allRed.value": false,
+                    "root.system.walkShown.currentValue": false,
+                    "root.system.allRed.currentValue": false,
+                    "root.system.behaviour.activeState": "root.system.behaviour.servingTraffic",
                     "root.system.behaviour.afterClearance.acceptAction.signalSent": false,
                     "root.system.behaviour.afterCrossingTime.acceptAction.signalSent": false,
                     "root.system.behaviour.afterClearance.acceptAction.waited": 0,
                     "root.system.behaviour.afterCrossingTime.acceptAction.waited": 0
-                }
+                },
+                "properties": [
+                    {
+                        "self": "root.system.walkShown",
+                        "property": "semantifyr::sysml::attributes::BooleanAttribute::observedValue",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.allRed",
+                        "property": "semantifyr::sysml::attributes::BooleanAttribute::observedValue",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.behaviour.servingTraffic",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.behaviour.clearingApproach",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.behaviour.servingPedestrians",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    }
+                ]
             },
             {
                 "values": {
+                    "root.system.pedestrian.incomingItem": "semantifyr::sysml::model::global_RequestCrossing",
+                    "root.system.pedestrian.consumed": false,
+                    "root.system.walkShown.currentValue": false,
+                    "root.system.allRed.currentValue": true,
                     "root.system.behaviour.activeState": "root.system.behaviour.clearingApproach",
-                    "root.system.pedestrian.incomingItem": "semantifyr::sysml::model::global_RequestCrossing",
-                    "root.system.pedestrian.consumed": false,
-                    "root.system.walkShown.value": false,
-                    "root.system.allRed.value": true,
                     "root.system.behaviour.afterClearance.acceptAction.signalSent": false,
                     "root.system.behaviour.afterCrossingTime.acceptAction.signalSent": false,
                     "root.system.behaviour.afterClearance.acceptAction.waited": 0,
-                    "root.system.behaviour.afterCrossingTime.acceptAction.waited": 0
-                }
+                    "root.system.behaviour.afterCrossingTime.acceptAction.waited": "1/2"
+                },
+                "properties": [
+                    {
+                        "self": "root.system.walkShown",
+                        "property": "semantifyr::sysml::attributes::BooleanAttribute::observedValue",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.allRed",
+                        "property": "semantifyr::sysml::attributes::BooleanAttribute::observedValue",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.behaviour.servingTraffic",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.behaviour.clearingApproach",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.behaviour.servingPedestrians",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    }
+                ]
             },
             {
                 "values": {
-                    "root.system.behaviour.activeState": "root.system.behaviour.servingPedestrians",
                     "root.system.pedestrian.incomingItem": "semantifyr::sysml::model::global_RequestCrossing",
                     "root.system.pedestrian.consumed": false,
-                    "root.system.walkShown.value": true,
-                    "root.system.allRed.value": true,
+                    "root.system.walkShown.currentValue": true,
+                    "root.system.allRed.currentValue": true,
+                    "root.system.behaviour.activeState": "root.system.behaviour.servingPedestrians",
                     "root.system.behaviour.afterClearance.acceptAction.signalSent": true,
                     "root.system.behaviour.afterCrossingTime.acceptAction.signalSent": false,
                     "root.system.behaviour.afterClearance.acceptAction.waited": 3,
                     "root.system.behaviour.afterCrossingTime.acceptAction.waited": 0
-                }
+                },
+                "properties": [
+                    {
+                        "self": "root.system.walkShown",
+                        "property": "semantifyr::sysml::attributes::BooleanAttribute::observedValue",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.allRed",
+                        "property": "semantifyr::sysml::attributes::BooleanAttribute::observedValue",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.behaviour",
+                        "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                        "value": true
+                    },
+                    {
+                        "self": "root.system.behaviour.servingTraffic",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.behaviour.clearingApproach",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": false
+                    },
+                    {
+                        "self": "root.system.behaviour.servingPedestrians",
+                        "property": "semantifyr::sysml::states::AbstractState::isActive",
+                        "value": true
+                    }
+                ]
             }
         ],
         "steps": [
             {
                 "source": 0,
                 "target": 1,
-                "elapsed": 0,
+                "elapsed": "1/2",
                 "calls": [
                     {
                         "self": "root.system.behaviour.onRequestCrossing",
@@ -354,18 +478,14 @@
                         "calls": [
                             {
                                 "self": "root.system.behaviour.servingTraffic",
-                                "transition": "semantifyr::sysml::states::State::exit",
-                                "arguments": {
-                                    "commonState": "root.system.behaviour"
-                                },
+                                "transition": "semantifyr::sysml::states::State::leave",
+                                "arguments": {},
                                 "calls": []
                             },
                             {
                                 "self": "root.system.behaviour.clearingApproach",
-                                "transition": "semantifyr::sysml::states::State::enter",
-                                "arguments": {
-                                    "commonState": "root.system.behaviour"
-                                },
+                                "transition": "semantifyr::sysml::states::State::activate",
+                                "arguments": {},
                                 "calls": []
                             }
                         ]
@@ -384,10 +504,8 @@
                         "calls": [
                             {
                                 "self": "root.system.behaviour.clearingApproach",
-                                "transition": "semantifyr::sysml::states::State::exit",
-                                "arguments": {
-                                    "commonState": "root.system.behaviour"
-                                },
+                                "transition": "semantifyr::sysml::states::State::leave",
+                                "arguments": {},
                                 "calls": []
                             },
                             {
@@ -398,16 +516,94 @@
                             },
                             {
                                 "self": "root.system.behaviour.servingPedestrians",
-                                "transition": "semantifyr::sysml::states::State::enter",
-                                "arguments": {
-                                    "commonState": "root.system.behaviour"
-                                },
+                                "transition": "semantifyr::sysml::states::State::activate",
+                                "arguments": {},
                                 "calls": []
                             }
                         ]
                     }
                 ]
             }
-        ]
+        ],
+        "properties": [
+            {
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::observedTimeUnit",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::string"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::TimeUnit",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::endsStep",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::bool"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::StepEnd",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "property": "semantifyr::sysml::attributes::BooleanAttribute::observedValue",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::bool"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::AttributeValue",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "property": "semantifyr::sysml::states::ExhibitedState::isActive",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::bool"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::ActiveState",
+                        "arguments": {}
+                    }
+                ]
+            },
+            {
+                "property": "semantifyr::sysml::states::AbstractState::isActive",
+                "type": {
+                    "kind": "datatype",
+                    "name": "semantifyr::bool"
+                },
+                "annotations": [
+                    {
+                        "annotation": "semantifyr::sysml::traces::ActiveState",
+                        "arguments": {}
+                    }
+                ]
+            }
+        ],
+        "constants": [
+            {
+                "self": "root",
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::observedTimeUnit",
+                "value": "1 [s]"
+            },
+            {
+                "self": "root",
+                "property": "semantifyr::sysml::verification::VerificationCaseDefinition::endsStep",
+                "value": true
+            }
+        ],
+        "absent": []
     }
 }

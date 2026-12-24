@@ -51,6 +51,7 @@ import {
     isSubjectMembership,
     isSubsetting,
     isSuccessionAsUsage,
+    isSuccessionItemFlow,
     isTerminateActionUsage,
     isTransitionUsage,
     isTriggerInvocationExpression,
@@ -358,7 +359,6 @@ export class SemantifyrModelMapper {
             nameMap: {
                 modelHash: hashModelText(this.text),
                 package: modelPackage,
-                tick: this.tick.tick,
                 entries: this.entries,
                 ...(Object.keys(this.documents).length > 0 ? { documents: this.documents } : {}),
             },
@@ -653,36 +653,29 @@ export class SemantifyrModelMapper {
         return owner !== undefined && lineage(definition).includes(owner);
     }
 
-    // the feature each state of the part subsets, a plain state only where no state is exhibited
+    // the feature each state of the part subsets, `exhibitState` for the plain states an `exhibit` references
     private partStates(members: Element[]): Map<Element, string> {
-        const plainStates = members.filter((member): member is StateUsage => {
-            return isStateUsage(member) && !isExhibitStateUsage(member);
+        const states = members.filter(isStateUsage).filter((state) => {
+            return !isExhibitStateUsage(state) || !this.referencedState(state, members);
         });
-        const referenced = new Set<Element>();
-        const exhibits = members.filter((member) => {
-            if (!isExhibitStateUsage(member)) {
-                return false;
-            }
-            const target = this.exhibitReference(member);
-            if (target && plainStates.includes(target as StateUsage)) {
-                referenced.add(target);
-                return false;
-            }
-            return true;
-        });
-        const states = new Map<Element, string>(
-            [...exhibits, ...referenced].map((state) => {
-                return [state, "exhibitState"];
+        const exhibited = new Set(
+            members.filter(isExhibitStateUsage).map((exhibit) => {
+                return this.referencedState(exhibit, members) ?? exhibit;
             })
         );
-        const unreferenced = plainStates.filter((state) => !referenced.has(state));
-        if (states.size === 0 && unreferenced.length > 0) {
-            states.set(unreferenced.shift()!, "ownedStates");
-        }
-        for (const extra of unreferenced) {
-            this.report(extra, "partStateSecond");
-        }
-        return states;
+        return new Map(
+            states.map((state) => {
+                return [state, exhibited.has(state) ? "exhibitState" : "ownedStates"];
+            })
+        );
+    }
+
+    // the plain state among the members that `exhibit s;` references
+    private referencedState(exhibit: StateUsage, members: Element[]): StateUsage | undefined {
+        const target = this.exhibitReference(exhibit);
+        return members.filter(isStateUsage).find((member) => {
+            return member === target && !isExhibitStateUsage(member);
+        });
     }
 
     private exhibitReference(exhibit: StateUsage): Element | undefined {
@@ -729,11 +722,7 @@ export class SemantifyrModelMapper {
             if (feature !== undefined) {
                 return this.mapPartState(context, node, member, feature);
             }
-            const target = isExhibitStateUsage(member) ? this.exhibitReference(member) : undefined;
-            if (target && states.has(target)) {
-                return;
-            }
-            throw new Refusal();
+            return;
         }
         if (isActionUsage(member) && !isCalculationUsage(member)) {
             this.refuse(member, "partAction");
@@ -1028,7 +1017,8 @@ export class SemantifyrModelMapper {
             }
         }
         const name = parent.scope.claim(flow.declaredName, "flow");
-        const node = new OxstsNode(parent, name, () => `contains ${name}: Flow subsets flows`);
+        const type = isSuccessionItemFlow(flow) ? "SuccessionFlow" : "Flow";
+        const node = new OxstsNode(parent, name, () => `contains ${name}: ${type} subsets flows`);
         this.declare(flow, node);
         const end = (feature: string, [part, port]: [Element, Element]): void => {
             const partNode = this.nodeOf(part, flow);
@@ -1697,7 +1687,7 @@ export class SemantifyrModelMapper {
             if (snapshot !== undefined) {
                 return () => snapshot;
             }
-            if (!isActionUsage(element)) {
+            if (!isActionUsage(element) || isStateUsage(element) || isTransitionUsage(element)) {
                 this.refuse(succession, "actionOther");
             }
             const node = this.nodeOf(element, succession);
@@ -1932,6 +1922,12 @@ export class SemantifyrModelMapper {
             true
         );
         this.declare(verification, node);
+        const { value, unit } = this.tick.tick;
+        new OxstsNode(
+            node,
+            "timeUnit",
+            () => `redefine refers timeUnit: string = "${value} [${unit}]"`
+        );
         let subject: OxstsNode | undefined;
         let subjectElement: Element | undefined;
         let objective: RequirementUsage | undefined;
@@ -2073,29 +2069,9 @@ export class SemantifyrModelMapper {
         if (!expression) {
             this.refuse(constraint, "translationFailure");
         }
-        const hasTemporal = AstUtils.streamAst(expression).some((candidate) => {
-            const invoked =
-                isInvocationExpression(candidate) && !isOperatorExpression(candidate)
-                    ? typings(candidate)[0]
-                    : undefined;
-            return (
-                isCalculationDefinition(invoked) &&
-                ["mustAlways", "eventually"].includes(invoked.declaredName ?? "")
-            );
-        });
         const name = parent.scope.claim(constraint.declaredName, "constraint");
-        if (hasTemporal) {
-            this.mapExpression(parent, name, expression, context, true, "requiredConstraints");
-            this.declare(constraint, parent.children.at(-1)!);
-            return;
-        }
-        const node = new OxstsNode(
-            parent,
-            name,
-            () => `contains ${name}: MustAlways subsets requiredConstraints`
-        );
-        this.declare(constraint, node);
-        this.mapExpression(node, "body", expression, { ...context, node });
+        this.mapExpression(parent, name, expression, context, true, "requiredConstraints");
+        this.declare(constraint, parent.children.at(-1)!);
     }
 
     private warnRegionsSharingAttributes(): void {

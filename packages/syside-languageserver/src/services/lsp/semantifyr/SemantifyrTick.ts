@@ -8,7 +8,11 @@ import {
     type Expression,
     type TriggerInvocationExpression,
 } from "#generated/ast.js";
-import type { SemantifyrTick } from "./SemantifyrNameMap.js";
+
+export interface SemantifyrTick {
+    value: string;
+    unit: string;
+}
 
 const nanosecondsPerSecond = 1_000_000_000n;
 

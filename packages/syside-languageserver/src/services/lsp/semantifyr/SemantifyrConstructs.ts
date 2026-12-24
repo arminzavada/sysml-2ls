@@ -186,6 +186,10 @@ export const SemantifyrConstructs = {
         "Flow with an item type, `flow of X`",
         "the item type is not read, so an item of another type crosses the flow"
     ),
+    flowSuccession: abstracted(
+        "Succession flow, `succession flow from a.p to b.q`",
+        "delivered as a flow, its succession not read"
+    ),
     flowEnd: unsupported(
         "Flow end other than a sub-part's port",
         "Semantifyr requires a flow end to name a sub-part and its port"
@@ -237,15 +241,11 @@ export const SemantifyrConstructs = {
     ),
     partState: deviating(
         "A part's plain `state`",
-        "performed as the part's exhibited state, where SysML v2 performs only exhibited states"
+        "performed where the part exhibits no state, while SysML v2 performs only exhibited states"
     ),
-    exhibitStateSeveral: abstracted(
-        "Several exhibited states of a part",
-        "each a subsetter of the library's exhibited state, which the library refuses"
-    ),
-    partStateSecond: planned(
-        "A plain state of a part beside another state of it",
-        "Semantifyr supports one plain state, and only when the part exhibits no state"
+    partStateSeveral: abstracted(
+        "Several states of a part",
+        "each translated; the semantic library refuses a part with several exhibited states, or with several plain states and none exhibited"
     ),
     stateDefinition: conformant("State definition"),
     stateUsage: conformant("State usage in a state"),
@@ -455,7 +455,7 @@ export const SemantifyrConstructs = {
     ),
     untemporal: extension(
         "Constraint without a temporal operator",
-        "read as mustAlways, SysML v2 gives a constraint no temporal reading"
+        "read by the semantic library as mustAlways, SysML v2 gives a constraint no temporal reading"
     ),
     temporalMixed: planned(
         "Temporal operator below the root of a constraint",

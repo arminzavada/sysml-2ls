@@ -372,6 +372,11 @@ part def Special :> Machine {
         emits: "redefine refers target: Port = b.input",
     },
     {
+        construct: "flowSuccession",
+        model: `${machine("port output : ~Feed;")}\npart def Plant { part a : Machine; part b : Machine; succession flow from a.output to b.input; }`,
+        emits: "contains flow1: SuccessionFlow subsets flows",
+    },
+    {
         construct: "flowEnd",
         model: `${machine("port output : ~Feed;")}\npart def Plant { port feed : Feed; part b : Machine; flow from feed to b.input; }`,
         located: "feed",
@@ -477,14 +482,19 @@ part def Special :> Plant {
         emits: "contains behaviour: ExhibitedState subsets ownedStates",
     },
     {
-        construct: "exhibitStateSeveral",
+        construct: "partStateSeveral",
+        model: `${header}\npart def Machine { exhibit state One; state Other; }`,
+        emits: "contains Other: ExhibitedState subsets ownedStates",
+    },
+    {
+        construct: "partStateSeveral",
         model: `${header}\npart def Machine { exhibit state One; exhibit state Other; }`,
         emits: "contains Other: ExhibitedState subsets exhibitState",
     },
     {
-        construct: "partStateSecond",
-        model: `${header}\npart def Machine { exhibit state One; state Other; }`,
-        located: "state Other;",
+        construct: "partStateSeveral",
+        model: `${header}\npart def Machine { state One; state Other; }`,
+        emits: "contains Other: ExhibitedState subsets ownedStates",
     },
     {
         construct: "stateDefinition",
@@ -849,7 +859,7 @@ part def Special :> Plant {
     {
         construct: "untemporal",
         model: checked("machine.count >= 0"),
-        emits: "contains constraint1: MustAlways subsets requiredConstraints",
+        emits: "contains constraint1: GreaterThanOrEqualsOperatorExpression subsets requiredConstraints",
     },
     {
         construct: "temporalMixed",
@@ -885,6 +895,11 @@ part def Special :> Plant {
         construct: "transitionTarget",
         model: machine("", "action work; transition first work then Idle;"),
         located: "work",
+    },
+    {
+        construct: "actionOther",
+        model: waiting("entry action { action setup assign count := 1; first Idle then setup; }"),
+        located: "first Idle then setup;",
     },
     {
         construct: "actionOther",
@@ -1192,6 +1207,25 @@ part def Machine :> Base {
     }
 }
 `);
+    });
+
+    it.each([
+        { transitions: "", timeUnit: "1 [s]" },
+        {
+            transitions:
+                "transition first Idle accept after 2 [min] then Idle; transition first Idle accept after 30 [s] then Idle;",
+            timeUnit: "30 [s]",
+        },
+        {
+            transitions: "transition first Idle accept after 0.5 [s] then Idle;",
+            timeUnit: "0.5 [s]",
+        },
+    ])("states the time unit $timeUnit on the verification case", async (model) => {
+        const { oxsts } = await translate(
+            checked("machine.count >= 0", machine("", model.transitions))
+        );
+
+        expect(oxsts).toContain(`redefine refers timeUnit: string = "${model.timeUnit}"`);
     });
 
     it("emits every attribute value with the flags its keywords set, the class following the attribute's type alone", async () => {

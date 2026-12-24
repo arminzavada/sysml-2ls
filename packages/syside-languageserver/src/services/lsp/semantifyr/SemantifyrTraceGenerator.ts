@@ -1,6 +1,7 @@
 import { AstUtils, type AstNode } from "langium";
 import {
     isActionUsage,
+    isAttributeUsage,
     isElementReference,
     isFeatureTyping,
     isOwningMembership,
@@ -31,23 +32,25 @@ import { documentPath, reach } from "./SemantifyrReach.js";
 import {
     SemantifyrTraceError,
     type SemantifyrReportCall,
+    type SemantifyrReportObservation,
+    type SemantifyrReportPropertyValue,
     type SemantifyrReportValue,
     type SemantifyrTraceInput,
 } from "./SemantifyrTraceInput.js";
 
 const root = "root";
 
-const sites = {
-    fire: "semantifyr::sysml::states::Transition::fire",
-    enter: [
-        "semantifyr::sysml::states::State::enter",
-        "semantifyr::sysml::states::ParallelState::enter",
-    ],
-    exit: [
-        "semantifyr::sysml::states::State::exit",
-        "semantifyr::sysml::states::ParallelState::exit",
-    ],
-    send: "semantifyr::sysml::actions::SendItemAction::send",
+// the annotations by which the semantic library says what an observed call or value means
+const roles = {
+    activeState: "semantifyr::sysml::traces::ActiveState",
+    attributeValue: "semantifyr::sysml::traces::AttributeValue",
+    itemSend: "semantifyr::sysml::traces::ItemSend",
+    stateEntry: "semantifyr::sysml::traces::StateEntry",
+    stateExit: "semantifyr::sysml::traces::StateExit",
+    stepDuration: "semantifyr::sysml::traces::StepDuration",
+    stepEnd: "semantifyr::sysml::traces::StepEnd",
+    timeUnit: "semantifyr::sysml::traces::TimeUnit",
+    transitionFiring: "semantifyr::sysml::traces::TransitionFiring",
 };
 
 interface TextNode {
@@ -120,8 +123,14 @@ interface PartInstance {
     element: Element;
     index?: number;
     children: PartInstance[];
-    machine?: StateInstance;
+    states: StateInstance[];
+    attributes: AttributeInstance[];
     name?: string;
+}
+
+interface AttributeInstance {
+    path: string;
+    element: Element;
 }
 
 interface StateInstance {
@@ -130,6 +139,7 @@ interface StateInstance {
     parallel: boolean;
     parent?: StateInstance;
     children: StateInstance[];
+    observed: boolean;
     part: PartInstance;
     spans: Span[];
 }
@@ -161,11 +171,6 @@ interface SendRun {
     actions: ActionUsage[];
 }
 
-interface StepChanges {
-    entered: Set<StateInstance>;
-    exited: Set<StateInstance>;
-}
-
 interface Located {
     entry: SemantifyrReportCall;
     location: string;
@@ -190,6 +195,28 @@ function parseFraction(value: number | string): Fraction {
     return reduced(BigInt(numerator), BigInt(denominator));
 }
 
+function sum(fractions: Fraction[]): Fraction {
+    return fractions.reduce(
+        (total, fraction) => {
+            return reduced(
+                total.numerator * fraction.denominator + fraction.numerator * total.denominator,
+                total.denominator * fraction.denominator
+            );
+        },
+        { numerator: 0n, denominator: 1n }
+    );
+}
+
+interface TimeUnit {
+    amount: Fraction;
+    symbol: string;
+}
+
+function parseTimeUnit(value: SemantifyrReportValue | undefined): TimeUnit | undefined {
+    const match = typeof value === "string" ? /^([\d.]+) \[(\w+)\]$/.exec(value) : null;
+    return match ? { amount: parseDecimal(match[1]), symbol: match[2] } : undefined;
+}
+
 function parseDecimal(text: string): Fraction {
     const [whole, decimals = ""] = text.split(".");
     return reduced(BigInt(`${whole}${decimals}`), 10n ** BigInt(decimals.length));
@@ -201,11 +228,12 @@ export class SemantifyrTraceGenerator {
     private readonly verificationCase: Element;
     private readonly caseClass: string;
     private readonly subject: PartInstance;
-    private readonly stepCount: number;
-    private readonly stateValues: Map<string, SemantifyrReportValue>[];
+    // the steps of the report, the initialization being the first
     private readonly calls: Located[][];
-    private readonly elapsed: Fraction[];
-    private readonly doneSteps = new Map<StateInstance, number>();
+    private readonly values: SemantifyrReportPropertyValue[][];
+    // the step of the source model each step of the report belongs to
+    private readonly sourceSteps: number[] = [0];
+    private readonly timeUnit: TimeUnit | undefined;
     private readonly roots = new Map<string, Namespace>();
     private readonly imports = new Set<string>();
 
@@ -261,28 +289,72 @@ export class SemantifyrTraceGenerator {
                 `the case '${input.verificationCase}' has no subject`
             );
         }
-        const trace = input.trace;
         this.subject = this.buildPart(
             `${root}.${subjectEntry.oxsts.slice(this.caseClass.length + 2)}`,
             subjectEntry
         );
-        this.stepCount = trace.steps.length;
-        this.stateValues = [
-            trace.initial.state,
-            ...trace.steps.map((step) => {
-                return step.target;
-            }),
-        ].map((state) => {
-            return new Map(Object.entries(trace.states[state].values));
-        });
+        const trace = input.trace;
+        for (const { self } of this.withRole(roles.activeState, trace.absent)) {
+            for (const state of this.descendants(this.stateAt(self, "report.json.trace.absent"))) {
+                state.observed = false;
+            }
+        }
         this.calls = [
             flatten(trace.initial.calls, "report.json.trace.initial.calls"),
             ...trace.steps.map((step, index) => {
                 return flatten(step.calls, `report.json.trace.steps[${index}].calls`);
             }),
         ];
-        this.elapsed = trace.steps.map((step) => {
-            return parseFraction(step.elapsed);
+        this.values = [
+            trace.initial.state,
+            ...trace.steps.map((step) => {
+                return step.target;
+            }),
+        ].map((state) => {
+            return [...trace.constants, ...trace.states[state].properties];
+        });
+        for (let step = 1; step < this.values.length; step++) {
+            const ended = !this.valuesOf(roles.stepEnd, step - 1).includes(false);
+            this.sourceSteps.push(this.sourceSteps[step - 1] + (ended ? 1 : 0));
+        }
+        this.timeUnit = parseTimeUnit(this.valuesOf(roles.timeUnit, 0)[0]);
+    }
+
+    private withRole<T extends SemantifyrReportObservation>(role: string, observations: T[]): T[] {
+        const properties = this.input.trace.properties
+            .filter((property) => {
+                return hasRole(property, role);
+            })
+            .map((property) => {
+                return property.property;
+            });
+        return observations.filter((observation) => {
+            return properties.includes(observation.property);
+        });
+    }
+
+    private valuesOf(role: string, step: number): SemantifyrReportValue[] {
+        return this.withRole(role, this.values[step]).map((value) => {
+            return value.value;
+        });
+    }
+
+    private valueOf(role: string, path: string, step: number): SemantifyrReportValue | undefined {
+        return this.withRole(role, this.values[step]).find((value) => {
+            return value.self === path;
+        })?.value;
+    }
+
+    private callsOf(role: string, step: number): Located[] {
+        const transitions = this.input.trace.transitions
+            .filter((transition) => {
+                return hasRole(transition, role);
+            })
+            .map((transition) => {
+                return transition.transition;
+            });
+        return this.calls[step].filter((call) => {
+            return transitions.includes(call.entry.transition);
         });
     }
 
@@ -339,6 +411,8 @@ export class SemantifyrTraceGenerator {
             element: this.element(entry),
             index: index === undefined ? undefined : Number(index),
             children: [],
+            states: [],
+            attributes: [],
         };
         // a redefinition takes the place of the member it redefines
         const members = new Map<string, SemantifyrNameEntry>();
@@ -352,15 +426,19 @@ export class SemantifyrTraceGenerator {
             const memberPath = `${path}.${name}`;
             if (isPartUsage(element) && member.type !== undefined) {
                 part.children.push(this.buildPart(memberPath, member));
-            } else if (isStateUsage(element) && !part.machine) {
+            } else if (isAttributeUsage(element)) {
+                part.attributes.push({ path: memberPath, element });
+            } else if (isStateUsage(element)) {
                 const definition = member.type !== undefined ? typeOf(element) : undefined;
-                part.machine = this.buildState(
-                    memberPath,
-                    member.type ?? member.oxsts,
-                    element,
-                    part,
-                    undefined,
-                    definition
+                part.states.push(
+                    this.buildState(
+                        memberPath,
+                        member.type ?? member.oxsts,
+                        element,
+                        part,
+                        undefined,
+                        definition
+                    )
                 );
             }
         }
@@ -381,6 +459,7 @@ export class SemantifyrTraceGenerator {
             parallel: Boolean(((definition ?? element) as StateUsage).isParallel),
             parent,
             children: [],
+            observed: true,
             part,
             spans: [],
         };
@@ -450,145 +529,29 @@ export class SemantifyrTraceGenerator {
         ];
     }
 
-    // the states below `common` on the way down to `state`, outermost first
-    private below(state: StateInstance, common: StateInstance | undefined): StateInstance[] {
-        const chain: StateInstance[] = [];
-        let current: StateInstance | undefined = state;
-        while (current && current !== common) {
-            chain.unshift(current);
-            current = current.parent;
+    // the state a transition of `owner` names, in the state machine of `owner`
+    private stateOf(element: Element | undefined, owner: StateInstance): StateInstance | undefined {
+        let machine = owner;
+        while (machine.parent) {
+            machine = machine.parent;
         }
-        return chain;
-    }
-
-    private common({ entry, location }: Located): StateInstance | undefined {
-        if (!Object.hasOwn(entry.arguments, "commonState")) {
-            throw new SemantifyrTraceError(
-                `${location}.arguments`,
-                "the call carries no commonState"
-            );
-        }
-        const value = entry.arguments.commonState;
-        return typeof value === "string" ? this.states.get(value) : undefined;
-    }
-
-    private changes(step: number): StepChanges {
-        const changes: StepChanges = { entered: new Set(), exited: new Set() };
-        for (const call of this.calls[step]) {
-            if (sites.enter.includes(call.entry.transition)) {
-                const target = this.stateAt(call.entry.self, `${call.location}.self`);
-                for (const state of this.below(target, this.common(call))) {
-                    changes.entered.add(state);
-                    if (state.parallel) {
-                        for (const region of state.children) {
-                            changes.entered.add(region);
-                        }
-                    }
-                }
-            } else if (sites.exit.includes(call.entry.transition)) {
-                const source = this.stateAt(call.entry.self, `${call.location}.self`);
-                const top = this.below(source, this.common(call))[0] ?? source;
-                for (const state of this.descendants(top)) {
-                    changes.exited.add(state);
-                }
-            }
-        }
-        return changes;
-    }
-
-    // the states' flags, and where the optimizer removed one, the traced entries and exits since initialization
-    private activity(changes: StepChanges[]): Map<StateInstance, boolean[]> {
-        const reconstructed = new Map<StateInstance, StateInstance | undefined>();
-        const activity = new Map<StateInstance, boolean[]>();
-        const all = [...this.states.values()];
-        for (let step = 0; step <= this.stepCount; step++) {
-            for (const state of changes[step].exited) {
-                if (state.parent && reconstructed.get(state.parent) === state) {
-                    reconstructed.set(state.parent, undefined);
-                }
-            }
-            for (const state of changes[step].entered) {
-                if (state.parent && !state.parent.parallel) {
-                    reconstructed.set(state.parent, state);
-                }
-            }
-            const values = this.stateValues[step];
-            const isActive = (state: StateInstance): boolean => {
-                if (!state.parent) {
-                    const performing = values.get(`${state.path}.performing`);
-                    if (performing !== undefined) {
-                        return performing === true;
-                    }
-                    const done = this.doneSteps.get(state);
-                    return done === undefined || step < done;
-                }
-                if (!isActive(state.parent)) {
-                    return false;
-                }
-                if (state.parent.parallel) {
-                    return true;
-                }
-                const active = values.get(`${state.parent.path}.activeState`);
-                return active === undefined
-                    ? reconstructed.get(state.parent) === state
-                    : active === state.path;
-            };
-            for (const state of all) {
-                if (!activity.has(state)) {
-                    activity.set(state, []);
-                }
-                activity.get(state)!.push(isActive(state));
-            }
-        }
-        return activity;
-    }
-
-    private instanceOf(
-        element: Element | undefined,
-        part: PartInstance
-    ): StateInstance | undefined {
-        return [...this.states.values()].find((state) => {
-            return state.part === part && state.element === element;
+        return this.descendants(machine).find((state) => {
+            return state.element === element;
         });
     }
 
     generate(): string {
-        for (let step = 1; step <= this.stepCount; step++) {
-            for (const call of this.calls[step]) {
-                if (call.entry.transition !== sites.fire) {
-                    continue;
-                }
-                const transition = this.resolveInstance(
-                    call.entry.self,
-                    `${call.location}.self`
-                ).element;
-                const owner = this.states.get(
-                    call.entry.self.slice(0, call.entry.self.lastIndexOf("."))
-                );
-                const target = isTransitionUsage(transition)
-                    ? transitionTarget(transition)
-                    : undefined;
-                if (
-                    owner &&
-                    !owner.parent &&
-                    isLibraryFeature(target, "done", transition) &&
-                    !this.doneSteps.has(owner)
-                ) {
-                    this.doneSteps.set(owner, step);
-                }
-            }
-        }
-        const changes: StepChanges[] = [];
-        for (let step = 0; step <= this.stepCount; step++) {
-            changes.push(this.changes(step));
-        }
-        const activity = this.activity(changes);
+        const steps = this.calls.map((_, step) => {
+            return {
+                entered: this.statesCalled(roles.stateEntry, step),
+                exited: this.statesCalled(roles.stateExit, step),
+            };
+        });
         for (const state of this.states.values()) {
             let current: Span | undefined;
-            activity.get(state)!.forEach((active, step) => {
-                const reentered =
-                    step > 0 && changes[step].entered.has(state) && changes[step].exited.has(state);
-                if (current && (!active || reentered)) {
+            steps.forEach(({ entered, exited }, step) => {
+                const active = this.valueOf(roles.activeState, state.path, step) === true;
+                if (current && (!active || (entered.has(state) && exited.has(state)))) {
                     current.end = step;
                     current = undefined;
                 }
@@ -608,28 +571,29 @@ export class SemantifyrTraceGenerator {
             });
         }
         for (const part of preorder(this.subject)) {
-            const span = part.machine?.spans[0];
-            if (span) {
-                span.name = part.machine!.element.declaredName ?? "state";
+            for (const span of performances(part)) {
+                span.name = span.state.element.declaredName ?? "state";
                 this.nest(span);
             }
         }
-        const firings = new Map<number, Firing[]>();
-        for (let step = 0; step <= this.stepCount; step++) {
-            const firingsOfStep: Firing[] = [];
-            firings.set(step, firingsOfStep);
-            for (const call of this.calls[step]) {
-                if (call.entry.transition === sites.fire) {
-                    firingsOfStep.push(this.firing(step, call));
-                }
+        const firings = this.calls.flatMap((_, step) => {
+            const firingsOfStep = this.callsOf(roles.transitionFiring, step).flatMap((call) => {
+                return this.firing(step, call) ?? [];
+            });
+            for (const call of this.callsOf(roles.itemSend, step)) {
+                this.placeSend(step, call, firingsOfStep);
             }
-            for (const call of this.calls[step]) {
-                if (call.entry.transition === sites.send) {
-                    this.placeSend(step, call, firingsOfStep);
-                }
-            }
-        }
+            return firingsOfStep;
+        });
         return this.render(firings);
+    }
+
+    private statesCalled(role: string, step: number): Set<StateInstance> {
+        return new Set(
+            this.callsOf(role, step).map(({ entry, location }) => {
+                return this.stateAt(entry.self, `${location}.self`);
+            })
+        );
     }
 
     private spanAt(
@@ -674,7 +638,8 @@ export class SemantifyrTraceGenerator {
         }
     }
 
-    private firing(step: number, { entry, location }: Located): Firing {
+    // undefined where the report leaves out whether the states of the firing are active
+    private firing(step: number, { entry, location }: Located): Firing | undefined {
         const transition = this.resolveInstance(entry.self, `${location}.self`).element;
         if (!isTransitionUsage(transition)) {
             throw new SemantifyrTraceError(`${location}.self`, `'${entry.self}' is no transition`);
@@ -683,20 +648,21 @@ export class SemantifyrTraceGenerator {
             entry.self.slice(0, entry.self.lastIndexOf(".")),
             `${location}.self`
         );
-        const source = this.spanAt(
-            this.instanceOf(transitionSource(transition), ownerState.part),
-            step,
-            "end"
-        );
+        const sourceState = this.stateOf(transitionSource(transition), ownerState);
         const targetElement = transitionTarget(transition);
-        const isDone = isLibraryFeature(targetElement, "done", transition);
-        const target = isDone
-            ? undefined
-            : this.spanAt(this.instanceOf(targetElement, ownerState.part), step, "start");
-        if (!source || (!target && !isDone)) {
+        const targetState = this.stateOf(targetElement, ownerState);
+        if ([ownerState, sourceState, targetState].some((state) => state?.observed === false)) {
+            return undefined;
+        }
+        // a library may keep the source or the target active through the firing
+        const source =
+            this.spanAt(sourceState, step, "end") ?? this.spanAt(sourceState, step, "during");
+        const target =
+            this.spanAt(targetState, step, "start") ?? this.spanAt(targetState, step, "during");
+        if (!source || (!target && !isLibraryFeature(targetElement, "done", transition))) {
             throw new SemantifyrTraceError(
                 `${location}.self`,
-                `the states do not leave the source and enter the target of '${entry.self}' in this step`
+                `the source of '${entry.self}' is not active before this step or its target not after it`
             );
         }
         const owner =
@@ -737,13 +703,21 @@ export class SemantifyrTraceGenerator {
             current = current.$container;
         }
         const run: SendRun = { send: element, actions };
+        const state = [...prefixes]
+            .reverse()
+            .map((prefix) => {
+                return this.states.get(prefix);
+            })
+            .find((candidate) => {
+                return candidate !== undefined;
+            });
+        if (state?.observed === false) {
+            return;
+        }
         if (isTransitionFeatureMembership(current)) {
             const transition = current.$container;
             const firing = firings.find((candidate) => {
-                return (
-                    candidate.transition === transition &&
-                    prefixes.some((prefix) => prefix === candidate.owner.state.path)
-                );
+                return candidate.transition === transition && candidate.owner.state === state;
             });
             if (!firing) {
                 throw new SemantifyrTraceError(
@@ -755,14 +729,6 @@ export class SemantifyrTraceGenerator {
             return;
         }
         if (isStateSubactionMembership(current)) {
-            const state = [...prefixes]
-                .reverse()
-                .map((prefix) => {
-                    return this.states.get(prefix);
-                })
-                .find((candidate) => {
-                    return candidate !== undefined;
-                });
             const kind = current.kind;
             const span = this.spanAt(state, step, kind === "entry" ? "start" : "end");
             if (!span) {
@@ -780,69 +746,123 @@ export class SemantifyrTraceGenerator {
         );
     }
 
-    // a step's elapsed time counts in ticks, the unit the mapper writes its bounds in
-    private duration(elapsed: Fraction): string {
-        const tick = parseDecimal(this.input.nameMap.tick.value);
-        const { numerator, denominator } = reduced(
-            elapsed.numerator * tick.numerator,
-            elapsed.denominator * tick.denominator
+    // the time that passed in a step of the source model, in the library's time units
+    private elapsed(sourceStep: number): Fraction {
+        return sum(
+            this.input.trace.steps.flatMap(({ elapsed }, index) => {
+                const step = index + 1;
+                if (this.sourceSteps[step] !== sourceStep) {
+                    return [];
+                }
+                const stated = this.valuesOf(roles.stepDuration, step)[0];
+                return [
+                    parseFraction(
+                        typeof stated === "number" || typeof stated === "string" ? stated : elapsed
+                    ),
+                ];
+            })
         );
-        return denominator === 1n ? `${numerator}` : `(${numerator} / ${denominator})`;
     }
 
-    private render(firings: Map<number, Firing[]>): string {
-        const tick = this.input.nameMap.tick;
+    private duration(slice: string, elapsed: Fraction): string[] {
+        if (!this.timeUnit) {
+            return [];
+        }
+        const { amount, symbol } = this.timeUnit;
+        const { numerator, denominator } = reduced(
+            elapsed.numerator * amount.numerator,
+            elapsed.denominator * amount.denominator
+        );
+        const value = denominator === 1n ? `${numerator}` : `(${numerator} / ${denominator})`;
+        return [`assert constraint { DurationOf(${slice}) == ${value} [${symbol}] }`];
+    }
+
+    // the attributes whose value differs from the one after the step before, all of them after the initialization
+    private assignedValues(sourceStep: number): Line[] {
+        const last = this.sourceSteps.lastIndexOf(sourceStep);
+        const before = this.sourceSteps.lastIndexOf(sourceStep - 1);
+        return [...preorder(this.subject)].flatMap((part) => {
+            return part.attributes.flatMap(({ path, element }) => {
+                const value = this.valueOf(roles.attributeValue, path, last) ?? undefined;
+                if (
+                    value === undefined ||
+                    (before >= 0 && value === this.valueOf(roles.attributeValue, path, before))
+                ) {
+                    return [];
+                }
+                return [
+                    `assert constraint { ${this.partPath(part)}${element.declaredName} == ${value} }`,
+                ];
+            });
+        });
+    }
+
+    private render(firings: Firing[]): string {
         const system = typeOf(this.subject.element);
+        const systemName = system?.$meta.qualifiedName ?? "";
         const runNames = new Names(featureNames(system));
-        const slices: { name: string; step: number; kind: "init" | "step" | "dwell" }[] = [
-            { name: runNames.fresh("init"), step: 0, kind: "init" },
-        ];
-        for (let step = 1; step <= this.stepCount; step++) {
-            if (this.elapsed[step - 1].numerator > 0n) {
-                slices.push({ name: runNames.fresh(`dwell${step}`), step, kind: "dwell" });
+        this.nameParts(this.subject, runNames);
+        const none: Fraction = { numerator: 0n, denominator: 1n };
+        const slices: { name: string; elapsed: Fraction; members: Line[] }[] = [];
+        const dwells = new Map<number, string>();
+        const after = (values: Line[]): Line[] => {
+            return values.length > 0
+                ? [{ text: `snapshot :>> done : ${systemName}`, members: values }]
+                : [];
+        };
+        for (let sourceStep = 0; sourceStep <= this.sourceSteps.at(-1)!; sourceStep++) {
+            const values = this.assignedValues(sourceStep);
+            const events = firings
+                .filter((firing) => {
+                    return this.sourceSteps[firing.step] === sourceStep;
+                })
+                .map((firing) => {
+                    return `event ${this.firingPath(firing)} [1];`;
+                });
+            if (sourceStep === 0) {
+                const starts = [...preorder(this.subject)].flatMap((part) => {
+                    return performances(part).flatMap((span) => {
+                        return span.start === 0
+                            ? [`event ${this.partPath(part)}${span.name}.start [1];`]
+                            : [];
+                    });
+                });
+                slices.push({
+                    name: runNames.fresh("init"),
+                    elapsed: none,
+                    members: [...starts, ...events, ...after(values)],
+                });
+                continue;
             }
-            if ((firings.get(step) ?? []).length > 0) {
-                slices.push({ name: runNames.fresh(`step${step}`), step, kind: "step" });
+            const elapsed = this.elapsed(sourceStep);
+            if (elapsed.numerator > 0n) {
+                const name = runNames.fresh(`dwell${sourceStep}`);
+                dwells.set(sourceStep, name);
+                slices.push({ name, elapsed, members: [] });
+            }
+            if (events.length > 0 || values.length > 0) {
+                slices.push({
+                    name: runNames.fresh(`step${sourceStep}`),
+                    elapsed: none,
+                    members: [...events, ...after(values)],
+                });
             }
         }
-        const dwells = new Map(
-            slices
-                .filter((slice) => {
-                    return slice.kind === "dwell";
-                })
-                .map((slice) => {
-                    return [slice.step, slice.name];
-                })
-        );
-        this.nameParts(this.subject, runNames);
-        const timeline: Line[] = [];
-        slices.forEach((slice, index) => {
-            if (index > 0) {
-                timeline.push(
-                    `succession : HappensJustBefore [1] first ${slices[index - 1].name} then ${slice.name};`
-                );
-            }
-            const duration =
-                slice.kind === "dwell" ? this.duration(this.elapsed[slice.step - 1]) : "0";
-            const members: Line[] = [
-                `assert constraint { DurationOf(${slice.name}) == ${duration} [${tick.unit}] }`,
-            ];
-            if (slice.kind === "init") {
-                for (const part of preorder(this.subject)) {
-                    const span = part.machine?.spans.find((candidate) => candidate.start === 0);
-                    if (span) {
-                        members.push(`event ${this.partPath(part)}${span.name}.start [1];`);
-                    }
-                }
-            }
-            for (const firing of slice.kind === "step" ? (firings.get(slice.step) ?? []) : []) {
-                members.push(`event ${this.firingPath(firing)} [1];`);
-            }
-            timeline.push({ text: `timeslice ${slice.name} [1]`, members });
+        const timeline = slices.flatMap(({ name, elapsed, members }, index): Line[] => {
+            const slice = {
+                text: `timeslice ${name} [1]`,
+                members: [...this.duration(name, elapsed), ...members],
+            };
+            return index === 0
+                ? [slice]
+                : [
+                      `succession : HappensJustBefore [1] first ${slices[index - 1].name} then ${name};`,
+                      slice,
+                  ];
         });
         const structure = this.renderPart(this.subject, dwells);
         const run: TextNode = {
-            text: `part def Run :> ${system?.$meta.qualifiedName ?? ""}`,
+            text: `part def Run :> ${systemName}`,
             members: [
                 `bind ${slices[0].name}.startShot = self.startShot;`,
                 "",
@@ -860,21 +880,19 @@ export class SemantifyrTraceGenerator {
                 `return :>> verdict = VerdictKind::${this.input.verdict};`,
             ],
         };
+        const imports = new Set([
+            "Occurrences::HappensJustBefore",
+            ...(this.timeUnit ? ["Time::DurationOf", `SI::${this.timeUnit.symbol}`] : []),
+            "VerificationCases::VerdictKind",
+            ...[...this.imports].sort(),
+        ]);
         const lines: string[] = [];
         printLines(
             [
                 {
                     text: `package ${caseName}Trace`,
                     members: [
-                        ...[
-                            "Occurrences::HappensJustBefore",
-                            "Time::DurationOf",
-                            `SI::${tick.unit}`,
-                            "VerificationCases::VerdictKind",
-                            ...[...this.imports].sort().filter((name) => {
-                                return name !== `SI::${tick.unit}`;
-                            }),
-                        ].map((name) => {
+                        ...[...imports].map((name) => {
                             return `private import ${name};`;
                         }),
                         "",
@@ -941,7 +959,7 @@ export class SemantifyrTraceGenerator {
 
     private hasOccurrences(part: PartInstance): boolean {
         return (
-            (part.machine?.spans.length ?? 0) > 0 ||
+            performances(part).length > 0 ||
             part.children.some((child) => {
                 return this.hasOccurrences(child);
             })
@@ -950,10 +968,9 @@ export class SemantifyrTraceGenerator {
 
     private renderPart(part: PartInstance, dwells: Map<number, string>): Line[] {
         const lines: Line[] = [];
-        const span = part.machine?.spans[0];
-        if (span) {
+        for (const span of performances(part)) {
             const keyword =
-                part.machine!.element.$type === "ExhibitStateUsage" ? "exhibit state" : "state";
+                span.state.element.$type === "ExhibitStateUsage" ? "exhibit state" : "state";
             lines.push({
                 text: `${keyword} ${span.name} :>> ${span.name} [1]`,
                 members: this.spanMembers(span, dwells),
@@ -1008,8 +1025,10 @@ export class SemantifyrTraceGenerator {
         );
         // the wait of a step passes in the state the step leaves
         if (span.state.children.length === 0) {
+            const start = this.sourceSteps[span.start];
+            const end = span.end === undefined ? undefined : this.sourceSteps[span.end];
             const covered = [...dwells.entries()].filter(([step]) => {
-                return step > span.start && (span.end === undefined || step <= span.end);
+                return step > start && (end === undefined || step <= end);
             });
             if (covered.length > 0) {
                 lines.push(`event occurrence firstDwell [1] ::> ${covered[0][1]};`);
@@ -1124,6 +1143,22 @@ export class SemantifyrTraceGenerator {
         this.imported(this.item(send), this.itemName(send));
         return `send new ${this.itemName(send)}() via ${text(send.sender)}`;
     }
+}
+
+function hasRole(
+    { annotations }: { annotations: { annotation: string }[] },
+    role: string
+): boolean {
+    return annotations.some(({ annotation }) => {
+        return annotation === role;
+    });
+}
+
+// the first occurrence of each state the part performs
+function performances(part: PartInstance): Span[] {
+    return part.states.flatMap((state) => {
+        return state.spans.slice(0, 1);
+    });
 }
 
 function flatten(entries: SemantifyrReportCall[], location: string): Located[] {

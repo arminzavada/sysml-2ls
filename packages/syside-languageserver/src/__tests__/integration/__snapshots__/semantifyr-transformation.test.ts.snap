@@ -294,6 +294,7 @@ class EngineStateMachine : Part {
 
 @VerificationCase
 class OffReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -308,6 +309,7 @@ class OffReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class NominalReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -322,6 +324,7 @@ class NominalReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class NominalUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -338,6 +341,7 @@ class NominalUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class JFS_FailureReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -352,6 +356,7 @@ class JFS_FailureReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class EngineDownReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -366,6 +371,7 @@ class EngineDownReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class EngineDownUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -382,6 +388,7 @@ class EngineDownUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class MaintenanceUnreachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -398,6 +405,7 @@ class MaintenanceUnreachable : VerificationCaseDefinition {
 
 @VerificationCase
 class NominalAndIdleNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -419,6 +427,7 @@ class NominalAndIdleNeverSimultaneous : VerificationCaseDefinition {
 
 @VerificationCase
 class NominalAndIdleSimultaneousViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: EngineStateMachine[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -888,6 +897,7 @@ class AutonomousVehicle : Part {
 
 @VerificationCase
 class HumanModeReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -902,6 +912,7 @@ class HumanModeReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class AutonomousModeReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -916,6 +927,7 @@ class AutonomousModeReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class CruiseReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -930,6 +942,7 @@ class CruiseReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class IntersectionReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -944,6 +957,7 @@ class IntersectionReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class CollisionAvoidanceActiveReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -958,6 +972,7 @@ class CollisionAvoidanceActiveReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class CollisionAvoidanceActiveUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -974,6 +989,7 @@ class CollisionAvoidanceActiveUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class AvoidFrontendCollisionReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -988,6 +1004,7 @@ class AvoidFrontendCollisionReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class DoneReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1002,6 +1019,7 @@ class DoneReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class DoneUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1018,6 +1036,7 @@ class DoneUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class HumanModeAndDoneNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AutonomousVehicle[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1469,6 +1488,7 @@ class Mission : Part {
 
 @VerificationCase
 class StationBehaviorIdleReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1483,6 +1503,7 @@ class StationBehaviorIdleReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class StationBehaviorOperationReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1497,6 +1518,7 @@ class StationBehaviorOperationReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class StationBehaviorOperationWaitingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1511,6 +1533,7 @@ class StationBehaviorOperationWaitingReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationWaitingPingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1525,6 +1548,7 @@ class SpacecraftBehaviorCommunicationWaitingPingReachable : VerificationCaseDefi
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1539,6 +1563,7 @@ class SpacecraftBehaviorCommunicationTransmittingReachable : VerificationCaseDef
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingSendDataReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1553,6 +1578,7 @@ class SpacecraftBehaviorCommunicationTransmittingSendDataReachable : Verificatio
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingSendDataSendingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1567,6 +1593,7 @@ class SpacecraftBehaviorCommunicationTransmittingSendDataSendingReachable : Veri
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingConsumePowerReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1581,6 +1608,7 @@ class SpacecraftBehaviorCommunicationTransmittingConsumePowerReachable : Verific
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingConsumePowerConsumingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1595,6 +1623,7 @@ class SpacecraftBehaviorCommunicationTransmittingConsumePowerConsumingReachable 
 
 @VerificationCase
 class SpacecraftBehaviorBatteryNotRechargingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1609,6 +1638,7 @@ class SpacecraftBehaviorBatteryNotRechargingReachable : VerificationCaseDefiniti
 
 @VerificationCase
 class SpacecraftBehaviorBatteryRechargingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1623,6 +1653,7 @@ class SpacecraftBehaviorBatteryRechargingReachable : VerificationCaseDefinition 
 
 @VerificationCase
 class GroundStationReceivedDataCanReach0 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1642,6 +1673,7 @@ class GroundStationReceivedDataCanReach0 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach10 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1661,6 +1693,7 @@ class GroundStationReceivedDataCanReach10 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach20 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1680,6 +1713,7 @@ class GroundStationReceivedDataCanReach20 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCannotReach20Violated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1701,6 +1735,7 @@ class GroundStationReceivedDataCannotReach20Violated : VerificationCaseDefinitio
 
 @VerificationCase
 class GroundStationReceivedDataCanReach30 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1720,6 +1755,7 @@ class GroundStationReceivedDataCanReach30 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach40 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1739,6 +1775,7 @@ class GroundStationReceivedDataCanReach40 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach50 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1758,6 +1795,7 @@ class GroundStationReceivedDataCanReach50 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach60 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1777,6 +1815,7 @@ class GroundStationReceivedDataCanReach60 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach70 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1796,6 +1835,7 @@ class GroundStationReceivedDataCanReach70 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach80 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1815,6 +1855,7 @@ class GroundStationReceivedDataCanReach80 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach90 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1834,6 +1875,7 @@ class GroundStationReceivedDataCanReach90 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach100 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1853,6 +1895,7 @@ class GroundStationReceivedDataCanReach100 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach100 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1872,6 +1915,7 @@ class SpacecraftDataCanReach100 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach90 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1891,6 +1935,7 @@ class SpacecraftDataCanReach90 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach80 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1910,6 +1955,7 @@ class SpacecraftDataCanReach80 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach70 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1929,6 +1975,7 @@ class SpacecraftDataCanReach70 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach60 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1948,6 +1995,7 @@ class SpacecraftDataCanReach60 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCannotReach60Violated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1969,6 +2017,7 @@ class SpacecraftDataCannotReach60Violated : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach50 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -1988,6 +2037,7 @@ class SpacecraftDataCanReach50 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach40 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2007,6 +2057,7 @@ class SpacecraftDataCanReach40 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach30 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2026,6 +2077,7 @@ class SpacecraftDataCanReach30 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach20 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2045,6 +2097,7 @@ class SpacecraftDataCanReach20 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach10 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2064,6 +2117,7 @@ class SpacecraftDataCanReach10 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach0 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2083,6 +2137,7 @@ class SpacecraftDataCanReach0 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove0 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2102,6 +2157,7 @@ class SpacecraftBatteryAlwaysAbove0 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove10 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2121,6 +2177,7 @@ class SpacecraftBatteryAlwaysAbove10 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove20 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2140,6 +2197,7 @@ class SpacecraftBatteryAlwaysAbove20 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove30 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2159,6 +2217,7 @@ class SpacecraftBatteryAlwaysAbove30 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove40 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2507,6 +2566,7 @@ class CrossroadSystem : Part {
 
 @VerificationCase
 class ControllerOperatingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2521,6 +2581,7 @@ class ControllerOperatingReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerOperatingBothYellowReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2535,6 +2596,7 @@ class ControllerOperatingBothYellowReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerOperatingBothRedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2549,6 +2611,7 @@ class ControllerOperatingBothRedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerOperatingTrafficOnAReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2563,6 +2626,7 @@ class ControllerOperatingTrafficOnAReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerOperatingStoppingAReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2577,6 +2641,7 @@ class ControllerOperatingStoppingAReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerOperatingTrafficOnBReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2591,6 +2656,7 @@ class ControllerOperatingTrafficOnBReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerOperatingStoppingBReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2605,6 +2671,7 @@ class ControllerOperatingStoppingBReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerInterruptedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2619,6 +2686,7 @@ class ControllerInterruptedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class ControllerInterruptedUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2635,6 +2703,7 @@ class ControllerInterruptedUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightABehaviorNormalReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2649,6 +2718,7 @@ class TrafficLightABehaviorNormalReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightABehaviorNormalYellowReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2663,6 +2733,7 @@ class TrafficLightABehaviorNormalYellowReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightABehaviorNormalRedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2677,6 +2748,7 @@ class TrafficLightABehaviorNormalRedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightABehaviorNormalGreenReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2691,6 +2763,7 @@ class TrafficLightABehaviorNormalGreenReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightABehaviorNormalGreenUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2707,6 +2780,7 @@ class TrafficLightABehaviorNormalGreenUnreachableViolated : VerificationCaseDefi
 
 @VerificationCase
 class TrafficLightABehaviorInterruptedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2721,6 +2795,7 @@ class TrafficLightABehaviorInterruptedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightABehaviorInterruptedYellowReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2735,6 +2810,7 @@ class TrafficLightABehaviorInterruptedYellowReachable : VerificationCaseDefiniti
 
 @VerificationCase
 class TrafficLightABehaviorInterruptedBlackReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2749,6 +2825,7 @@ class TrafficLightABehaviorInterruptedBlackReachable : VerificationCaseDefinitio
 
 @VerificationCase
 class TrafficLightBBehaviorNormalReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2763,6 +2840,7 @@ class TrafficLightBBehaviorNormalReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightBBehaviorNormalYellowReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2777,6 +2855,7 @@ class TrafficLightBBehaviorNormalYellowReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightBBehaviorNormalRedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2791,6 +2870,7 @@ class TrafficLightBBehaviorNormalRedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightBBehaviorNormalGreenReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2805,6 +2885,7 @@ class TrafficLightBBehaviorNormalGreenReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightBBehaviorInterruptedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2819,6 +2900,7 @@ class TrafficLightBBehaviorInterruptedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightBBehaviorInterruptedYellowReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2833,6 +2915,7 @@ class TrafficLightBBehaviorInterruptedYellowReachable : VerificationCaseDefiniti
 
 @VerificationCase
 class TrafficLightBBehaviorInterruptedBlackReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2847,6 +2930,7 @@ class TrafficLightBBehaviorInterruptedBlackReachable : VerificationCaseDefinitio
 
 @VerificationCase
 class ReachableRedRed : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2866,6 +2950,7 @@ class ReachableRedRed : VerificationCaseDefinition {
 
 @VerificationCase
 class ReachableRedGreen : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2885,6 +2970,7 @@ class ReachableRedGreen : VerificationCaseDefinition {
 
 @VerificationCase
 class UnreachableRedGreenViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2906,6 +2992,7 @@ class UnreachableRedGreenViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class ReachableRedYellow : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2925,6 +3012,7 @@ class ReachableRedYellow : VerificationCaseDefinition {
 
 @VerificationCase
 class ReachableGreenRed : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2944,6 +3032,7 @@ class ReachableGreenRed : VerificationCaseDefinition {
 
 @VerificationCase
 class UnreachableGreenGreen : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2965,6 +3054,7 @@ class UnreachableGreenGreen : VerificationCaseDefinition {
 
 @VerificationCase
 class UnreachableGreenYellow : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -2986,6 +3076,7 @@ class UnreachableGreenYellow : VerificationCaseDefinition {
 
 @VerificationCase
 class ReachableYellowRed : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3005,6 +3096,7 @@ class ReachableYellowRed : VerificationCaseDefinition {
 
 @VerificationCase
 class UnreachableYellowGreen : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3026,6 +3118,7 @@ class UnreachableYellowGreen : VerificationCaseDefinition {
 
 @VerificationCase
 class ReachableYellowYellow : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3045,6 +3138,7 @@ class ReachableYellowYellow : VerificationCaseDefinition {
 
 @VerificationCase
 class TrafficLightAReturnsToNormalAfterInterruptionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: CrossroadSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3185,6 +3279,7 @@ class AccessController : Part {
 
 @VerificationCase
 class LockedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3199,6 +3294,7 @@ class LockedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class CheckingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3213,6 +3309,7 @@ class CheckingReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class CheckingUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3229,6 +3326,7 @@ class CheckingUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class UnlockedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3243,6 +3341,7 @@ class UnlockedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class OpenReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3257,6 +3356,7 @@ class OpenReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class OpenUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3273,6 +3373,7 @@ class OpenUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class LockedAndCheckingNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3294,6 +3395,7 @@ class LockedAndCheckingNeverSimultaneous : VerificationCaseDefinition {
 
 @VerificationCase
 class LockedAndCheckingSimultaneousViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3313,6 +3415,7 @@ class LockedAndCheckingSimultaneousViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class UnlockedAndOpenNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: AccessController[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3485,6 +3588,7 @@ class QueueModel : Part {
 
 @VerificationCase
 class QueuedItemIsAcceptedLaterTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: QueueModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3499,6 +3603,7 @@ class QueuedItemIsAcceptedLaterTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class QueuedItemsAreAcceptedInArrivalOrderTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: QueueModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3513,6 +3618,7 @@ class QueuedItemsAreAcceptedInArrivalOrderTestCase : VerificationCaseDefinition 
 
 @VerificationCase
 class QueuedItemsAreNeverAcceptedOutOfOrderTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: QueueModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3529,6 +3635,7 @@ class QueuedItemsAreNeverAcceptedOutOfOrderTestCase : VerificationCaseDefinition
 
 @VerificationCase
 class FullQueueDropsNewestItemTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: QueueModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3782,6 +3889,7 @@ class LevelCrossing : Part {
 
 @VerificationCase
 class BarrierDownWhileTrainInCrossingViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: LevelCrossing[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -3808,6 +3916,7 @@ class BarrierDownWhileTrainInCrossingViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class TwoTrainsCanBeInTheCrossing : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: LevelCrossing[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4450,6 +4559,7 @@ class OrionSystem : Part {
 
 @VerificationCase
 class MasterClosedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4464,6 +4574,7 @@ class MasterClosedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class MasterConnectingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4478,6 +4589,7 @@ class MasterConnectingReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class MasterConnectedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4492,6 +4604,7 @@ class MasterConnectedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class MasterConnectedUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4508,6 +4621,7 @@ class MasterConnectedUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class SlaveClosedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4522,6 +4636,7 @@ class SlaveClosedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class SlaveConnectedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4536,6 +4651,7 @@ class SlaveConnectedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class SlaveConnectedUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4552,6 +4668,7 @@ class SlaveConnectedUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class MasterConnectedAndClosedNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4573,6 +4690,7 @@ class MasterConnectedAndClosedNeverSimultaneous : VerificationCaseDefinition {
 
 @VerificationCase
 class BothMasterAndSlaveConnectedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4592,6 +4710,7 @@ class BothMasterAndSlaveConnectedReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class BothMasterAndSlaveConnectedUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4613,6 +4732,7 @@ class BothMasterAndSlaveConnectedUnreachableViolated : VerificationCaseDefinitio
 
 @VerificationCase
 class MasterIsConnectedReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: OrionSystem[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4769,6 +4889,7 @@ class PowerManager : Part {
 
 @VerificationCase
 class OnReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4783,6 +4904,7 @@ class OnReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class OnUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4799,6 +4921,7 @@ class OnUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class LowPowerReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4813,6 +4936,7 @@ class LowPowerReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class LowPowerUnreachableViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4829,6 +4953,7 @@ class LowPowerUnreachableViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class OffReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4843,6 +4968,7 @@ class OffReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class OnAndLowPowerNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4864,6 +4990,7 @@ class OnAndLowPowerNeverSimultaneous : VerificationCaseDefinition {
 
 @VerificationCase
 class OnAndOffNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4885,6 +5012,7 @@ class OnAndOffNeverSimultaneous : VerificationCaseDefinition {
 
 @VerificationCase
 class OnAndOffSimultaneousViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -4904,6 +5032,7 @@ class OnAndOffSimultaneousViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class LowPowerAndOffNeverSimultaneous : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: PowerManager[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6671,6 +6800,7 @@ class LastWinsModel : Part {
 
 @VerificationCase
 class EntryActionFiresOnActivationTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6690,6 +6820,7 @@ class EntryActionFiresOnActivationTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class EntryFlagAlwaysSetWhileStateIsActiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6716,6 +6847,7 @@ class EntryFlagAlwaysSetWhileStateIsActiveTestCase : VerificationCaseDefinition 
 
 @VerificationCase
 class ExitActionFiresOnDeactivationTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExitActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6735,6 +6867,7 @@ class ExitActionFiresOnDeactivationTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ExitFlagAlwaysSetWhenSuccessorIsActiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExitActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6761,6 +6894,7 @@ class ExitFlagAlwaysSetWhenSuccessorIsActiveTestCase : VerificationCaseDefinitio
 
 @VerificationCase
 class DoActionFiresOnTransitionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TransitionDoActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6780,6 +6914,7 @@ class DoActionFiresOnTransitionTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class DoActionAlwaysFiredWhenTargetIsActiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TransitionDoActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6806,6 +6941,7 @@ class DoActionAlwaysFiredWhenTargetIsActiveTestCase : VerificationCaseDefinition
 
 @VerificationCase
 class CompositeEntryActivatesInitialSubstateTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: HierarchicalEntryModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6820,6 +6956,7 @@ class CompositeEntryActivatesInitialSubstateTestCase : VerificationCaseDefinitio
 
 @VerificationCase
 class CompositeActiveAlwaysImpliesSubstateActiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: HierarchicalEntryModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6843,6 +6980,7 @@ class CompositeActiveAlwaysImpliesSubstateActiveTestCase : VerificationCaseDefin
 
 @VerificationCase
 class CompositeExitReachesDoneStateTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: HierarchicalExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6857,6 +6995,7 @@ class CompositeExitReachesDoneStateTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class CompositeExitFiresExitActionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: HierarchicalExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6876,6 +7015,7 @@ class CompositeExitFiresExitActionTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ExitActionAlwaysFiredWhenDoneIsActiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: HierarchicalExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6902,6 +7042,7 @@ class ExitActionAlwaysFiredWhenDoneIsActiveTestCase : VerificationCaseDefinition
 
 @VerificationCase
 class TransitionsHaveBottomUpPriorityTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TransitionPriorityModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6921,6 +7062,7 @@ class TransitionsHaveBottomUpPriorityTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class InnerDoneReachableWithBottomUpPriorityTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TransitionPriorityModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6935,6 +7077,7 @@ class InnerDoneReachableWithBottomUpPriorityTestCase : VerificationCaseDefinitio
 
 @VerificationCase
 class OuterTransitionFiresAfterInnerExhaustedTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TransitionPriorityModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6954,6 +7097,7 @@ class OuterTransitionFiresAfterInnerExhaustedTestCase : VerificationCaseDefiniti
 
 @VerificationCase
 class OuterTransitionBlockedWhileInnerEnabledTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TransitionPriorityModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -6980,6 +7124,7 @@ class OuterTransitionBlockedWhileInnerEnabledTestCase : VerificationCaseDefiniti
 
 @VerificationCase
 class OuterDoneAlwaysImpliesInnerFiredFirstTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TransitionPriorityModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7006,6 +7151,7 @@ class OuterDoneAlwaysImpliesInnerFiredFirstTestCase : VerificationCaseDefinition
 
 @VerificationCase
 class FirstParallelRegionAdvancesIndependentlyTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelRegionsModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7020,6 +7166,7 @@ class FirstParallelRegionAdvancesIndependentlyTestCase : VerificationCaseDefinit
 
 @VerificationCase
 class SecondParallelRegionAdvancesIndependentlyTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelRegionsModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7034,6 +7181,7 @@ class SecondParallelRegionAdvancesIndependentlyTestCase : VerificationCaseDefini
 
 @VerificationCase
 class BothParallelRegionsCanAdvanceSimultaneouslyTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelRegionsModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7053,6 +7201,7 @@ class BothParallelRegionsCanAdvanceSimultaneouslyTestCase : VerificationCaseDefi
 
 @VerificationCase
 class RegionSubstatesAreMutuallyExclusiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelRegionsModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7074,6 +7223,7 @@ class RegionSubstatesAreMutuallyExclusiveTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class TimeoutTransitionFiresAfterDelayTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TimeoutTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7088,6 +7238,7 @@ class TimeoutTransitionFiresAfterDelayTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class WaitingAndDoneAreMutuallyExclusiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: TimeoutTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7109,6 +7260,7 @@ class WaitingAndDoneAreMutuallyExclusiveTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class GuardConditionGatesTransitionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: GuardedTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7123,6 +7275,7 @@ class GuardConditionGatesTransitionTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class GuardAccumulatesCounterTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: GuardedTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7142,6 +7295,7 @@ class GuardAccumulatesCounterTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class DoneNotReachableBeforeGuardSatisfiedTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: GuardedTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7168,6 +7322,7 @@ class DoneNotReachableBeforeGuardSatisfiedTestCase : VerificationCaseDefinition 
 
 @VerificationCase
 class ItemFlowDeliversToReceiverTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ItemFlowModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7182,6 +7337,7 @@ class ItemFlowDeliversToReceiverTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ReceiverAttributeSetByItemFlowTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ItemFlowModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7201,6 +7357,7 @@ class ReceiverAttributeSetByItemFlowTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ReceivedFlagAlwaysSetWhenGotIsActiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ItemFlowModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7227,6 +7384,7 @@ class ReceivedFlagAlwaysSetWhenGotIsActiveTestCase : VerificationCaseDefinition 
 
 @VerificationCase
 class ThreeLevelDeepInitialStateReachableTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossHierarchyTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7241,6 +7399,7 @@ class ThreeLevelDeepInitialStateReachableTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class CrossHierarchyTransitionReachesTwoLevelDeepStateTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossHierarchyTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7255,6 +7414,7 @@ class CrossHierarchyTransitionReachesTwoLevelDeepStateTestCase : VerificationCas
 
 @VerificationCase
 class CrossHierarchyExitActionsFireAtAllLevelsTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossHierarchyTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7284,6 +7444,7 @@ class CrossHierarchyExitActionsFireAtAllLevelsTestCase : VerificationCaseDefinit
 
 @VerificationCase
 class CrossHierarchyEntryActionsFireAtAllLevelsTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossHierarchyTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7313,6 +7474,7 @@ class CrossHierarchyEntryActionsFireAtAllLevelsTestCase : VerificationCaseDefini
 
 @VerificationCase
 class OuterAndOtherAreMutuallyExclusiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossHierarchyTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7334,6 +7496,7 @@ class OuterAndOtherAreMutuallyExclusiveTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class InnerExitActionFiresBeforeMiddleExitActionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExitActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7353,6 +7516,7 @@ class InnerExitActionFiresBeforeMiddleExitActionTestCase : VerificationCaseDefin
 
 @VerificationCase
 class MiddleExitActionFiresBeforeOuterExitActionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExitActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7372,6 +7536,7 @@ class MiddleExitActionFiresBeforeOuterExitActionTestCase : VerificationCaseDefin
 
 @VerificationCase
 class MiddleNeverExitsBeforeInnerTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExitActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7393,6 +7558,7 @@ class MiddleNeverExitsBeforeInnerTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class OuterNeverExitsBeforeMiddleTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExitActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7414,6 +7580,7 @@ class OuterNeverExitsBeforeMiddleTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class OutermostEntryActionFiresBeforeMiddleEntryActionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7433,6 +7600,7 @@ class OutermostEntryActionFiresBeforeMiddleEntryActionTestCase : VerificationCas
 
 @VerificationCase
 class MiddleEntryActionFiresBeforeInnermostEntryActionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7452,6 +7620,7 @@ class MiddleEntryActionFiresBeforeInnermostEntryActionTestCase : VerificationCas
 
 @VerificationCase
 class MiddleNeverEntersBeforeTargetTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7473,6 +7642,7 @@ class MiddleNeverEntersBeforeTargetTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class InnerNeverEntersBeforeMiddleTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7494,6 +7664,7 @@ class InnerNeverEntersBeforeMiddleTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class BothParallelRegionsActiveBeforeExitTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelStateExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7513,6 +7684,7 @@ class BothParallelRegionsActiveBeforeExitTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ParallelStateCanBeExitedTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelStateExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7527,6 +7699,7 @@ class ParallelStateCanBeExitedTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class AllParallelRegionsDeactivatedOnExitTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelStateExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7548,6 +7721,7 @@ class AllParallelRegionsDeactivatedOnExitTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ParallelRegionsActiveInsideSequentialStateTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelNestedInSequentialModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7567,6 +7741,7 @@ class ParallelRegionsActiveInsideSequentialStateTestCase : VerificationCaseDefin
 
 @VerificationCase
 class SequentialStateWithNestedParallelExitableTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelNestedInSequentialModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7581,6 +7756,7 @@ class SequentialStateWithNestedParallelExitableTestCase : VerificationCaseDefini
 
 @VerificationCase
 class DoneAndNestedParallelSubstatesAreMutuallyExclusiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelNestedInSequentialModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7602,6 +7778,7 @@ class DoneAndNestedParallelSubstatesAreMutuallyExclusiveTestCase : VerificationC
 
 @VerificationCase
 class SpontaneousTransitionReachesTargetTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: SpontaneousTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7616,6 +7793,7 @@ class SpontaneousTransitionReachesTargetTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class SpontaneousTransitionDoActionFiresTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: SpontaneousTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7635,6 +7813,7 @@ class SpontaneousTransitionDoActionFiresTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class SpontaneousDoActionAlwaysFiredWhenTargetIsActiveTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: SpontaneousTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7661,6 +7840,7 @@ class SpontaneousDoActionAlwaysFiredWhenTargetIsActiveTestCase : VerificationCas
 
 @VerificationCase
 class GuardedSpontaneousTransitionReachesDoneTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: GuardedSpontaneousTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7675,6 +7855,7 @@ class GuardedSpontaneousTransitionReachesDoneTestCase : VerificationCaseDefiniti
 
 @VerificationCase
 class GuardedSpontaneousCounterReachesThresholdTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: GuardedSpontaneousTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7694,6 +7875,7 @@ class GuardedSpontaneousCounterReachesThresholdTestCase : VerificationCaseDefini
 
 @VerificationCase
 class GuardedSpontaneousDoneNotReachableBeforeThresholdTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: GuardedSpontaneousTransitionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7720,6 +7902,7 @@ class GuardedSpontaneousDoneNotReachableBeforeThresholdTestCase : VerificationCa
 
 @VerificationCase
 class RegionTransitionFiresParallelExitActionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelStateRegionExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7739,6 +7922,7 @@ class RegionTransitionFiresParallelExitActionTestCase : VerificationCaseDefiniti
 
 @VerificationCase
 class RegionTransitionLeavesEveryRegionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelStateRegionExitModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7760,6 +7944,7 @@ class RegionTransitionLeavesEveryRegionTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class RegionExitActionFiresWhenParallelStateExitsTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelRegionExitActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7779,6 +7964,7 @@ class RegionExitActionFiresWhenParallelStateExitsTestCase : VerificationCaseDefi
 
 @VerificationCase
 class InactiveParallelStateExitActionNeverFiresTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelRegionExitActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7798,6 +7984,7 @@ class InactiveParallelStateExitActionNeverFiresTestCase : VerificationCaseDefini
 
 @VerificationCase
 class ExhibitedStateEntryActionFiresTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExhibitedStateEntryActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7817,6 +8004,7 @@ class ExhibitedStateEntryActionFiresTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ExhibitedStateEntryActionPrecedesSubstateTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExhibitedStateEntryActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7838,6 +8026,7 @@ class ExhibitedStateEntryActionPrecedesSubstateTestCase : VerificationCaseDefini
 
 @VerificationCase
 class ParallelExitReachesDoneTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelExitOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7852,6 +8041,7 @@ class ParallelExitReachesDoneTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ParallelExitRunsExitsBeforeEffectTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ParallelExitOrderModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7878,6 +8068,7 @@ class ParallelExitRunsExitsBeforeEffectTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class RegionEntryActionFiresTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: RegionEntryActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7897,6 +8088,7 @@ class RegionEntryActionFiresTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ItemFiresOneRegionPerStepTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: SharedItemModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7918,6 +8110,7 @@ class ItemFiresOneRegionPerStepTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class FirstRegionConsumesItemTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: SharedItemModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7932,6 +8125,7 @@ class FirstRegionConsumesItemTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class SecondRegionConsumesItemTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: SharedItemModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7946,6 +8140,7 @@ class SecondRegionConsumesItemTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class InitSendArrivesTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: InitSendModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7960,6 +8155,7 @@ class InitSendArrivesTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class UnacceptedItemIsDroppedTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: LateReceiverFlowModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -7976,6 +8172,7 @@ class UnacceptedItemIsDroppedTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ObjectiveConstraintReachableTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains constraint1: Eventually subsets requiredConstraints {
@@ -7993,6 +8190,7 @@ class ObjectiveConstraintReachableTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ObjectiveConstraintCheckedViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: EntryActionModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains constraint1: MustAlways subsets requiredConstraints {
@@ -8010,6 +8208,7 @@ class ObjectiveConstraintCheckedViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class ExhibitedStateActiveUntilDoneTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExhibitedDoneModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8029,6 +8228,7 @@ class ExhibitedStateActiveUntilDoneTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ExhibitedStateInactiveAfterDoneTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExhibitedDoneModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8052,6 +8252,7 @@ class ExhibitedStateInactiveAfterDoneTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ExhibitedStateReachesDoneTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExhibitedDoneModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8071,6 +8272,7 @@ class ExhibitedStateReachesDoneTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ExhibitedStateExitActionRunsAtDoneTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExhibitedDoneModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8090,6 +8292,7 @@ class ExhibitedStateExitActionRunsAtDoneTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class ExhibitedStateStaysActiveViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: ExhibitedDoneModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8104,6 +8307,7 @@ class ExhibitedStateStaysActiveViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class CrossRegionEntryReachesTargetTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossRegionEntryModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8118,6 +8322,7 @@ class CrossRegionEntryReachesTargetTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class CrossRegionEntryEntersSiblingRegionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossRegionEntryModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8139,6 +8344,7 @@ class CrossRegionEntryEntersSiblingRegionTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class CrossRegionEntryRunsEntriesInOrderTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossRegionEntryModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8165,6 +8371,7 @@ class CrossRegionEntryRunsEntriesInOrderTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class CrossRegionEntryInitialDescentViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: CrossRegionEntryModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8191,6 +8398,7 @@ class CrossRegionEntryInitialDescentViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class DerivedAttributeFollowsItsExpressionTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: DerivedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8215,6 +8423,7 @@ class DerivedAttributeFollowsItsExpressionTestCase : VerificationCaseDefinition 
 
 @VerificationCase
 class DerivedAttributeChangesTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: DerivedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8234,6 +8443,7 @@ class DerivedAttributeChangesTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class DerivedAttributeConstantViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: DerivedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8253,6 +8463,7 @@ class DerivedAttributeConstantViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class UnvaluedAttributeMayStartAboveZeroTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: UnvaluedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8272,6 +8483,7 @@ class UnvaluedAttributeMayStartAboveZeroTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class UnvaluedAttributeMayStartBelowZeroTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: UnvaluedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8291,6 +8503,7 @@ class UnvaluedAttributeMayStartBelowZeroTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class UnvaluedBooleanMayStartTrueTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: UnvaluedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8310,6 +8523,7 @@ class UnvaluedBooleanMayStartTrueTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class UnvaluedBooleanMayStartFalseTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: UnvaluedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8329,6 +8543,7 @@ class UnvaluedBooleanMayStartFalseTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class InitialValueHoldsViolated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: UnvaluedAttributeModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8348,6 +8563,7 @@ class InitialValueHoldsViolated : VerificationCaseDefinition {
 
 @VerificationCase
 class LastItemOnOneSlotIsAcceptedTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: LastWinsModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8362,6 +8578,7 @@ class LastItemOnOneSlotIsAcceptedTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class EarlierItemOnOneSlotIsNeverAcceptedTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "2 [s]"
     contains system: LastWinsModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8808,6 +9025,7 @@ class Mission : Part {
 
 @VerificationCase
 class StationBehaviorIdleReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8822,6 +9040,7 @@ class StationBehaviorIdleReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class StationBehaviorOperationReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8836,6 +9055,7 @@ class StationBehaviorOperationReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class StationBehaviorOperationWaitingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8850,6 +9070,7 @@ class StationBehaviorOperationWaitingReachable : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationWaitingPingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8864,6 +9085,7 @@ class SpacecraftBehaviorCommunicationWaitingPingReachable : VerificationCaseDefi
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8878,6 +9100,7 @@ class SpacecraftBehaviorCommunicationTransmittingReachable : VerificationCaseDef
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingSendDataReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8892,6 +9115,7 @@ class SpacecraftBehaviorCommunicationTransmittingSendDataReachable : Verificatio
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingSendDataSendingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8906,6 +9130,7 @@ class SpacecraftBehaviorCommunicationTransmittingSendDataSendingReachable : Veri
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingConsumePowerReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8920,6 +9145,7 @@ class SpacecraftBehaviorCommunicationTransmittingConsumePowerReachable : Verific
 
 @VerificationCase
 class SpacecraftBehaviorCommunicationTransmittingConsumePowerConsumingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8934,6 +9160,7 @@ class SpacecraftBehaviorCommunicationTransmittingConsumePowerConsumingReachable 
 
 @VerificationCase
 class SpacecraftBehaviorBatteryNotRechargingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8948,6 +9175,7 @@ class SpacecraftBehaviorBatteryNotRechargingReachable : VerificationCaseDefiniti
 
 @VerificationCase
 class SpacecraftBehaviorBatteryRechargingReachable : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8962,6 +9190,7 @@ class SpacecraftBehaviorBatteryRechargingReachable : VerificationCaseDefinition 
 
 @VerificationCase
 class GroundStationReceivedDataCanReach0 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -8981,6 +9210,7 @@ class GroundStationReceivedDataCanReach0 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach10 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9000,6 +9230,7 @@ class GroundStationReceivedDataCanReach10 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach20 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9019,6 +9250,7 @@ class GroundStationReceivedDataCanReach20 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCannotReach20Violated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9040,6 +9272,7 @@ class GroundStationReceivedDataCannotReach20Violated : VerificationCaseDefinitio
 
 @VerificationCase
 class GroundStationReceivedDataCanReach30 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9059,6 +9292,7 @@ class GroundStationReceivedDataCanReach30 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach40 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9078,6 +9312,7 @@ class GroundStationReceivedDataCanReach40 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach50 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9097,6 +9332,7 @@ class GroundStationReceivedDataCanReach50 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach60 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9116,6 +9352,7 @@ class GroundStationReceivedDataCanReach60 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach70 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9135,6 +9372,7 @@ class GroundStationReceivedDataCanReach70 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach80 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9154,6 +9392,7 @@ class GroundStationReceivedDataCanReach80 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach90 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9173,6 +9412,7 @@ class GroundStationReceivedDataCanReach90 : VerificationCaseDefinition {
 
 @VerificationCase
 class GroundStationReceivedDataCanReach100 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9192,6 +9432,7 @@ class GroundStationReceivedDataCanReach100 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach100 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9211,6 +9452,7 @@ class SpacecraftDataCanReach100 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach90 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9230,6 +9472,7 @@ class SpacecraftDataCanReach90 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach80 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9249,6 +9492,7 @@ class SpacecraftDataCanReach80 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach70 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9268,6 +9512,7 @@ class SpacecraftDataCanReach70 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach60 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9287,6 +9532,7 @@ class SpacecraftDataCanReach60 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCannotReach60Violated : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9308,6 +9554,7 @@ class SpacecraftDataCannotReach60Violated : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach50 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9327,6 +9574,7 @@ class SpacecraftDataCanReach50 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach40 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9346,6 +9594,7 @@ class SpacecraftDataCanReach40 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach30 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9365,6 +9614,7 @@ class SpacecraftDataCanReach30 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach20 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9384,6 +9634,7 @@ class SpacecraftDataCanReach20 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach10 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9403,6 +9654,7 @@ class SpacecraftDataCanReach10 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftDataCanReach0 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9422,6 +9674,7 @@ class SpacecraftDataCanReach0 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove0 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9441,6 +9694,7 @@ class SpacecraftBatteryAlwaysAbove0 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove10 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9460,6 +9714,7 @@ class SpacecraftBatteryAlwaysAbove10 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove20 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9479,6 +9734,7 @@ class SpacecraftBatteryAlwaysAbove20 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove30 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9498,6 +9754,7 @@ class SpacecraftBatteryAlwaysAbove30 : VerificationCaseDefinition {
 
 @VerificationCase
 class SpacecraftBatteryAlwaysAbove40 : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains mission: Mission[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9611,6 +9868,7 @@ class TransitionPriorityTopDownModel : Part {
 
 @VerificationCase
 class OuterTransitionCanFireTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: TransitionPriorityTopDownModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9625,6 +9883,7 @@ class OuterTransitionCanFireTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class OuterDoneReachableTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: TransitionPriorityTopDownModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9639,6 +9898,7 @@ class OuterDoneReachableTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class InnerTransitionNeverFiresTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: TransitionPriorityTopDownModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
@@ -9658,6 +9918,7 @@ class InnerTransitionNeverFiresTestCase : VerificationCaseDefinition {
 
 @VerificationCase
 class InnerDoneNotReachableTestCase : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
     contains system: TransitionPriorityTopDownModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
