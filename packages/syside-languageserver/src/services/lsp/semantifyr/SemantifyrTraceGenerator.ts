@@ -46,7 +46,6 @@ const roles = {
     attributeValue: "semantifyr::sysml::traces::AttributeValue",
     itemSend: "semantifyr::sysml::traces::ItemSend",
     stateEntry: "semantifyr::sysml::traces::StateEntry",
-    stateExit: "semantifyr::sysml::traces::StateExit",
     stepDuration: "semantifyr::sysml::traces::StepDuration",
     stepEnd: "semantifyr::sysml::traces::StepEnd",
     timeUnit: "semantifyr::sysml::traces::TimeUnit",
@@ -542,17 +541,18 @@ export class SemantifyrTraceGenerator {
     }
 
     generate(): string {
-        const steps = this.calls.map((_, step) => {
-            return {
-                entered: this.statesCalled(roles.stateEntry, step),
-                exited: this.statesCalled(roles.stateExit, step),
-            };
+        const entered = this.calls.map((_, step) => {
+            return new Set(
+                this.callsOf(roles.stateEntry, step).map(({ entry, location }) => {
+                    return this.stateAt(entry.self, `${location}.self`);
+                })
+            );
         });
         for (const state of this.states.values()) {
             let current: Span | undefined;
-            steps.forEach(({ entered, exited }, step) => {
+            entered.forEach((states, step) => {
                 const active = this.valueOf(roles.activeState, state.path, step) === true;
-                if (current && (!active || (entered.has(state) && exited.has(state)))) {
+                if (current && (!active || states.has(state))) {
                     current.end = step;
                     current = undefined;
                 }
@@ -587,14 +587,6 @@ export class SemantifyrTraceGenerator {
             return firingsOfStep;
         });
         return this.render(firings);
-    }
-
-    private statesCalled(role: string, step: number): Set<StateInstance> {
-        return new Set(
-            this.callsOf(role, step).map(({ entry, location }) => {
-                return this.stateAt(entry.self, `${location}.self`);
-            })
-        );
     }
 
     private spanAt(

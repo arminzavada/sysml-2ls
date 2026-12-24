@@ -19,62 +19,62 @@
     "result": {
         "metadata": {
             "backendId": "nuxmv:ic3-invar",
-            "startedAt": "2026-12-24T14:56:32.617925220Z"
+            "startedAt": "2026-12-24T15:24:49.292961644Z"
         },
         "verdict": "Passed",
         "soundness": "Exact",
         "isTrusted": true,
         "metrics": {
-            "totalDuration": "PT0.147178126S",
+            "totalDuration": "PT0.129445199S",
             "backend": {
-                "preparationDuration": "PT0.011243918S",
-                "verificationDuration": "PT0.087155524S",
-                "backAnnotationDuration": "PT0.004509623S"
+                "preparationDuration": "PT0.010015237S",
+                "verificationDuration": "PT0.076049499S",
+                "backAnnotationDuration": "PT0.005152100S"
             },
             "verifier": {
-                "compilationDuration": "PT0.920833869S",
+                "compilationDuration": "PT0.939411488S",
                 "compilation": {
-                    "createDuration": "PT0.065960864S",
-                    "instantiationDuration": "PT0.039224455S",
-                    "patternsDuration": "PT0.458532560S",
-                    "inliningDuration": "PT0.254006743S",
-                    "flatteningDuration": "PT0.103109247S",
+                    "createDuration": "PT0.063690022S",
+                    "instantiationDuration": "PT0.035991082S",
+                    "patternsDuration": "PT0.452356139S",
+                    "inliningDuration": "PT0.301074356S",
+                    "flatteningDuration": "PT0.086299889S",
                     "inliningOptimization": {
-                        "duration": "PT0.017290604S",
+                        "duration": "PT0.019247427S",
                         "passes": [
                             {
                                 "name": "OperationCallInlining",
-                                "duration": "PT0.009194631S",
-                                "runs": 284,
-                                "firings": 49
+                                "duration": "PT0.011535041S",
+                                "runs": 281,
+                                "firings": 46
                             },
                             {
                                 "name": "ExpressionSimplificationPass",
-                                "duration": "PT0.004607694S",
+                                "duration": "PT0.004291829S",
                                 "runs": 5,
                                 "firings": 4
                             },
                             {
                                 "name": "OperationFlatteningPass",
-                                "duration": "PT0.001470258S",
+                                "duration": "PT0.001376208S",
                                 "runs": 5,
                                 "firings": 1
                             },
                             {
                                 "name": "RedundantOperationRemovalPass",
-                                "duration": "PT0.000914805S",
+                                "duration": "PT0.000923793S",
                                 "runs": 5,
                                 "firings": 1
                             },
                             {
                                 "name": "AssumeFalsePropagationPass",
-                                "duration": "PT0.000834693S",
+                                "duration": "PT0.000854822S",
                                 "runs": 5,
                                 "firings": 1
                             },
                             {
                                 "name": "PropertyExpressionNormalization",
-                                "duration": "PT0.000010481S",
+                                "duration": "PT0.000007590S",
                                 "runs": 1,
                                 "firings": 0
                             }
@@ -82,59 +82,59 @@
                         "analyses": []
                     },
                     "flatteningOptimization": {
-                        "duration": "PT0.054230442S",
+                        "duration": "PT0.045897477S",
                         "passes": [
                             {
                                 "name": "ExpressionSimplificationPass",
-                                "duration": "PT0.001600879S",
+                                "duration": "PT0.001781675S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "OperationFlatteningPass",
-                                "duration": "PT0.000309161S",
+                                "duration": "PT0.000348695S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "RedundantOperationRemovalPass",
-                                "duration": "PT0.000290271S",
+                                "duration": "PT0.000328124S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "AssumeFalsePropagationPass",
-                                "duration": "PT0.000346692S",
+                                "duration": "PT0.000344005S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "ConstantVariableSubstitutionPass",
-                                "duration": "PT0.009443569S",
+                                "duration": "PT0.011120152S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "CopyPropagationPass",
-                                "duration": "PT0.019475951S",
+                                "duration": "PT0.015858216S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "DeadStoreEliminationPass",
-                                "duration": "PT0.009594160S",
+                                "duration": "PT0.005826749S",
                                 "runs": 3,
                                 "firings": 1
                             },
                             {
                                 "name": "DeadCodeRemovalPass",
-                                "duration": "PT0.008476764S",
+                                "duration": "PT0.006036173S",
                                 "runs": 3,
                                 "firings": 0
                             },
                             {
                                 "name": "VariableLivenessPass",
-                                "duration": "PT0.004513563S",
+                                "duration": "PT0.004028434S",
                                 "runs": 3,
                                 "firings": 1
                             }
@@ -142,22 +142,22 @@
                         "analyses": [
                             {
                                 "name": "ConstantValueAnalysis",
-                                "duration": "PT0.004446803S",
+                                "duration": "PT0.004270209S",
                                 "computations": 2
                             },
                             {
                                 "name": "ReachingDefinitionsAnalysis",
-                                "duration": "PT0.027095891S",
+                                "duration": "PT0.020106605S",
                                 "computations": 3
                             },
                             {
                                 "name": "ConeOfInfluenceAnalysis",
-                                "duration": "PT0.007497370S",
+                                "duration": "PT0.005251253S",
                                 "computations": 2
                             },
                             {
                                 "name": "LivenessAnalysis",
-                                "duration": "PT0.002367142S",
+                                "duration": "PT0.002000747S",
                                 "computations": 2
                             }
                         ]
@@ -169,17 +169,17 @@
                     },
                     "inlinedSize": {
                         "variables": 15,
-                        "operations": 104,
-                        "expressions": 539
+                        "operations": 98,
+                        "expressions": 524
                     },
                     "flattenedSize": {
-                        "variables": 27,
-                        "operations": 101,
-                        "expressions": 238
+                        "variables": 24,
+                        "operations": 95,
+                        "expressions": 223
                     }
                 },
-                "backAnnotationDuration": "PT0.011859622S",
-                "portfolioDuration": "PT0.144034980S"
+                "backAnnotationDuration": "PT0.011398725S",
+                "portfolioDuration": "PT0.126616501S"
             }
         },
         "message": null
@@ -212,16 +212,6 @@
                 "annotations": [
                     {
                         "annotation": "semantifyr::sysml::traces::TransitionFiring",
-                        "arguments": {}
-                    }
-                ]
-            },
-            {
-                "transition": "semantifyr::sysml::states::State::leave",
-                "parameters": [],
-                "annotations": [
-                    {
-                        "annotation": "semantifyr::sysml::traces::StateExit",
                         "arguments": {}
                     }
                 ]
@@ -477,12 +467,6 @@
                         "arguments": {},
                         "calls": [
                             {
-                                "self": "root.system.behaviour.servingTraffic",
-                                "transition": "semantifyr::sysml::states::State::leave",
-                                "arguments": {},
-                                "calls": []
-                            },
-                            {
                                 "self": "root.system.behaviour.clearingApproach",
                                 "transition": "semantifyr::sysml::states::State::activate",
                                 "arguments": {},
@@ -502,12 +486,6 @@
                         "transition": "semantifyr::sysml::states::Transition::fire",
                         "arguments": {},
                         "calls": [
-                            {
-                                "self": "root.system.behaviour.clearingApproach",
-                                "transition": "semantifyr::sysml::states::State::leave",
-                                "arguments": {},
-                                "calls": []
-                            },
                             {
                                 "self": "root.system.behaviour.afterClearance.action.send1",
                                 "transition": "semantifyr::sysml::actions::SendItemAction::send",

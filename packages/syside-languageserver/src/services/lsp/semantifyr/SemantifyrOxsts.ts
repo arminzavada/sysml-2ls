@@ -161,7 +161,6 @@ export const stateMembers = [
     "incomingTransitions",
     "isActive",
     "isInnerStateActive",
-    "leave",
     "outgoingTransitions",
     "enclosingState",
     "performOutgoing",

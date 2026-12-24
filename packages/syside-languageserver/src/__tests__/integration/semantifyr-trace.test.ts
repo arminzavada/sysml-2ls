@@ -356,6 +356,29 @@ describe("Semantifyr trace generation", () => {
         expect(trace).toEqual(generate());
     });
 
+    it("shows a new occurrence of an active state that is entered again", () => {
+        const reentered = withTrace((trace) => {
+            const entry = trace.transitions.find(({ annotations }) => {
+                return annotations.some(({ annotation }) => {
+                    return annotation === "semantifyr::sysml::traces::StateEntry";
+                });
+            })!.transition;
+            trace.steps[0].calls.push({
+                self: "root.system.trafficLightB.Behaviour.Normal.Yellow",
+                transition: entry,
+                arguments: {},
+                calls: [],
+            });
+        });
+
+        expect(generate().match(/state yellow\d/g)).toEqual(["state yellow1", "state yellow1"]);
+        expect(generate(reentered).match(/state yellow\d/g)).toEqual([
+            "state yellow1",
+            "state yellow1",
+            "state yellow2",
+        ]);
+    });
+
     it("joins the steps of the report until the library ends a step of the model", () => {
         const joined = withRole("StepEnd", (trace, property) => {
             trace.steps[0].elapsed = 1;
