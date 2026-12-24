@@ -1476,11 +1476,11 @@ class Mission : Part {
     contains groundStation: GroundStation subsets parts
     contains spacecraft: Spacecraft subsets parts
     refers commandPort: CommandPort subsets ports = groundStation.commandPort
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = groundStation.spacecraftCommandPort
         redefine refers target: Port = spacecraft.commandPort
     }
-    contains flow2: Flow subsets flows {
+    contains interface2: Interface subsets interfaces {
         redefine refers source: Port = spacecraft.dataPort
         redefine refers target: Port = groundStation.dataPort
     }
@@ -2554,11 +2554,11 @@ class CrossroadSystem : Part {
     contains trafficLightA: TrafficLightController subsets parts
     contains trafficLightB: TrafficLightController subsets parts
     refers control: ConjugatedCentralControl subsets ports = controller.control
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = controller.controlA
         redefine refers target: Port = trafficLightA.control
     }
-    contains flow2: Flow subsets flows {
+    contains interface2: Interface subsets interfaces {
         redefine refers source: Port = controller.controlB
         redefine refers target: Port = trafficLightB.control
     }
@@ -3580,7 +3580,7 @@ class Consumer : Part {
 class QueueModel : Part {
     contains producer: Producer subsets parts
     contains consumer: Consumer subsets parts
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = producer.output
         redefine refers target: Port = consumer.input
     }
@@ -3872,16 +3872,16 @@ class LevelCrossing : Part {
     contains controller: Controller subsets parts
     contains barrier: Barrier subsets parts
     refers trackASensors: ConjugatedSensors subsets ports = trackA.sensors
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = trackA.controller
         redefine refers target: Port = controller.trackA
     }
     refers trackBSensors: ConjugatedSensors subsets ports = trackB.sensors
-    contains flow2: Flow subsets flows {
+    contains interface2: Interface subsets interfaces {
         redefine refers source: Port = trackB.controller
         redefine refers target: Port = controller.trackB
     }
-    contains flow3: Flow subsets flows {
+    contains interface3: Interface subsets interfaces {
         redefine refers source: Port = controller.barrier
         redefine refers target: Port = barrier.controller
     }
@@ -4547,11 +4547,11 @@ class OrionSystem : Part {
     contains master: Orion_Master_SM subsets parts
     contains slave: Orion_Slave_SM subsets parts
     refers Connection_Port: ConjugatedConnection_Interface_For_Orion subsets ports = master.Connection_Port
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = master.Send_StateMachine_Port
         redefine refers target: Port = slave.StateMachine_Port
     }
-    contains flow2: Flow subsets flows {
+    contains interface2: Interface subsets interfaces {
         redefine refers source: Port = slave.Send_StateMachine_Port
         redefine refers target: Port = master.StateMachine_Port
     }
@@ -5483,10 +5483,10 @@ class ReceiverPartModel : Part {
     }
 }
 
-class ItemFlowModel : Part {
+class InterfaceModel : Part {
     contains sender: SenderPartModel subsets parts
     contains receiver: ReceiverPartModel subsets parts
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = sender.output
         redefine refers target: Port = receiver.input
     }
@@ -6440,7 +6440,7 @@ class InitSenderModel : Part {
 class InitSendModel : Part {
     contains sender: InitSenderModel subsets parts
     contains receiver: ReceiverPartModel subsets parts
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = sender.output
         redefine refers target: Port = receiver.input
     }
@@ -6476,10 +6476,10 @@ class LateReceiverModel : Part {
     }
 }
 
-class LateReceiverFlowModel : Part {
+class LateReceiverSystemModel : Part {
     contains sender: SenderPartModel subsets parts
     contains receiver: LateReceiverModel subsets parts
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = sender.output
         redefine refers target: Port = receiver.input
     }
@@ -6792,7 +6792,7 @@ class SlotReceiverModel : Part {
 class LastWinsModel : Part {
     contains sender: DoubleSenderModel subsets parts
     contains receiver: SlotReceiverModel subsets parts
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = sender.output
         redefine refers target: Port = receiver.input
     }
@@ -7321,9 +7321,9 @@ class DoneNotReachableBeforeGuardSatisfiedTestCase : VerificationCaseDefinition 
 }
 
 @VerificationCase
-class ItemFlowDeliversToReceiverTestCase : VerificationCaseDefinition {
+class InterfaceDeliversToReceiverTestCase : VerificationCaseDefinition {
     redefine refers timeUnit: string = "2 [s]"
-    contains system: ItemFlowModel[1] redefines subject
+    contains system: InterfaceModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
             contains constraint1: Eventually subsets requiredConstraints {
@@ -7336,9 +7336,9 @@ class ItemFlowDeliversToReceiverTestCase : VerificationCaseDefinition {
 }
 
 @VerificationCase
-class ReceiverAttributeSetByItemFlowTestCase : VerificationCaseDefinition {
+class ReceiverAttributeSetByDeliveredItemTestCase : VerificationCaseDefinition {
     redefine refers timeUnit: string = "2 [s]"
-    contains system: ItemFlowModel[1] redefines subject
+    contains system: InterfaceModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
             contains constraint1: Eventually subsets requiredConstraints {
@@ -7358,7 +7358,7 @@ class ReceiverAttributeSetByItemFlowTestCase : VerificationCaseDefinition {
 @VerificationCase
 class ReceivedFlagAlwaysSetWhenGotIsActiveTestCase : VerificationCaseDefinition {
     redefine refers timeUnit: string = "2 [s]"
-    contains system: ItemFlowModel[1] redefines subject
+    contains system: InterfaceModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
             contains constraint1: MustAlways subsets requiredConstraints {
@@ -8156,7 +8156,7 @@ class InitSendArrivesTestCase : VerificationCaseDefinition {
 @VerificationCase
 class UnacceptedItemIsDroppedTestCase : VerificationCaseDefinition {
     redefine refers timeUnit: string = "2 [s]"
-    contains system: LateReceiverFlowModel[1] redefines subject
+    contains system: LateReceiverSystemModel[1] redefines subject
     redefine contains objective: Requirement[1] {
         contains requirement1: Constraint subsets verifiedRequirements {
             contains constraint1: MustAlways subsets requiredConstraints {
@@ -9013,11 +9013,11 @@ class Mission : Part {
     contains groundStation: GroundStation subsets parts
     contains spacecraft: Spacecraft subsets parts
     refers commandPort: CommandPort subsets ports = groundStation.commandPort
-    contains flow1: Flow subsets flows {
+    contains interface1: Interface subsets interfaces {
         redefine refers source: Port = groundStation.spacecraftCommandPort
         redefine refers target: Port = spacecraft.commandPort
     }
-    contains flow2: Flow subsets flows {
+    contains interface2: Interface subsets interfaces {
         redefine refers source: Port = spacecraft.dataPort
         redefine refers target: Port = groundStation.dataPort
     }

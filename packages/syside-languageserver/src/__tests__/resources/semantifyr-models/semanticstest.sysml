@@ -413,14 +413,14 @@ part def ReceiverPartModel {
     }
 }
 
-part def ItemFlowModel {
+part def InterfaceModel {
     part sender : SenderPartModel;
     part receiver : ReceiverPartModel;
-    flow from sender.output to receiver.input;
+    interface sender.output to receiver.input;
 }
 
-verification def ItemFlowDeliversToReceiverTestCase {
-    subject system : ItemFlowModel;
+verification def InterfaceDeliversToReceiverTestCase {
+    subject system : InterfaceModel;
     objective {
         verify requirement {
             require constraint { eventually(isStateActive(system.receiver.Behaviour.Got)) }
@@ -428,8 +428,8 @@ verification def ItemFlowDeliversToReceiverTestCase {
     }
 }
 
-verification def ReceiverAttributeSetByItemFlowTestCase {
-    subject system : ItemFlowModel;
+verification def ReceiverAttributeSetByDeliveredItemTestCase {
+    subject system : InterfaceModel;
     objective {
         verify requirement {
             require constraint { eventually(system.receiver.received == true) }
@@ -438,7 +438,7 @@ verification def ReceiverAttributeSetByItemFlowTestCase {
 }
 
 verification def ReceivedFlagAlwaysSetWhenGotIsActiveTestCase {
-    subject system : ItemFlowModel;
+    subject system : InterfaceModel;
     objective {
         verify requirement {
             require constraint { mustAlways(not (isStateActive(system.receiver.Behaviour.Got) and system.receiver.received == false)) }
@@ -1116,7 +1116,7 @@ part def InitSenderModel {
 part def InitSendModel {
     part sender : InitSenderModel;
     part receiver : ReceiverPartModel;
-    flow from sender.output to receiver.input;
+    interface sender.output to receiver.input;
 }
 
 verification def InitSendArrivesTestCase {
@@ -1143,14 +1143,14 @@ part def LateReceiverModel {
     }
 }
 
-part def LateReceiverFlowModel {
+part def LateReceiverSystemModel {
     part sender : SenderPartModel;
     part receiver : LateReceiverModel;
-    flow from sender.output to receiver.input;
+    interface sender.output to receiver.input;
 }
 
 verification def UnacceptedItemIsDroppedTestCase {
-    subject system : LateReceiverFlowModel;
+    subject system : LateReceiverSystemModel;
     objective {
         verify requirement {
             require constraint { mustAlways(not isStateActive(system.receiver.Behaviour.Got)) }
@@ -1415,7 +1415,7 @@ part def SlotReceiverModel {
 part def LastWinsModel {
     part sender : DoubleSenderModel;
     part receiver : SlotReceiverModel;
-    flow from sender.output to receiver.input;
+    interface sender.output to receiver.input;
 }
 
 verification def LastItemOnOneSlotIsAcceptedTestCase {

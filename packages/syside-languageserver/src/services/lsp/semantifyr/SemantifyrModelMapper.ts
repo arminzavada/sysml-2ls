@@ -8,10 +8,12 @@ import {
     isBindingConnectorAsUsage,
     isCalculationDefinition,
     isCalculationUsage,
+    isConnectionDefinition,
     isConnectionUsage,
     isConstructorExpression,
     isControlNode,
     isDefinition,
+    isEndFeatureMembership,
     isEnumerationDefinition,
     isExhibitStateUsage,
     isFeatureChainExpression,
@@ -19,6 +21,7 @@ import {
     isFeatureReferenceExpression,
     isFeatureTyping,
     isImport,
+    isInterfaceDefinition,
     isInterfaceUsage,
     isInvocationExpression,
     isItemDefinition,
@@ -51,7 +54,6 @@ import {
     isSubjectMembership,
     isSubsetting,
     isSuccessionAsUsage,
-    isSuccessionItemFlow,
     isTerminateActionUsage,
     isTransitionUsage,
     isTriggerInvocationExpression,
@@ -61,14 +63,16 @@ import {
     type ActionUsage,
     type AttributeUsage,
     type BindingConnectorAsUsage,
+    type ConnectorAsUsage,
     type ConstraintUsage,
     type Element,
     type ElementReference,
     type Expression,
     type InvocationExpression,
     type Feature,
+    type InterfaceDefinition,
+    type InterfaceUsage,
     type ItemDefinition,
-    type ItemFlow,
     type Membership,
     type Namespace,
     type PartDefinition,
@@ -215,6 +219,11 @@ function hasFeatureSpecialization(type: Type): boolean {
     return type.heritage.some((relationship) => {
         return isSubsetting(relationship);
     });
+}
+
+// a connection usage is a part usage too
+function isPart(element: Element | undefined): boolean {
+    return isPartUsage(element) && !isConnectionUsage(element);
 }
 
 function generalOf(definition: Element): Element | undefined {
@@ -448,6 +457,9 @@ export class SemantifyrModelMapper {
     }
 
     private declareDefinition(element: Element): void {
+        if (isConnectionDefinition(element)) {
+            return;
+        }
         if (
             isPartDefinition(element) ||
             isStateDefinition(element) ||
@@ -482,6 +494,12 @@ export class SemantifyrModelMapper {
     private mapTopLevel(element: Element): void {
         if (isAnnotation(element)) {
             return;
+        }
+        if (isInterfaceDefinition(element)) {
+            return this.checkInterfaceDefinition(element);
+        }
+        if (isConnectionDefinition(element)) {
+            this.refuse(element, "topLevelDefinition");
         }
         if (isPartDefinition(element)) {
             return this.mapPartDefinition(element);
@@ -597,7 +615,7 @@ export class SemantifyrModelMapper {
         const rebound = new Map<Element, BindingConnectorAsUsage>();
         for (const member of members) {
             if (isBindingConnectorAsUsage(member)) {
-                const source = this.bindingEnds(member)[0];
+                const source = this.connectorEnds(member)[0];
                 if (source.length === 1 && isPortUsage(source[0])) {
                     rebound.set(source[0], member);
                 }
@@ -605,7 +623,7 @@ export class SemantifyrModelMapper {
         }
         const states = this.partStates(members);
         const isStructure = (member: Element): boolean => {
-            return isPortUsage(member) || isPartUsage(member) || isAttributeUsage(member);
+            return isPortUsage(member) || isPart(member) || isAttributeUsage(member);
         };
         // structure first, so that multiplicities are known before behaviour references them
         for (const member of [
@@ -694,12 +712,15 @@ export class SemantifyrModelMapper {
             return;
         }
         if (isItemFlow(member)) {
-            return this.mapFlow(context, node, member);
+            this.refuse(member, "flow");
         }
         if (isTraceLink(member)) {
             return;
         }
-        if (isConnectionUsage(member) || isInterfaceUsage(member)) {
+        if (isInterfaceUsage(member)) {
+            return this.mapInterface(context, node, member);
+        }
+        if (isConnectionUsage(member)) {
             this.refuse(member, "connection");
         }
         if (isBindingConnectorAsUsage(member)) {
@@ -755,7 +776,11 @@ export class SemantifyrModelMapper {
             this.refuse(usage, "usageSpecialization");
         }
         const body = ownedElements(usage).filter((member) => {
-            return !isAnnotation(member) && member !== usage.multiplicity?.target;
+            return (
+                !isAnnotation(member) &&
+                !isEndFeatureMembership(member.$container) &&
+                member !== usage.multiplicity?.target
+            );
         });
         if (body.length > 0) {
             this.refuse(body[0], "usageBody");
@@ -904,9 +929,9 @@ export class SemantifyrModelMapper {
         }
     }
 
-    // the elements each end of a binding names, the first one the part's own feature
-    private bindingEnds(binding: BindingConnectorAsUsage): Element[][] {
-        return binding.ends.map((end) => {
+    // the elements each end of a connector names, `a.p` as `a` and `p`
+    private connectorEnds(connector: ConnectorAsUsage): Element[][] {
+        return connector.ends.map((end) => {
             const feature = end.target as Feature | undefined;
             if (!feature) {
                 return [];
@@ -935,14 +960,14 @@ export class SemantifyrModelMapper {
         parent: OxstsNode,
         binding: BindingConnectorAsUsage
     ): void {
-        const [source, target] = this.bindingEnds(binding);
+        const [source, target] = this.connectorEnds(binding);
         const port = source?.[0];
         if (
             source?.length !== 1 ||
             !isPortUsage(port) ||
             !this.isPartFeature(port, context.definition) ||
             target?.length !== 2 ||
-            !isPartUsage(target[0]) ||
+            !isPart(target[0]) ||
             !isPortUsage(target[1])
         ) {
             this.refuse(binding, "bindingOther");
@@ -989,49 +1014,75 @@ export class SemantifyrModelMapper {
         this.declare(port, node, "", type);
     }
 
-    private flowEnd(flow: ItemFlow, index: number): [Element, Element] {
-        const end = flow.ends[index]?.target as Feature | undefined;
-        const subsetting = end?.heritage.find(isReferenceSubsetting);
-        const part = subsetting ? referenced(subsetting.targetRef) : undefined;
-        const members = end ? ownedElements(end) : [];
-        const portFeature = members[0] as Feature | undefined;
-        const port = portFeature?.heritage
-            .map((relationship) => {
-                return referenced(relationship.targetRef);
-            })
-            .find(isPortUsage);
-        if (
-            !isPartUsage(part) ||
-            !port ||
-            members.length !== 1 ||
-            subsetting?.targetRef?.parts.length !== 1
-        ) {
-            this.refuse(end ?? flow, "flowEnd");
+    private checkInterfaceDefinition(definition: InterfaceDefinition): void {
+        this.refuseSpecialization(definition);
+        const members = ownedElements(definition).filter((member) => {
+            return !isAnnotation(member);
+        });
+        for (const member of members) {
+            if (
+                !isPortUsage(member) ||
+                !member.isEnd ||
+                member.multiplicity ||
+                member.crossingFeature
+            ) {
+                this.refuse(member, "interfaceDefinitionOther");
+            }
+            this.checkUsage(member);
         }
-        return [part, port];
+        if (members.length !== 2) {
+            this.refuse(definition, "interfaceDefinitionOther");
+        }
     }
 
-    private mapFlow(context: PartContext, parent: OxstsNode, flow: ItemFlow): void {
-        const source = this.flowEnd(flow, 0);
-        const target = this.flowEnd(flow, 1);
-        for (const [part] of [source, target]) {
-            if (!this.isPartFeature(part, context.definition)) {
-                this.refuse(flow, "flowEnd");
-            }
+    private mapInterface(context: PartContext, parent: OxstsNode, usage: InterfaceUsage): void {
+        this.checkUsage(usage);
+        const types = typings(usage);
+        if (types.length > 1) {
+            this.refuse(usage, "multipleTypings");
         }
-        const name = parent.scope.claim(flow.declaredName, "flow");
-        const type = isSuccessionItemFlow(flow) ? "SuccessionFlow" : "Flow";
-        const node = new OxstsNode(parent, name, () => `contains ${name}: ${type} subsets flows`);
-        this.declare(flow, node);
-        const end = (feature: string, [part, port]: [Element, Element]): void => {
-            const partNode = this.nodeOf(part, flow);
-            const portNode = this.nodeOf(port, flow);
+        if (types.length === 1 && !isInterfaceDefinition(types[0])) {
+            this.refuse(
+                usage,
+                "translationFailure",
+                "Semantifyr requires an interface to be typed by an interface definition"
+            );
+        }
+        if (usage.ends.length !== 2) {
+            this.refuse(usage, "interfaceEnds");
+        }
+        const multiplicity =
+            usage.multiplicity ??
+            usage.ends.find((end) => {
+                return (end.target as Feature | undefined)?.crossingFeature;
+            });
+        if (multiplicity) {
+            this.refuse(multiplicity, "interfaceMultiplicity");
+        }
+        const name = parent.scope.claim(usage.declaredName, "interface");
+        const node = new OxstsNode(
+            parent,
+            name,
+            () => `contains ${name}: Interface subsets interfaces`
+        );
+        this.declare(usage, node);
+        for (const [index, [part, port, ...rest]] of this.connectorEnds(usage).entries()) {
+            const end = usage.ends[index];
+            if (
+                !isPart(part) ||
+                !this.isPartFeature(part, context.definition) ||
+                !isPortUsage(port) ||
+                rest.length > 0
+            ) {
+                this.refuse(end, "interfaceEnd");
+            }
+            const feature = index === 0 ? "source" : "target";
+            const partNode = this.nodeOf(part, end);
+            const portNode = this.nodeOf(port, end);
             new OxstsNode(node, feature, () => {
                 return `redefine refers ${feature}: Port = ${partNode().name}.${portNode().name}`;
             });
-        };
-        end("source", source);
-        end("target", target);
+        }
     }
 
     private mapAttribute(context: PartContext, parent: OxstsNode, attribute: AttributeUsage): void {

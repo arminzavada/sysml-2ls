@@ -47,6 +47,17 @@ const waiting = (body: string): string => {
     return machine("", `state Waiting { ${body} } state Busy; transition first Idle then Waiting;`);
 };
 
+// two machines, each with two ports, and the given members beside them
+const plant = (body: string, definitions = ""): string => `
+${machine("port output : ~Feed;")}
+${definitions}
+part def Plant {
+    part a : Machine;
+    part b : Machine;
+    ${body}
+}
+`;
+
 const checked = (constraint: string, model = machine("")): string => `
 ${model}
 verification def Check {
@@ -103,6 +114,11 @@ const errorCases: ErrorCase[] = [
         model: waiting("accept Signal via input then Busy;"),
         located: "accept Signal via input then Busy;",
     },
+    {
+        error: "translationFailure",
+        model: plant("interface link : Machine connect a.output to b.input;"),
+        located: "interface link : Machine connect a.output to b.input;",
+    },
 ];
 
 const cases: ConstructCase[] = [
@@ -115,6 +131,11 @@ const cases: ConstructCase[] = [
         construct: "unreached",
         model: `${machine("")}\npackage Elsewhere { part def Unchecked { action def Work; } use case def CrossStreet; }`,
         emits: "class Machine : Part",
+    },
+    {
+        construct: "unreached",
+        model: plant("", "interface def Unused { attribute rate : Integer; }"),
+        emits: "class Plant : Part",
     },
     {
         construct: "import",
@@ -272,6 +293,11 @@ port def Special :> Feed;
         located: "bind feed = machines.input;",
     },
     {
+        construct: "multipleReference",
+        model: plant("interface a.output to c.input; part c : Machine[2];"),
+        located: "c.input",
+    },
+    {
         construct: "partAction",
         model: machine("action work;"),
         located: "action work;",
@@ -283,8 +309,8 @@ port def Special :> Feed;
     },
     {
         construct: "connection",
-        model: `${machine("")}\npart def Plant { part a : Machine; part b : Machine; connect a.input to b.input; }`,
-        located: "connect a.input to b.input;",
+        model: plant("connect a.output to b.input;"),
+        located: "connect a.output to b.input;",
     },
     {
         construct: "partTraceLink",
@@ -362,24 +388,128 @@ part def Special :> Machine {
         located: "Signal",
     },
     {
-        construct: "flow",
-        model: `${machine("port output : ~Feed;")}\npart def Plant { part a : Machine; part b : Machine; flow from a.output to b.input; }`,
-        emits: "redefine refers source: Port = a.output",
+        construct: "interface",
+        model: plant("interface a.output to b.input;"),
+        emits: "contains interface1: Interface subsets interfaces",
     },
     {
-        construct: "flowItemType",
-        model: `${machine("port output : ~Feed;")}\npart def Plant { part a : Machine; part b : Machine; flow of Signal from a.output to b.input; }`,
+        construct: "interfaceTyped",
+        model: plant(
+            "interface link : Link connect a.output to b.input;",
+            "interface def Link { end port supplier : ~Feed; end port consumer : Feed; }"
+        ),
+        emits: "contains link: Interface subsets interfaces",
+    },
+    {
+        construct: "interfaceDefinition",
+        model: plant(
+            "interface : Link connect a.output to b.input;",
+            "interface def Link { doc /* two ports */ end supplier : ~Feed; end consumer : Feed; }"
+        ),
         emits: "redefine refers target: Port = b.input",
     },
     {
-        construct: "flowSuccession",
-        model: `${machine("port output : ~Feed;")}\npart def Plant { part a : Machine; part b : Machine; succession flow from a.output to b.input; }`,
-        emits: "contains flow1: SuccessionFlow subsets flows",
+        construct: "interfaceDefinitionOther",
+        model: plant(
+            "interface : Link connect a.output to b.input;",
+            "interface def Link { end supplier : ~Feed; end consumer : Feed; attribute rate : Integer; }"
+        ),
+        located: "attribute rate : Integer;",
     },
     {
-        construct: "flowEnd",
-        model: `${machine("port output : ~Feed;")}\npart def Plant { port feed : Feed; part b : Machine; flow from feed to b.input; }`,
+        construct: "interfaceDefinitionOther",
+        model: plant(
+            "interface : Link connect a.output to b.input;",
+            "interface def Link { end supplier : ~Feed; }"
+        ),
+        located: "interface def Link { end supplier : ~Feed; }",
+    },
+    {
+        construct: "interfaceDefinitionOther",
+        model: plant(
+            "interface : Link connect a.output to b.input;",
+            "interface def Link { end [1] port supplier : ~Feed; end consumer : Feed; }"
+        ),
+        located: "end [1] port supplier : ~Feed;",
+    },
+    {
+        construct: "definitionSpecialization",
+        model: plant(
+            "interface : Special connect a.output to b.input;",
+            "interface def Link { end supplier : ~Feed; end consumer : Feed; } interface def Special :> Link;"
+        ),
+        located: "Link",
+    },
+    {
+        construct: "topLevelDefinition",
+        model: plant(
+            "connection : Link connect a.output to b.input;",
+            "connection def Link { end supplier; end consumer; }"
+        ),
+        located: "connection def Link { end supplier; end consumer; }",
+    },
+    {
+        construct: "interfaceEnds",
+        model: plant("part c : Machine; interface (a.output, b.input, c.input);"),
+        located: "interface (a.output, b.input, c.input);",
+    },
+    {
+        construct: "interfaceEnds",
+        model: plant("interface link;"),
+        located: "interface link;",
+    },
+    {
+        construct: "interfaceEnd",
+        model: plant("port feed : Feed; interface feed to b.input;"),
         located: "feed",
+    },
+    {
+        construct: "interfaceEnd",
+        model: plant("interface a.output to b;"),
+        located: "b",
+    },
+    {
+        construct: "interfaceEnd",
+        model: `${plant("")}\npart def Site { part plant : Plant; part c : Machine; interface plant.a.output to c.input; }`,
+        located: "plant.a.output",
+    },
+    {
+        construct: "interfaceEnd",
+        model: plant(
+            "interface link : Link connect a.output to b.input; interface link.supplier to b.input;",
+            "interface def Link { end supplier : ~Feed; end consumer : Feed; }"
+        ),
+        located: "link.supplier",
+    },
+    {
+        construct: "interfaceMultiplicity",
+        model: plant("interface link[2] connect a.output to b.input;"),
+        located: "[2]",
+    },
+    {
+        construct: "interfaceMultiplicity",
+        model: plant("interface a.output to [0..1] b.input;"),
+        located: "[0..1] b.input",
+    },
+    {
+        construct: "usageBody",
+        model: plant("interface a.output to b.input { attribute rate : Integer; }"),
+        located: "attribute rate : Integer;",
+    },
+    {
+        construct: "flow",
+        model: plant("flow from a.output to b.input;"),
+        located: "flow from a.output to b.input;",
+    },
+    {
+        construct: "flow",
+        model: plant("flow of Signal from a.output to b.input;"),
+        located: "flow of Signal from a.output to b.input;",
+    },
+    {
+        construct: "flow",
+        model: plant("succession flow from a.output to b.input;"),
+        located: "succession flow from a.output to b.input;",
     },
     {
         construct: "binding",
@@ -1100,7 +1230,7 @@ part def Plant {
     part downstream : Machine;
 }
 part def Line :> Plant {
-    flow from upstream.output to downstream.input;
+    interface upstream.output to downstream.input;
 }
 `;
         const { oxsts, diagnostics } = await translate(model);
@@ -1118,6 +1248,22 @@ part def Line :> Plant {
                 "redefine refers target: Port = downstream.input",
             ])
         );
+    });
+
+    it.each([
+        "interface a.output to b.input;",
+        "interface connect a.output to b.input;",
+        "interface link connect a.output to b.input;",
+        "interface link connect supplier ::> a.output to consumer ::> b.input;",
+    ])("emits the two ends of `%s` as written", async (usage) => {
+        const { oxsts, diagnostics } = await translate(plant(usage));
+
+        expect(diagnostics).toEqual([]);
+        expect(oxsts).toMatch(`: Interface subsets interfaces {
+        redefine refers source: Port = a.output
+        redefine refers target: Port = b.input
+    }
+`);
     });
 
     it("renames a part named children or parent, also in a part definition that specializes another", async () => {

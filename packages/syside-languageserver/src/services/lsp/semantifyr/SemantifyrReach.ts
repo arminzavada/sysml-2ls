@@ -2,6 +2,7 @@ import { AstUtils, type AstNode, type LangiumDocument } from "langium";
 import {
     isAllocationUsage,
     isAnnotatingElement,
+    isConnectionDefinition,
     isDependency,
     isElementReference,
     isImport,
@@ -47,12 +48,14 @@ export function packagedMembers(namespace: Namespace): Element[] {
     });
 }
 
+// a connection definition is a part definition too
 function isDefinitionRoot(element: Element): boolean {
     return (
-        isPartDefinition(element) ||
-        isPortDefinition(element) ||
-        isItemDefinition(element) ||
-        isStateDefinition(element)
+        !isConnectionDefinition(element) &&
+        (isPartDefinition(element) ||
+            isPortDefinition(element) ||
+            isItemDefinition(element) ||
+            isStateDefinition(element))
     );
 }
 

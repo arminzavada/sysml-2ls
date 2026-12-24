@@ -56,20 +56,20 @@ export const SemantifyrConstructs = {
         "Semantifyr does not support enumeration definitions"
     ),
     topLevelDefinition: unsupported(
-        "Action, constraint, requirement, attribute, occurrence, connection, interface and allocation definitions",
+        "Action, constraint, requirement, attribute, occurrence, connection and allocation definitions",
         "Semantifyr does not support this definition"
     ),
     partDefinition: conformant("Part definition"),
     partSpecialization: conformant(
         "Part definition specializing one part definition, `part def B :> A`",
-        "B inherits A's ports, parts, attributes, flows, bindings, and exhibited states"
+        "B inherits A's ports, parts, attributes, interfaces, bindings, and exhibited states"
     ),
     partSpecializationSeveral: unsupported(
         "Part definition specializing several part definitions",
         "Semantifyr supports one supertype per part definition"
     ),
     definitionSpecialization: unsupported(
-        "Specialization of a port, state, or verification definition, or of a part definition by anything but a part definition of the model",
+        "Specialization of a port, interface, state, or verification definition, or of a part definition by anything but a part definition of the model",
         "Semantifyr does not support specialization here"
     ),
     partUsage: abstracted(
@@ -93,11 +93,11 @@ export const SemantifyrConstructs = {
         "Semantifyr supports one typing per usage"
     ),
     usageSpecialization: unsupported(
-        "Part, attribute, or state usage subsetting or redefining another feature, port usage subsetting another feature or redefining anything but one port of a supertype",
+        "Part, interface, attribute, or state usage subsetting or redefining another feature, port usage subsetting another feature or redefining anything but one port of a supertype",
         "Semantifyr does not support subsetting or redefinition here"
     ),
     usageBody: unsupported(
-        "Part, port or subject usage with a body",
+        "Part, port, interface or subject usage with a body",
         "Semantifyr does not support a body here"
     ),
     multiplicityZero: conformant("Usage with multiplicity `[0]`", "absent"),
@@ -130,8 +130,8 @@ export const SemantifyrConstructs = {
         "Semantifyr does not support this member of a part definition"
     ),
     connection: unsupported(
-        "Connection and interface usages",
-        "Semantifyr does not support connections and interfaces"
+        "Connection usage",
+        "Semantifyr does not support connections, write 'interface a.p to b.q' to connect two ports"
     ),
     partTraceLink: conformant(
         "`satisfy`, `allocate` and dependencies in a part definition",
@@ -178,21 +178,34 @@ export const SemantifyrConstructs = {
             "An accept of an item definition does not accept its specializations"
         )
     ),
-    flow: abstracted(
-        "Flow from a sub-part's port to a sub-part's port",
-        "the item arrives at the end of the step and is held for the next step only"
+    interface: abstracted(
+        "Interface between the ports of two sub-parts, `interface a.p to b.q`",
+        "an item sent through the port at either end arrives at the other at the end of the step and is held for the next step only; of several interfaces of a port, any one takes the item"
     ),
-    flowItemType: deviating(
-        "Flow with an item type, `flow of X`",
-        "the item type is not read, so an item of another type crosses the flow"
+    interfaceTyped: deviating(
+        "Interface typed by an interface definition",
+        "the port definitions of its ends are not read, so ports of other definitions are connected"
     ),
-    flowSuccession: abstracted(
-        "Succession flow, `succession flow from a.p to b.q`",
-        "delivered as a flow, its succession not read"
+    interfaceDefinition: conformant("Interface definition of two port ends", "not translated"),
+    interfaceDefinitionOther: unsupported(
+        "Interface definition of other than two port ends, or with another member",
+        "Semantifyr requires an interface definition to hold two port ends and nothing else"
     ),
-    flowEnd: unsupported(
-        "Flow end other than a sub-part's port",
-        "Semantifyr requires a flow end to name a sub-part and its port"
+    interfaceEnds: unsupported(
+        "Interface of other than two ends",
+        "Semantifyr requires an interface to connect two ports, 'interface a.p to b.q'"
+    ),
+    interfaceEnd: unsupported(
+        "Interface end other than a sub-part's port",
+        "Semantifyr requires an interface end to name a sub-part and its port"
+    ),
+    interfaceMultiplicity: unsupported(
+        "Multiplicity of an interface or of its end",
+        "Semantifyr does not support a multiplicity on an interface"
+    ),
+    flow: unsupported(
+        "Flow, succession flow and message",
+        "Semantifyr does not support flows, write 'interface a.p to b.q' to deliver what is sent through a port"
     ),
     binding: conformant("Binding of the part's own port to a sub-part's port"),
     bindingInherited: conformant(

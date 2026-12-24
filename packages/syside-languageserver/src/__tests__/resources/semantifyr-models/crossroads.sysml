@@ -155,8 +155,8 @@ part def CrossroadSystem {
     // bind lightControlA = trafficLightA.lightControl; 
     // bind lightControlB = trafficLightB.lightControl; 
 
-    flow from controller.controlA to trafficLightA.control;
-    flow from controller.controlB to trafficLightB.control;
+    interface controller.controlA to trafficLightA.control;
+    interface controller.controlB to trafficLightB.control;
 }
 
 verification def ControllerOperatingReachable {

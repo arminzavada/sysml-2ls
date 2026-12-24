@@ -344,8 +344,8 @@ part def OrionSystem {
 
     bind Connection_Port = master.Connection_Port;
 
-    flow from master.Send_StateMachine_Port to slave.StateMachine_Port;
-    flow from slave.Send_StateMachine_Port to master.StateMachine_Port;
+    interface master.Send_StateMachine_Port to slave.StateMachine_Port;
+    interface slave.Send_StateMachine_Port to master.StateMachine_Port;
 }
 
 verification def MasterClosedReachable {

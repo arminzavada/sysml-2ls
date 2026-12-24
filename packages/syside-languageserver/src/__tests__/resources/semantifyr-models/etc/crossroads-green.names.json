@@ -1,5 +1,5 @@
 {
-    "modelHash": "fnv1a64:1f9db22ff235e2b7",
+    "modelHash": "fnv1a64:76ede9ecd1b3fbc3",
     "package": "semantifyr::sysml::model",
     "entries": [
         {
@@ -413,11 +413,11 @@
         },
         {
             "sysml": "CrossroadSystem::#5",
-            "oxsts": "semantifyr::sysml::model::CrossroadSystem::flow1"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::interface1"
         },
         {
             "sysml": "CrossroadSystem::#6",
-            "oxsts": "semantifyr::sysml::model::CrossroadSystem::flow2"
+            "oxsts": "semantifyr::sysml::model::CrossroadSystem::interface2"
         },
         {
             "sysml": "ControllerOperatingReachable",
