@@ -472,6 +472,16 @@ part def Special :> Plant {
         emits: "contains behaviour: ExhibitedState subsets exhibitState",
     },
     {
+        construct: "exhibitStateOther",
+        model: `${header}\npart def Monitor { state supervising; }\npart def Machine :> Monitor { exhibit supervising; }`,
+        located: "exhibit supervising;",
+    },
+    {
+        construct: "usageBody",
+        model: `${header}\npart def Machine { state behaviour; exhibit behaviour { state Idle; } }`,
+        located: "exhibit behaviour { state Idle; }",
+    },
+    {
         construct: "exhibitStateTyped",
         model: `${header}\nstate def Cycle { entry; then Idle; state Idle; }\npart def Machine { exhibit state behaviour : Cycle; }`,
         emits: "contains behaviour: Cycle subsets exhibitState",

@@ -235,6 +235,10 @@ export const SemantifyrConstructs = {
         "`exhibit s;` of the part's own state",
         "performed as an owned exhibited state"
     ),
+    exhibitStateOther: planned(
+        "`exhibit s;` of a state other than the part's own: an inherited one, a state of another part",
+        "Semantifyr supports exhibiting only a state the part definition itself declares"
+    ),
     exhibitStateTyped: abstracted(
         "Exhibit state typed by a state definition",
         "a class per state definition, performed as an owned exhibited state"

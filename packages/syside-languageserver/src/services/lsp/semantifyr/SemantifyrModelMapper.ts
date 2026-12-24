@@ -722,6 +722,9 @@ export class SemantifyrModelMapper {
             if (feature !== undefined) {
                 return this.mapPartState(context, node, member, feature);
             }
+            if (ownedElements(member).length > 0) {
+                this.refuse(member, "usageBody");
+            }
             return;
         }
         if (isActionUsage(member) && !isCalculationUsage(member)) {
@@ -1094,17 +1097,13 @@ export class SemantifyrModelMapper {
     private mapPartState(
         context: PartContext,
         parent: OxstsNode,
-        usage: StateUsage,
+        state: StateUsage,
         feature: string
     ): void {
-        const referencedState = isExhibitStateUsage(usage)
-            ? this.exhibitReference(usage)
-            : undefined;
-        const state = referencedState && isStateUsage(referencedState) ? referencedState : usage;
-        if (state !== usage && ownedElements(usage).length > 0) {
-            this.refuse(usage, "usageBody");
+        if (isExhibitStateUsage(state) && this.exhibitReference(state)) {
+            this.refuse(state, "exhibitStateOther");
         }
-        if (hasFeatureSpecialization(state) && state === usage && !referencedState) {
+        if (hasFeatureSpecialization(state)) {
             this.refuse(state, "usageSpecialization");
         }
         const types = typings(state);
@@ -1130,9 +1129,6 @@ export class SemantifyrModelMapper {
                 () => `contains ${name}: ${type} subsets ${feature}`
             );
             this.declare(state, node, "", type);
-            if (state !== usage) {
-                this.declare(usage, node, "", type);
-            }
             return;
         }
         const type = state.isParallel ? "ExhibitedParallelState" : "ExhibitedState";
@@ -1143,9 +1139,6 @@ export class SemantifyrModelMapper {
             stateMembers
         );
         this.declare(state, node);
-        if (state !== usage) {
-            this.declare(usage, node);
-        }
         this.mapStateBody(context, node, state, state);
     }
 

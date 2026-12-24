@@ -17,7 +17,6 @@ export interface SemantifyrSysMLElement {
     document?: string;
 }
 
-// the exhibit of a state shares the state's OXSTS node, and its later entry wins
 export function entriesByOxsts(nameMap: SemantifyrNameMap): Map<string, SemantifyrNameEntry> {
     return new Map(
         nameMap.entries.map((entry) => {
