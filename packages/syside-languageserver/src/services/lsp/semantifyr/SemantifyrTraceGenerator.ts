@@ -529,13 +529,14 @@ export class SemantifyrTraceGenerator {
         ];
     }
 
-    // the state a transition of `owner` names, in the state machine of `owner`
+    // the states of the state machine `state` belongs to
+    private machine(state: StateInstance): StateInstance[] {
+        return state.parent ? this.machine(state.parent) : this.descendants(state);
+    }
+
+    // the state a transition of `owner` names
     private stateOf(element: Element | undefined, owner: StateInstance): StateInstance | undefined {
-        let machine = owner;
-        while (machine.parent) {
-            machine = machine.parent;
-        }
-        return this.descendants(machine).find((state) => {
+        return this.machine(owner).find((state) => {
             return state.element === element;
         });
     }
@@ -720,6 +721,10 @@ export class SemantifyrTraceGenerator {
                 return candidate.transition === transition && candidate.owner.state === state;
             });
             if (!firing) {
+                // a firing is left out with its sends where a state of it is
+                if (state && this.machine(state).some(({ observed }) => !observed)) {
+                    return;
+                }
                 throw new SemantifyrTraceError(
                     `${location}.self`,
                     `'${entry.self}' ran in the effect of a transition that did not fire`

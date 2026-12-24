@@ -49,7 +49,20 @@ describe("Semantifyr trace generation", () => {
         return { report };
     }
 
-    // the reference trace with the values of the library's role changed
+    // the reference trace with one state's activity marked absent, and that of the states inside it
+    function markAbsent(trace: SemantifyrReportTrace, path: string): void {
+        const { property } = trace.states[0].properties.find(({ self }) => {
+            return self === path;
+        })!;
+        trace.absent.push({ self: path, property });
+        for (const state of trace.states) {
+            state.properties = state.properties.filter(({ self }) => {
+                return !self.startsWith(path);
+            });
+        }
+    }
+
+    // the reference trace with an observed property of the given role added
     function withRole(
         role: string,
         change: (trace: SemantifyrReportTrace, property: string) => void
@@ -401,16 +414,7 @@ describe("Semantifyr trace generation", () => {
         const { model, uris } = await attributed();
         const { report } = withRole("AttributeValue", (trace, property) => {
             trace.absent.push({ self: "root.system.controller.cycles", property });
-            const light = "root.system.trafficLightA.Behaviour";
-            const { property: active } = trace.states[0].properties.find(({ self }) => {
-                return self === light;
-            })!;
-            trace.absent.push({ self: light, property: active });
-            for (const state of trace.states) {
-                state.properties = state.properties.filter(({ self }) => {
-                    return !self.startsWith(light);
-                });
-            }
+            markAbsent(trace, "root.system.trafficLightA.Behaviour");
         });
         const trace = mapSemantifyrTraceToSysML(model, {
             report,
@@ -424,6 +428,18 @@ describe("Semantifyr trace generation", () => {
         expect(trace).toContain("event controller.Behaviour.start [1];");
         expect(found).toEqual([]);
     }, 180_000);
+
+    it("leaves out a firing and its sends where its source is marked absent", () => {
+        const trace = generate(
+            withTrace((trace) => {
+                markAbsent(trace, "root.system.controller.Behaviour.Operating.BothYellow");
+            })
+        );
+
+        expect(generate()).toContain("bothYellowToBothRed1");
+        expect(trace).not.toMatch(/bothYellow/i);
+        expect(trace).toContain("bothRedToTrafficOnA1");
+    });
 
     it("passes over a role it does not know", () => {
         const unknown = withRole("Unheard", (trace, property) => {
