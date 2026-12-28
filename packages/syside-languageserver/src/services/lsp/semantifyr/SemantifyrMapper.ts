@@ -62,12 +62,17 @@ export function mapSemantifyrTraceToSysML(
     return new SemantifyrTraceGenerator(model, readTraceInput(parameters)).generate();
 }
 
+// an expression has no entry, so the closest element around it stands for it
 export function findSemantifyrSysMLElements(
     parameters: SemantifyrElementsParameters
 ): (SemantifyrSysMLElement | null)[] {
     const entries = entriesByOxsts(readNameMap(parameters.nameMap));
     return readNames(parameters.names).map((name) => {
-        const entry = entries.get(name);
+        const segments = name.split("::");
+        while (segments.length > 0 && !entries.has(segments.join("::"))) {
+            segments.pop();
+        }
+        const entry = entries.get(segments.join("::"));
         if (!entry) {
             return null;
         }

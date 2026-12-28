@@ -32,7 +32,21 @@ describe("findSemantifyrSysMLElements", () => {
         ]);
     });
 
-    it("answers nothing for a name the name map has no entry for", () => {
+    it("answers the closest element around a name the name map has no entry for", () => {
+        expect(
+            findSemantifyrSysMLElements({
+                nameMap,
+                names: ["semantifyr::sysml::model::Lamp::Behaviour::guard::expression"],
+            })
+        ).toEqual([
+            {
+                path: "Library::Lamp",
+                document: "library/Lamp.sysml",
+            },
+        ]);
+    });
+
+    it("answers nothing for a name in no entry of the name map", () => {
         expect(
             findSemantifyrSysMLElements({
                 nameMap,
