@@ -436,6 +436,10 @@ export class SemantifyrModelMapper {
 
     // the node is looked up when the text is written, since a reference may precede the declaration it names
     private nodeOf(element: Element, at: AstNode): () => OxstsNode {
+        const exhibited = referenced(exhibitReference(element)?.targetRef);
+        if (exhibited) {
+            return this.nodeOf(exhibited, at);
+        }
         if (this.multiple.has(element)) {
             this.refuse(at, "multipleReference");
         }

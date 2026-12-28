@@ -1048,6 +1048,29 @@ verification def Unchecked {
 `);
     });
 
+    it("follows the name an `exhibit s;` takes from its state to the state", async () => {
+        const { oxsts, diagnostics } = await translate(`
+${header}
+part def Monitor {
+    state supervising { entry; then Watching; state Watching; }
+}
+part def Machine :> Monitor {
+    exhibit supervising;
+}
+verification def Check {
+    subject machine : Machine;
+    objective {
+        require constraint { isStateActive(machine.supervising.Watching) }
+    }
+}
+`);
+
+        expect(diagnostics).toEqual([]);
+        expect(oxsts).toContain(
+            "redefine refers state: AbstractState = machine.supervising.Watching"
+        );
+    });
+
     it("emits the subject of an objective and of a requirement under its own name, which its constraints read", async () => {
         const { oxsts, diagnostics } = await translate(`
 ${machine("")}
