@@ -58,7 +58,7 @@ describe("the name map of a translation", () => {
 
         expect(nameMap.entries).toContainEqual({
             sysml: "CentralController::Behaviour::Operating::#2::#1::#0",
-            oxsts: "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition1::action::send1",
+            oxsts: "semantifyr::sysml::model::CentralController::Behaviour::Operating::transition2::action::send1",
         });
     });
 

@@ -78,6 +78,7 @@ export const libraryClasses = [
     "EntryState",
     "EqualityOperatorExpression",
     "Eventually",
+    "ExhibitReference",
     "ExhibitedParallelState",
     "ExhibitedState",
     "Expression",
@@ -112,6 +113,7 @@ export const libraryClasses = [
     "SuccessionFlow",
     "TemporalOperatorExpression",
     "Transition",
+    "TriggerAcceptAction",
     "UnaryMinusExpression",
     "UnaryNotExpression",
     "UnaryOperatorExpression",
@@ -125,6 +127,7 @@ export const partMembers = [
     "executeMainComponent",
     "executePerformedState",
     "exhibitState",
+    "exhibits",
     "flows",
     "havocInputEvents",
     "ownedStates",
@@ -161,6 +164,7 @@ export const stateMembers = [
     "incomingTransitions",
     "isActive",
     "isInnerStateActive",
+    "memberPosition",
     "outgoingTransitions",
     "enclosingState",
     "performOutgoing",
@@ -176,10 +180,12 @@ export const transitionMembers = [
     "acceptAction",
     "action",
     "fire",
+    "first",
     "from",
     "guard",
     "initialize",
     "isEnabled",
+    "memberPosition",
     "parentState",
     "performTransition",
     "performWithin",
@@ -189,14 +195,24 @@ export const transitionMembers = [
 
 export const anythingMembers = ["children", "parent"];
 
-export const compositeMembers = ["done", "runFrom", "start", "subactions", "successions"];
+export const compositeMembers = [
+    "done",
+    "memberPosition",
+    "runFrom",
+    "start",
+    "subactions",
+    "successions",
+];
 
 export const requirementMembers = [
     "holds",
+    "objective",
     "requiredConstraint",
     "requiredConstraints",
+    "subject",
     "verifiedRequirement",
     "verifiedRequirements",
+    "verification",
 ];
 
 export const caseMembers = ["endsStep", "objective", "observedTimeUnit", "subject", "timeUnit"];

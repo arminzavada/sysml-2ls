@@ -16,10 +16,7 @@ import type {
     SemantifyrReport,
     SemantifyrReportTrace,
 } from "../../services/lsp/semantifyr/SemantifyrTraceInput.js";
-import {
-    hashModelText,
-    type SemantifyrNameMap,
-} from "../../services/lsp/semantifyr/SemantifyrNameMap.js";
+import type { SemantifyrNameMap } from "../../services/lsp/semantifyr/SemantifyrNameMap.js";
 import type { Namespace } from "#generated/ast.js";
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
@@ -201,27 +198,27 @@ describe("Semantifyr trace generation", () => {
         expect(halfTicks).toContain("assert constraint { DurationOf(dwell2) == (3 / 4) [s] }");
     });
 
-    it("takes the source of a transition without `first` from the closest previous state usage", async () => {
-        const written = "transition first Yellow accept Toggle via control then Red;";
-        const text = (
-            await fs.readFile(path.join(modelsRoot, "crossroads.sysml"), "utf-8")
-        ).replace(written, "accept Toggle via control then Red;");
-        const uri = URI.file(path.join(modelsRoot, "etc", "shorthand.sysml"));
-        const document = shared.workspace.LangiumDocumentFactory.fromString(text, uri);
-        shared.workspace.LangiumDocuments.addDocument(document);
-        await shared.workspace.DocumentBuilder.build([document], <SysMLBuildOptions>{
-            validation: false,
-            standalone: false,
+    it("takes the source of a firing from the library, not from the model", () => {
+        const moved = withTrace((trace) => {
+            trace.steps[1].calls.find(({ self }) => {
+                return self === "root.system.trafficLightA.Behaviour.Normal.transition2";
+            })!.arguments = { source: "root.system.trafficLightA.Behaviour.Normal" };
         });
-        const trace = mapSemantifyrTraceToSysML(document.parseResult.value as Namespace, {
-            report: structuredClone(reference.report),
-            nameMap: { ...reference.nameMap, modelHash: hashModelText(text) },
-        });
-        shared.workspace.LangiumDocuments.deleteDocument(uri);
-        shared.workspace.IndexManager.remove(uri);
 
-        expect(text).not.toContain(written);
-        expect(trace).toEqual(generate());
+        expect(generate()).toContain("event trafficLightA.Behaviour.normal1.yellowToRed1 [1];");
+        expect(generate(moved)).toContain(
+            "event trafficLightA.Behaviour.normal1.normalToRed1 [1];"
+        );
+    });
+
+    it("locates a firing whose source the library does not state", () => {
+        const unstated = withTrace((trace) => {
+            trace.steps[0].calls[0].arguments = {};
+        });
+
+        expect(() => {
+            return generate(unstated);
+        }).toThrow("report.json.trace.steps[0].calls[0].self: the report names no state that");
     });
 
     it("names the firing of a named, guarded transition after it, in a trace SysIDE validates", async () => {
@@ -249,8 +246,8 @@ describe("Semantifyr trace generation", () => {
         });
         const report = JSON.parse(
             JSON.stringify(reference.report)
-                .replaceAll("Operating.transition1", "Operating.toBothRed")
-                .replaceAll("Operating.transition2", "Operating.transition1")
+                .replaceAll("Operating.transition2", "Operating.toBothRed")
+                .replaceAll("Operating.transition3", "Operating.transition2")
         ) as SemantifyrReport;
         const trace = mapSemantifyrTraceToSysML(model.parseResult.value as Namespace, {
             report,
@@ -514,9 +511,9 @@ describe("Semantifyr trace generation", () => {
     it("locates a traced firing the states do not show", () => {
         const misplaced = withTrace((trace) => {
             trace.steps[0].calls.push({
-                self: "root.system.trafficLightA.Behaviour.Normal.transition2",
+                self: "root.system.trafficLightA.Behaviour.Normal.transition3",
                 transition: "semantifyr::sysml::states::Transition::fire",
-                arguments: {},
+                arguments: { source: "root.system.trafficLightA.Behaviour.Normal.Red" },
                 calls: [],
             });
         });

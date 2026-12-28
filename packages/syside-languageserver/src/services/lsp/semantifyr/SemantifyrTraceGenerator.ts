@@ -22,9 +22,9 @@ import {
     type Type,
 } from "#generated/ast.js";
 import {
+    exhibitReference,
     isLibraryFeature,
     resolveElementPath,
-    transitionSource,
     transitionTarget,
 } from "./SemantifyrElementPath.js";
 import { entriesByOxsts, hashModelText, type SemantifyrNameEntry } from "./SemantifyrNameMap.js";
@@ -427,7 +427,7 @@ export class SemantifyrTraceGenerator {
                 part.children.push(this.buildPart(memberPath, member));
             } else if (isAttributeUsage(element)) {
                 part.attributes.push({ path: memberPath, element });
-            } else if (isStateUsage(element)) {
+            } else if (isStateUsage(element) && !exhibitReference(element)) {
                 const definition = member.type !== undefined ? typeOf(element) : undefined;
                 part.states.push(
                     this.buildState(
@@ -641,7 +641,19 @@ export class SemantifyrTraceGenerator {
             entry.self.slice(0, entry.self.lastIndexOf(".")),
             `${location}.self`
         );
-        const sourceState = this.stateOf(transitionSource(transition), ownerState);
+        const sourceState = Object.values(entry.arguments)
+            .map((argument) => {
+                return this.states.get(String(argument));
+            })
+            .find((state) => {
+                return state !== undefined;
+            });
+        if (!sourceState) {
+            throw new SemantifyrTraceError(
+                `${location}.self`,
+                `the report names no state that '${entry.self}' leaves`
+            );
+        }
         const targetElement = transitionTarget(transition);
         const targetState = this.stateOf(targetElement, ownerState);
         if ([ownerState, sourceState, targetState].some((state) => state?.observed === false)) {

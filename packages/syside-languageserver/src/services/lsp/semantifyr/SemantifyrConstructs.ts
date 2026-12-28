@@ -232,12 +232,12 @@ export const SemantifyrConstructs = {
         "performed from the part's initialization until it reaches `done`"
     ),
     exhibitStateReferenced: abstracted(
-        "`exhibit s;` of the part's own state",
+        "`exhibit s;` of a state the part declares or inherits",
         "performed as an owned exhibited state"
     ),
-    exhibitStateOther: planned(
-        "`exhibit s;` of a state other than the part's own: an inherited one, a state of another part",
-        "Semantifyr supports exhibiting only a state the part definition itself declares"
+    exhibitStateOther: unsupported(
+        "`exhibit s;` of a state of another part",
+        "Semantifyr supports exhibiting only a state the part declares or inherits"
     ),
     exhibitStateTyped: abstracted(
         "Exhibit state typed by a state definition",
@@ -265,17 +265,9 @@ export const SemantifyrConstructs = {
         "Other member of a state: attributes, actions, constraints, nested definitions",
         "Semantifyr does not support this member of a state"
     ),
-    compositeWithoutInitial: unsupported(
-        "Composite state without an initial transition",
-        "Semantifyr requires a composite state to have an initial transition"
-    ),
     initialTransition: conformant(
         "`entry; then X;`, `entry; if c then X; if d then Y;`, `entry action a { ... } then X;`, `transition first a then X;` and `transition first start then X;`",
         "every transition between the entry action and the next state usage, and every transition whose `first` names the entry action of its state, the entry action kept"
-    ),
-    initialTrigger: unsupported(
-        "Trigger on an initial transition",
-        "Semantifyr does not support a trigger on an initial transition"
     ),
     entryAction: abstracted(
         "Entry action",
@@ -302,10 +294,6 @@ export const SemantifyrConstructs = {
     targetTransitionEffect: planned(
         "Transition without `first` with an effect, `do ... then X;`, in a state's body",
         "SysIDE reads 'do ... then X;' in a state's body as a do action and a separate transition; write 'transition first <state> do ... then X;'"
-    ),
-    transitionInParallel: unsupported(
-        "Transition declared in a parallel state",
-        "Semantifyr does not support a transition between the regions of a parallel state"
     ),
     unnamedTwins: warned(
         conformant(
@@ -377,12 +365,6 @@ export const SemantifyrConstructs = {
         "Other action: if, loops, `perform` by reference, a succession end naming no action",
         "Semantifyr does not support this action"
     ),
-    regionsAssignOne: warned(
-        abstracted(
-            "Two regions of a parallel state assigning one attribute",
-            "Two regions assign this attribute; within a step they run in textual order"
-        )
-    ),
     literal: conformant("Integer and Boolean literals"),
     literalReal: planned("Real literals", "Semantifyr does not support Real literals"),
     literalOther: unsupported(
@@ -424,10 +406,6 @@ export const SemantifyrConstructs = {
         "Subject not typed by a part definition",
         "Semantifyr requires the subject to be typed by a part definition"
     ),
-    objectiveMissing: unsupported(
-        "Verification case without an objective",
-        "Semantifyr requires a verification case to have an objective"
-    ),
     objectiveRequire: conformant(
         "Objective's own `require constraint`",
         "checked when there is no `verify`"
@@ -440,17 +418,9 @@ export const SemantifyrConstructs = {
         "Requirement usage at the top level or in a package",
         "translated where it is verified"
     ),
-    requireSecond: planned(
-        "Second `require constraint` of a requirement",
-        "Semantifyr supports one required constraint per requirement"
-    ),
-    verifySecond: planned(
-        "Second `verify` of a verification case",
-        "Semantifyr supports one verified requirement per case"
-    ),
-    verifyAndRequire: unsupported(
-        "Objective with both its own `require` and a `verify`",
-        "Semantifyr supports either a verified requirement or the objective's own constraint"
+    requirementSubject: conformant(
+        "Subject of a requirement or an objective",
+        "bound to the subject of the verification case"
     ),
     assume: unsupported("`assume constraint`", "Semantifyr does not support assume constraints"),
     temporal: extension(
@@ -461,10 +431,6 @@ export const SemantifyrConstructs = {
         "Constraint without a temporal operator",
         "read by the semantic library as mustAlways, SysML v2 gives a constraint no temporal reading"
     ),
-    temporalMixed: planned(
-        "Temporal operator below the root of a constraint",
-        "Semantifyr supports mustAlways and eventually only at the root of a constraint"
-    ),
     caseMember: unsupported(
         "Other member of a verification case or requirement",
         "Semantifyr does not support this member here"
@@ -472,15 +438,6 @@ export const SemantifyrConstructs = {
 } as const satisfies Record<string, SemantifyrConstruct>;
 
 export type SemantifyrConstructId = keyof typeof SemantifyrConstructs;
-
-export const SemantifyrErrors = {
-    assignmentToBound: "Semantifyr does not support an assignment to a bound attribute",
-    initialGuardClosed: "This initial transition can never be taken",
-    transitionWithoutSource: "No state usage precedes this transition without 'first'",
-    translationFailure: "Semantifyr cannot translate this element",
-} as const satisfies Record<string, string>;
-
-export type SemantifyrErrorId = keyof typeof SemantifyrErrors;
 
 export function semantifyrConstructTable(): string {
     const rows = Object.values(SemantifyrConstructs).map((construct: SemantifyrConstruct) => {

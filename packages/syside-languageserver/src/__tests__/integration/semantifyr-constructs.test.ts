@@ -9,7 +9,6 @@ import { DiagnosticSeverity, type Diagnostic } from "vscode-languageserver";
 import {
     SemantifyrConstructs,
     type SemantifyrConstructId,
-    type SemantifyrErrorId,
 } from "../../services/lsp/semantifyr/SemantifyrConstructs.js";
 import type { Namespace } from "#generated/ast.js";
 import { setupServicesWithStdlib } from "./stdlib-fixture.js";
@@ -67,43 +66,6 @@ interface ConstructCase {
     // a line the OXSTS holds, for a construct that translates
     emits?: string;
 }
-
-interface ErrorCase {
-    error: SemantifyrErrorId;
-    model: string;
-    located: string;
-}
-
-const errorCases: ErrorCase[] = [
-    {
-        error: "assignmentToBound",
-        model: machine(
-            "attribute limit : Integer = 3;",
-            "transition first Idle do assign limit := 4 then Idle;"
-        ),
-        located: "assign limit := 4",
-    },
-    {
-        error: "initialGuardClosed",
-        model: `${header}\npart def Machine { exhibit state Behaviour { transition first start if false then Idle; state Idle; } }`,
-        located: "false",
-    },
-    {
-        error: "initialGuardClosed",
-        model: `${header}\npart def Machine { exhibit state Behaviour { entry; then Idle; if false then Idle; state Idle; } }`,
-        located: "false",
-    },
-    {
-        error: "initialGuardClosed",
-        model: `${header}\npart def Machine { exhibit state Behaviour { entry action init; transition first init if false then Idle; state Idle; } }`,
-        located: "false",
-    },
-    {
-        error: "transitionWithoutSource",
-        model: waiting("accept Signal via input then Busy;"),
-        located: "accept Signal via input then Busy;",
-    },
-];
 
 const cases: ConstructCase[] = [
     {
@@ -469,12 +431,17 @@ part def Special :> Plant {
     {
         construct: "exhibitStateReferenced",
         model: `${header}\npart def Machine { state behaviour { entry; then Idle; state Idle; } exhibit behaviour; }`,
-        emits: "contains behaviour: ExhibitedState subsets exhibitState",
+        emits: "contains exhibit1: ExhibitReference subsets exhibits",
+    },
+    {
+        construct: "exhibitStateReferenced",
+        model: `${header}\npart def Monitor { state supervising; }\npart def Machine :> Monitor { exhibit supervising; }`,
+        emits: "redefine refers state: AbstractState = supervising",
     },
     {
         construct: "exhibitStateOther",
-        model: `${header}\npart def Monitor { state supervising; }\npart def Machine :> Monitor { exhibit supervising; }`,
-        located: "exhibit supervising;",
+        model: `${header}\npart def Monitor { state supervising; }\npart def Machine { part monitor : Monitor; exhibit monitor.supervising; }`,
+        located: "exhibit monitor.supervising;",
     },
     {
         construct: "usageBody",
@@ -532,29 +499,9 @@ part def Special :> Plant {
         located: "action work;",
     },
     {
-        construct: "compositeWithoutInitial",
-        model: machine("", "state Busy { state Inner; }"),
-        located: "state Busy { state Inner; }",
-    },
-    {
         construct: "initialTransition",
         model: `${header}\npart def Machine { exhibit state Behaviour { transition first start then Idle; state Idle; } }`,
-        emits: "redefine refers from: StateNode = start",
-    },
-    {
-        construct: "initialTrigger",
-        model: `${header}\npart def Machine { port input : Feed; exhibit state Behaviour { transition first start accept Signal via input then Idle; state Idle; } }`,
-        located: "accept Signal via input",
-    },
-    {
-        construct: "initialTrigger",
-        model: `${header}\npart def Machine { port input : Feed; exhibit state Behaviour { entry; then Idle; accept Signal via input then Idle; state Idle; } }`,
-        located: "accept Signal via input",
-    },
-    {
-        construct: "initialTrigger",
-        model: `${header}\npart def Machine { port input : Feed; exhibit state Behaviour { entry action init; transition first init accept Signal via input then Idle; state Idle; } }`,
-        located: "accept Signal via input",
+        emits: "redefine refers first: Occurrence = start",
     },
     {
         construct: "transitionTarget",
@@ -590,14 +537,6 @@ part def Special :> Plant {
         construct: "transitionTarget",
         model: machine("", "action work; transition first Idle then work;"),
         located: "work",
-    },
-    {
-        construct: "transitionInParallel",
-        model: machine(
-            "",
-            "state Both parallel { state Left; state Right; transition first Left then Right; }"
-        ),
-        located: "transition first Left then Right;",
     },
     {
         construct: "unnamedTwins",
@@ -729,14 +668,6 @@ part def Special :> Plant {
         located: "accept Signal via input;",
     },
     {
-        construct: "regionsAssignOne",
-        model: machine(
-            "",
-            "state Both parallel { state Left { entry assign count := 1; } state Right { entry assign count := 2; } }"
-        ),
-        located: "assign count := 2;",
-    },
-    {
         construct: "literal",
         model: machine("attribute flag : Boolean := true;"),
         emits: "redefine contains value: LiteralBooleanExpression",
@@ -817,11 +748,6 @@ part def Special :> Plant {
         located: "machine;",
     },
     {
-        construct: "objectiveMissing",
-        model: `${machine("")}\nverification def Check { subject machine : Machine; }`,
-        located: "verification def Check { subject machine : Machine; }",
-    },
-    {
         construct: "objectiveRequire",
         model: `${machine("")}\nverification def Check { subject machine : Machine; objective { require constraint { mustAlways(machine.count >= 0) } } }`,
         emits: "contains constraint1: MustAlways subsets requiredConstraints",
@@ -834,27 +760,17 @@ part def Special :> Plant {
     {
         construct: "verifyReference",
         model: `${machine("")}\nrequirement positive { subject machine : Machine; require constraint { mustAlways(machine.count >= 0) } }\nverification def Check { subject plant : Machine; objective { verify positive; } }`,
-        emits: "redefine refers attribute: Attribute = plant.count",
+        emits: "contains positive: Constraint subsets verifiedRequirements",
+    },
+    {
+        construct: "requirementSubject",
+        model: `${machine("")}\nrequirement positive { subject machine : Machine; require constraint { mustAlways(machine.count >= 0) } }\nverification def Check { subject plant : Machine; objective { verify positive; } }`,
+        emits: "refers machine: Machine = subject as Machine",
     },
     {
         construct: "requirementUsage",
         model: `${machine("")}\nrequirement positive { subject machine : Machine; require constraint { true } }`,
         emits: "class Machine : Part",
-    },
-    {
-        construct: "requireSecond",
-        model: `${machine("")}\nverification def Check { subject machine : Machine; objective { verify requirement { require constraint { true } require constraint { false } } } }`,
-        located: "constraint { false }",
-    },
-    {
-        construct: "verifySecond",
-        model: `${machine("")}\nverification def Check { subject machine : Machine; objective { verify requirement { require constraint { true } } verify requirement { require constraint { false } } } }`,
-        located: "verify requirement { require constraint { false } }",
-    },
-    {
-        construct: "verifyAndRequire",
-        model: `${machine("")}\nverification def Check { subject machine : Machine; objective { require constraint { true } verify requirement { require constraint { false } } } }`,
-        located: "constraint { true }",
     },
     {
         construct: "assume",
@@ -872,11 +788,6 @@ part def Special :> Plant {
         emits: "contains constraint1: GreaterThanOrEqualsOperatorExpression subsets requiredConstraints",
     },
     {
-        construct: "temporalMixed",
-        model: checked("mustAlways(machine.count >= 0) and eventually(machine.count > 1)"),
-        located: "mustAlways(machine.count >= 0)",
-    },
-    {
         construct: "caseMember",
         model: `${machine("")}\nverification def Check { subject machine : Machine; attribute extra : Integer; objective { require constraint { true } } }`,
         located: "attribute extra : Integer;",
@@ -884,7 +795,7 @@ part def Special :> Plant {
     {
         construct: "targetTransition",
         model: machine("", "state Busy; accept Signal via input then Idle;"),
-        emits: "redefine refers from: StateNode = Busy",
+        emits: "redefine contains acceptAction: AcceptItemAction",
     },
     {
         construct: "targetTransition",
@@ -926,7 +837,7 @@ part def Special :> Plant {
     {
         construct: "initialTransition",
         model: `${header}\npart def Machine { attribute count : Integer := 0; exhibit state Behaviour { entry assign count := 1; then Idle; state Idle; } }`,
-        emits: "contains initial1: Transition subsets transitions",
+        emits: "redefine contains entryAction: AssignmentAction",
     },
 ];
 
@@ -1009,72 +920,164 @@ describe("the SysML constructs of the translation", () => {
         expect(oxsts).toBeDefined();
     });
 
-    it.each(errorCases)("$error", async ({ error, model, located }) => {
-        const { oxsts, diagnostics } = await translate(model);
-        expect(diagnostics).toContainEqual({
-            code: error,
-            severity: DiagnosticSeverity.Error,
-            text: located,
-        });
-        expect(oxsts).toBeUndefined();
+    it("emits each transition with its place among the state's members and with what its `first` names, and nothing without `first`", async () => {
+        const { oxsts, diagnostics } = await translate(`
+${header}
+part def Machine {
+    exhibit state Behaviour {
+        entry action init;
+        then Idle;
+        state Idle;
+        then Busy;
+        state Busy;
+        transition first init then Busy;
+        transition first start then Idle;
+        transition back first Busy then Idle;
+    }
+}
+`);
+
+        expect(diagnostics).toEqual([]);
+        expect(oxsts).toContain(`class Machine : Part {
+    contains Behaviour: ExhibitedState subsets exhibitState {
+        redefine contains entryAction: CompositeAction {
+            redefine refers memberPosition: int = 0
+        }
+        contains Idle: State subsets states {
+            redefine refers memberPosition: int = 2
+        }
+        contains Busy: State subsets states {
+            redefine refers memberPosition: int = 4
+        }
+        contains transition1: Transition subsets transitions {
+            redefine refers memberPosition: int = 1
+            redefine refers to: StateNode = Idle
+        }
+        contains transition2: Transition subsets transitions {
+            redefine refers memberPosition: int = 3
+            redefine refers to: StateNode = Busy
+        }
+        contains transition3: Transition subsets transitions {
+            redefine refers memberPosition: int = 5
+            redefine refers first: Occurrence = entryAction
+            redefine refers to: StateNode = Busy
+        }
+        contains transition4: Transition subsets transitions {
+            redefine refers memberPosition: int = 6
+            redefine refers first: Occurrence = start
+            redefine refers to: StateNode = Idle
+        }
+        contains back: Transition subsets transitions {
+            redefine refers memberPosition: int = 7
+            redefine refers first: Occurrence = Busy
+            redefine refers to: StateNode = Idle
+        }
+    }
+}
+`);
     });
 
-    // each transition of the OXSTS as `name: from -> to`
-    const transitions = async (model: string): Promise<string[]> => {
-        const { oxsts, diagnostics } = await translate(model);
+    it("emits what the library judges as written", async () => {
+        const { oxsts, diagnostics } = await translate(`
+${header}
+part def Machine {
+    port input : Feed;
+    attribute limit : Integer = 3;
+    exhibit state Behaviour {
+        then Regions;
+        entry;
+        accept Signal via input if false do assign limit := 4 then Regions;
+        state Regions parallel {
+            state Left { state Inner; entry assign limit := 1; }
+            state Right { entry assign limit := 2; }
+            transition first Left then Right;
+        }
+    }
+}
+verification def Check {
+    subject machine : Machine;
+    objective {
+        require constraint { mustAlways(machine.limit > 0) and eventually(machine.limit > 1) }
+        require constraint { true }
+        verify requirement;
+        verify requirement { require constraint { false } require constraint { true } }
+    }
+}
+verification def Unchecked {
+    subject machine : Machine;
+}
+`);
+
         expect(diagnostics).toEqual([]);
+        expect(oxsts).toContain(`        contains transition2: Transition subsets transitions {
+            redefine refers memberPosition: int = 2
+            redefine refers to: StateNode = Regions
+            redefine contains acceptAction: AcceptItemAction {
+                redefine refers viaPort: Port = input
+                redefine refers payload: Item = global_Signal
+            }
+            redefine contains guard: Guard {
+                redefine contains expression: LiteralBooleanExpression {
+                    redefine refers value: bool = false
+                }
+            }
+            redefine contains action: AssignmentAction {
+                redefine refers attribute: Attribute = limit
+`);
+        expect(oxsts).toContain(`            contains transition1: Transition subsets transitions {
+                redefine refers memberPosition: int = 2
+                redefine refers first: Occurrence = Left
+                redefine refers to: StateNode = Right
+            }
+`);
+        expect(oxsts)
+            .toContain(`        contains requirement1: Constraint subsets verifiedRequirements
+        contains requirement2: Constraint subsets verifiedRequirements {
+            contains constraint1: LiteralBooleanExpression subsets requiredConstraints {
+                redefine refers value: bool = false
+            }
+            contains constraint2: LiteralBooleanExpression subsets requiredConstraints {
+                redefine refers value: bool = true
+            }
+        }
+`);
+        expect(oxsts).toContain(`class Unchecked : VerificationCaseDefinition {
+    redefine refers timeUnit: string = "1 [s]"
+    contains machine: Machine[1] redefines subject
+}
+`);
+    });
+
+    it("emits the subject of an objective and of a requirement under its own name, which its constraints read", async () => {
+        const { oxsts, diagnostics } = await translate(`
+${machine("")}
+requirement positive {
+    subject observed : Machine;
+    require constraint { observed.count >= 0 }
+}
+verification def Check {
+    subject plant : Machine;
+    objective {
+        subject checked : Machine;
+        verify positive;
+        verify requirement { require constraint { checked.count >= plant.count } }
+    }
+}
+`);
         const lines = (oxsts ?? "").split("\n").map((line) => {
             return line.trim();
         });
-        return lines.flatMap((line, index) => {
-            const name = /^contains (\w+): Transition subsets transitions/.exec(line)?.[1];
-            if (name === undefined) {
-                return [];
-            }
-            const end = (kind: string): string | undefined => {
-                return lines
-                    .slice(index + 1)
-                    .find((member) => {
-                        return member.startsWith(`redefine refers ${kind}: StateNode = `);
-                    })
-                    ?.split(" = ")[1];
-            };
-            return [`${name}: ${end("from")} -> ${end("to")}`];
-        });
-    };
 
-    it("takes a transition without `first` from the closest previous state usage, a transition in between not counting", async () => {
-        const model = machine(
-            "",
-            "state Busy; transition first Idle then Busy; accept Signal via input then Idle;"
+        expect(diagnostics).toEqual([]);
+        expect(lines).toEqual(
+            expect.arrayContaining([
+                "refers checked: Machine = subject as Machine",
+                "refers observed: Machine = subject as Machine",
+                "redefine refers attribute: Attribute = observed.count",
+                "redefine refers attribute: Attribute = checked.count",
+                "redefine refers attribute: Attribute = plant.count",
+            ])
         );
-
-        expect(await transitions(model)).toEqual([
-            "initial1: start -> Idle",
-            "transition1: Idle -> Busy",
-            "transition2: Busy -> Idle",
-        ]);
-    });
-
-    it("takes every transition between the entry action and the next state usage as initial", async () => {
-        const model = `${header}\npart def Machine { attribute isInitOff : Boolean := true; exhibit state Behaviour { entry; if isInitOff then Off; if not isInitOff then On; state Off; if isInitOff then On; state On; } }`;
-
-        expect(await transitions(model)).toEqual([
-            "initial1: start -> Off",
-            "initial2: start -> On",
-            "transition1: Off -> On",
-        ]);
-    });
-
-    it("takes a transition whose `first` names its owner's entry action as initial, as the shorthand", async () => {
-        const named = `${header}\npart def Machine { attribute isInitOff : Boolean := true; exhibit state Behaviour { entry action init; transition first init if isInitOff then Off; transition first init if not isInitOff then On; state Off; state On; } }`;
-        const shorthand = `${header}\npart def Machine { attribute isInitOff : Boolean := true; exhibit state Behaviour { entry action init; if isInitOff then Off; if not isInitOff then On; state Off; state On; } }`;
-
-        expect(await transitions(named)).toEqual([
-            "initial1: start -> Off",
-            "initial2: start -> On",
-        ]);
-        expect((await translate(named)).oxsts).toEqual((await translate(shorthand)).oxsts);
     });
 
     it("reaches the ports, parts and attributes a part definition inherits as its own", async () => {
@@ -1169,15 +1172,6 @@ part def Machine :> Base {
         );
     });
 
-    it("skips a member other than a transition between the state usage and a transition without `first`", async () => {
-        const model = machine("", "state Busy; exit action e; then Idle;");
-
-        expect(await transitions(model)).toEqual([
-            "initial1: start -> Idle",
-            "transition1: Busy -> Idle",
-        ]);
-    });
-
     it("emits a plain state in the part's owned states beside the exhibited ones, so a specialization exhibiting another keeps both", async () => {
         const model = `
 ${header}
@@ -1199,9 +1193,14 @@ part def Machine :> Base {
         expect(diagnostics).toEqual([]);
         expect(oxsts).toContain(`class Base : Part {
     contains supervising: ExhibitedState subsets ownedStates {
-        contains Idle: State subsets states
-        contains initial1: Transition subsets transitions {
-            redefine refers from: StateNode = start
+        redefine contains entryAction: Action {
+            redefine refers memberPosition: int = 0
+        }
+        contains Idle: State subsets states {
+            redefine refers memberPosition: int = 2
+        }
+        contains transition1: Transition subsets transitions {
+            redefine refers memberPosition: int = 1
             redefine refers to: StateNode = Idle
         }
     }
@@ -1209,9 +1208,14 @@ part def Machine :> Base {
 `);
         expect(oxsts).toContain(`class Machine : Base {
     contains working: ExhibitedState subsets exhibitState {
-        contains Busy: State subsets states
-        contains initial1: Transition subsets transitions {
-            redefine refers from: StateNode = start
+        redefine contains entryAction: Action {
+            redefine refers memberPosition: int = 0
+        }
+        contains Busy: State subsets states {
+            redefine refers memberPosition: int = 2
+        }
+        contains transition1: Transition subsets transitions {
+            redefine refers memberPosition: int = 1
             redefine refers to: StateNode = Busy
         }
     }
@@ -1307,6 +1311,7 @@ part def Machine {
 
         expect(diagnostics).toEqual([]);
         expect(oxsts).toContain(`            redefine contains entryAction: CompositeAction {
+                redefine refers memberPosition: int = 0
                 contains later: AssignmentAction subsets subactions {
                     redefine refers attribute: Attribute = count
                     redefine contains expression: LiteralIntegerExpression {

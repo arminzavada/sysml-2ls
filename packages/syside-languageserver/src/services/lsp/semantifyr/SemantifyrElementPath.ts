@@ -1,6 +1,7 @@
 import { AstUtils, type AstNode } from "langium";
 import {
     isElement,
+    isExhibitStateUsage,
     isReferenceSubsetting,
     isRelationship,
     isStateSubactionMembership,
@@ -10,6 +11,7 @@ import {
     type Feature,
     type Membership,
     type Namespace,
+    type ReferenceSubsetting,
     type TransitionUsage,
 } from "#generated/ast.js";
 
@@ -96,6 +98,11 @@ export function transitionSource(transition: TransitionUsage): Element | undefin
         }
     }
     return undefined;
+}
+
+// the reference of an `exhibit s;`, which names a state instead of declaring one
+export function exhibitReference(element: Element): ReferenceSubsetting | undefined {
+    return isExhibitStateUsage(element) ? element.heritage.find(isReferenceSubsetting) : undefined;
 }
 
 export function isEntryAction(element: Element | undefined): boolean {

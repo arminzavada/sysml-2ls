@@ -85,13 +85,12 @@ import {
 } from "#generated/ast.js";
 import {
     SemantifyrConstructs,
-    SemantifyrErrors,
     type SemantifyrConstruct,
     type SemantifyrConstructId,
-    type SemantifyrErrorId,
 } from "./SemantifyrConstructs.js";
 import {
     elementPath,
+    exhibitReference,
     isEntryAction,
     isLibraryFeature,
     ownedElements,
@@ -280,6 +279,14 @@ function multiplicityOf(feature: Feature): Multiplicity {
     return { kind: "other" };
 }
 
+function mapPosition(node: OxstsNode, element: Element): void {
+    const membership = element.$container as Membership;
+    const position = (membership.$container as Namespace).children.indexOf(membership);
+    new OxstsNode(node, "memberPosition", () => {
+        return `redefine refers memberPosition: int = ${position}`;
+    });
+}
+
 export class SemantifyrModelMapper {
     private readonly diagnostics: SemantifyrDiagnostic[] = [];
     private readonly root: OxstsNode;
@@ -288,14 +295,12 @@ export class SemantifyrModelMapper {
     private readonly documents: Record<string, string> = {};
     private readonly multiple = new Set<Element>();
     private readonly absent = new Set<Element>();
-    private readonly derived = new Set<Element>();
     private readonly classNames = new Map<Element, string>();
     private readonly conjugatedClassNames = new Map<Element, string>();
     private readonly globalItems = new Map<Element, string>();
     private readonly boundPorts = new Map<Element, Element[]>();
     private readonly requirements = new Set<RequirementUsage>();
-    private readonly parallelStates: StateUsage[] = [];
-    private readonly unnamedTransitions = new Map<string, TransitionUsage>();
+    private readonly unnamedTransitions = new Set<string>();
     private readonly tick: TickNormalization;
     private readonly document: LangiumDocument;
     private readonly members: Element[];
@@ -335,7 +340,6 @@ export class SemantifyrModelMapper {
                 this.mapTopLevel(element);
             });
         }
-        this.warnRegionsSharingAttributes();
         if (
             this.diagnostics.some((diagnostic) => {
                 return diagnostic.severity === DiagnosticSeverity.Error;
@@ -368,7 +372,7 @@ export class SemantifyrModelMapper {
 
     private report(
         node: AstNode,
-        code: SemantifyrConstructId | SemantifyrErrorId,
+        code: SemantifyrConstructId | "translationFailure",
         detail?: string
     ): void {
         const construct: SemantifyrConstruct | undefined =
@@ -379,14 +383,14 @@ export class SemantifyrModelMapper {
             severity: construct?.warning ? DiagnosticSeverity.Warning : DiagnosticSeverity.Error,
             source: "semantifyr",
             code,
-            message: detail ?? construct?.detail ?? SemantifyrErrors[code as SemantifyrErrorId],
+            message: detail ?? construct?.detail ?? "Semantifyr cannot translate this element",
             ...(document === this.document ? {} : { uri: document.uri.toString() }),
         });
     }
 
     private refuse(
         node: AstNode,
-        code: SemantifyrConstructId | SemantifyrErrorId,
+        code: SemantifyrConstructId | "translationFailure",
         detail?: string
     ): never {
         this.report(node, code, detail);
@@ -603,7 +607,6 @@ export class SemantifyrModelMapper {
                 }
             }
         }
-        const states = this.partStates(members);
         const isStructure = (member: Element): boolean => {
             return isPortUsage(member) || isPartUsage(member) || isAttributeUsage(member);
         };
@@ -613,7 +616,7 @@ export class SemantifyrModelMapper {
             ...members.filter((member) => !isStructure(member)),
         ]) {
             this.guard(member, () => {
-                this.mapPartMember(context, node, member, rebound, states);
+                this.mapPartMember(context, node, member, rebound);
             });
         }
     }
@@ -653,42 +656,11 @@ export class SemantifyrModelMapper {
         return owner !== undefined && lineage(definition).includes(owner);
     }
 
-    // the feature each state of the part subsets, `exhibitState` for the plain states an `exhibit` references
-    private partStates(members: Element[]): Map<Element, string> {
-        const states = members.filter(isStateUsage).filter((state) => {
-            return !isExhibitStateUsage(state) || !this.referencedState(state, members);
-        });
-        const exhibited = new Set(
-            members.filter(isExhibitStateUsage).map((exhibit) => {
-                return this.referencedState(exhibit, members) ?? exhibit;
-            })
-        );
-        return new Map(
-            states.map((state) => {
-                return [state, exhibited.has(state) ? "exhibitState" : "ownedStates"];
-            })
-        );
-    }
-
-    // the plain state among the members that `exhibit s;` references
-    private referencedState(exhibit: StateUsage, members: Element[]): StateUsage | undefined {
-        const target = this.exhibitReference(exhibit);
-        return members.filter(isStateUsage).find((member) => {
-            return member === target && !isExhibitStateUsage(member);
-        });
-    }
-
-    private exhibitReference(exhibit: StateUsage): Element | undefined {
-        const subsetting = exhibit.heritage.find(isReferenceSubsetting);
-        return subsetting ? referenced(subsetting.targetRef) : undefined;
-    }
-
     private mapPartMember(
         context: PartContext,
         node: OxstsNode,
         member: Element,
-        rebound: Map<Element, BindingConnectorAsUsage>,
-        states: Map<Element, string>
+        rebound: Map<Element, BindingConnectorAsUsage>
     ): void {
         if (isAnnotation(member)) {
             return;
@@ -718,14 +690,16 @@ export class SemantifyrModelMapper {
             return this.mapAttribute(context, node, member);
         }
         if (isStateUsage(member)) {
-            const feature = states.get(member);
-            if (feature !== undefined) {
-                return this.mapPartState(context, node, member, feature);
+            const reference = exhibitReference(member);
+            if (reference) {
+                return this.mapExhibitReference(
+                    context,
+                    node,
+                    member,
+                    referenced(reference.targetRef)
+                );
             }
-            if (ownedElements(member).length > 0) {
-                this.refuse(member, "usageBody");
-            }
-            return;
+            return this.mapPartState(context, node, member);
         }
         if (isActionUsage(member) && !isCalculationUsage(member)) {
             this.refuse(member, "partAction");
@@ -1072,9 +1046,6 @@ export class SemantifyrModelMapper {
         const featureValue = attribute.value;
         const value = featureValue?.target as Expression | undefined;
         const name = parent.scope.claim(attribute.declaredName, "attribute");
-        if (featureValue !== undefined && !featureValue.isInitial) {
-            this.derived.add(attribute);
-        }
         const node = new OxstsNode(parent, name, () => {
             return `contains ${name}: ${kind} subsets attributes`;
         });
@@ -1094,15 +1065,33 @@ export class SemantifyrModelMapper {
         }
     }
 
-    private mapPartState(
+    private mapExhibitReference(
         context: PartContext,
         parent: OxstsNode,
-        state: StateUsage,
-        feature: string
+        exhibit: StateUsage,
+        state: Element | undefined
     ): void {
-        if (isExhibitStateUsage(state) && this.exhibitReference(state)) {
-            this.refuse(state, "exhibitStateOther");
+        if (!isStateUsage(state) || !this.isPartFeature(state, context.definition)) {
+            this.refuse(exhibit, "exhibitStateOther");
         }
+        if (ownedElements(exhibit).length > 0) {
+            this.refuse(exhibit, "usageBody");
+        }
+        const name = parent.scope.claim(exhibit.declaredName, "exhibit");
+        const node = new OxstsNode(
+            parent,
+            name,
+            () => `contains ${name}: ExhibitReference subsets exhibits`
+        );
+        this.declare(exhibit, node);
+        const target = this.nodeOf(state, exhibit);
+        new OxstsNode(node, "state", () => {
+            return `redefine refers state: AbstractState = ${target().relativeTo(node)}`;
+        });
+    }
+
+    private mapPartState(context: PartContext, parent: OxstsNode, state: StateUsage): void {
+        const feature = isExhibitStateUsage(state) ? "exhibitState" : "ownedStates";
         if (hasFeatureSpecialization(state)) {
             this.refuse(state, "usageSpecialization");
         }
@@ -1165,7 +1154,6 @@ export class SemantifyrModelMapper {
     ): void {
         const substates: StateUsage[] = [];
         const transitions: TransitionUsage[] = [];
-        const initialTransitions = new Set<TransitionUsage>();
         const skipped = new Set<Element>();
         for (const membership of state.children) {
             if (isImport(membership)) {
@@ -1204,21 +1192,9 @@ export class SemantifyrModelMapper {
                 continue;
             }
             if (isTransitionUsage(member)) {
-                if (skipped.has(member)) {
-                    continue;
+                if (!skipped.has(member)) {
+                    transitions.push(member);
                 }
-                if (state.isParallel) {
-                    this.report(member, "transitionInParallel");
-                    continue;
-                }
-                const source = transitionSource(member);
-                const isInitial =
-                    isLibraryFeature(source, "start", member) ||
-                    (isEntryAction(source) && source?.$container?.$container === state);
-                if (isInitial) {
-                    initialTransitions.add(member);
-                }
-                transitions.push(member);
                 continue;
             }
             if (isStateUsage(member) && !isExhibitStateUsage(member)) {
@@ -1244,26 +1220,14 @@ export class SemantifyrModelMapper {
                     stateMembers
                 );
                 this.declare(substate, child);
-                if (substate.isParallel) {
-                    this.parallelStates.push(substate);
-                }
+                mapPosition(child, substate);
                 this.mapStateBody(context, child, substate, machine);
             });
         }
         for (const transition of transitions) {
             this.guard(transition, () => {
-                this.mapTransition(
-                    context,
-                    node,
-                    state,
-                    transition,
-                    machine,
-                    initialTransitions.has(transition)
-                );
+                this.mapTransition(context, node, state, transition, machine);
             });
-        }
-        if (substates.length > 0 && !state.isParallel && initialTransitions.size === 0) {
-            this.report(state, "compositeWithoutInitial");
         }
     }
 
@@ -1283,16 +1247,9 @@ export class SemantifyrModelMapper {
         parent: OxstsNode,
         owner: StateUsage | StateDefinition,
         transition: TransitionUsage,
-        machine: Element,
-        isInitial: boolean
+        machine: Element
     ): void {
-        const sourceElement = isInitial ? undefined : transitionSource(transition);
-        if (!isInitial && transition.source === undefined && sourceElement === undefined) {
-            this.refuse(transition, "transitionWithoutSource");
-        }
-        if (!isInitial && !this.isStateOf(sourceElement, machine)) {
-            this.refuse(transition.source ?? transition, "transitionTarget");
-        }
+        const first = this.transitionFirst(owner, transition, machine);
         const targetElement = transitionTarget(transition);
         const isDone = isLibraryFeature(targetElement, "done", transition);
         if (!isDone && !this.isStateOf(targetElement, machine)) {
@@ -1301,19 +1258,8 @@ export class SemantifyrModelMapper {
         const accept = transition.accepter?.target as AcceptActionUsage | undefined;
         const guard = transition.guard?.target as Expression | undefined;
         const effect = transition.effect?.target as ActionUsage | undefined;
-        if (isInitial && accept) {
-            this.refuse(transition.accepter!, "initialTrigger");
-        }
-        if (isInitial && isLiteralBoolean(guard) && !guard.literal) {
-            this.refuse(guard, "initialGuardClosed");
-        }
-        if (!isInitial && transition.declaredName === undefined) {
-            this.checkUnnamedTwin(owner, transition, sourceElement, targetElement);
-        }
-        const name = parent.scope.claim(
-            transition.declaredName,
-            isInitial ? "initial" : "transition"
-        );
+        this.checkUnnamedTwin(owner, transition, targetElement);
+        const name = parent.scope.claim(transition.declaredName, "transition");
         const node = new OxstsNode(
             parent,
             name,
@@ -1321,11 +1267,13 @@ export class SemantifyrModelMapper {
             transitionMembers
         );
         this.declare(transition, node);
-        const from = isInitial ? undefined : this.nodeOf(sourceElement!, transition);
+        mapPosition(node, transition);
+        if (first) {
+            new OxstsNode(node, "first", () => {
+                return `redefine refers first: Occurrence = ${first(node)}`;
+            });
+        }
         const to = isDone ? undefined : this.nodeOf(targetElement!, transition);
-        new OxstsNode(node, "from", () => {
-            return `redefine refers from: StateNode = ${from ? from().relativeTo(node) : "start"}`;
-        });
         new OxstsNode(node, "to", () => {
             return `redefine refers to: StateNode = ${to ? to().relativeTo(node) : "done"}`;
         });
@@ -1349,18 +1297,42 @@ export class SemantifyrModelMapper {
         }
     }
 
+    // the state, the entry action or the `start` that `first` names, undefined without `first`
+    private transitionFirst(
+        owner: StateUsage | StateDefinition,
+        transition: TransitionUsage,
+        machine: Element
+    ): ((from: OxstsNode) => string) | undefined {
+        if (!transition.source) {
+            return undefined;
+        }
+        const first = referenced(transition.source.targetRef);
+        if (isLibraryFeature(first, "start", transition)) {
+            return () => "start";
+        }
+        const isOwnEntryAction = isEntryAction(first) && first?.$container?.$container === owner;
+        if (!isOwnEntryAction && !this.isStateOf(first, machine)) {
+            this.refuse(transition.source, "transitionTarget");
+        }
+        const node = this.nodeOf(first!, transition);
+        return (from) => node().relativeTo(from);
+    }
+
     private checkUnnamedTwin(
         owner: Element,
         transition: TransitionUsage,
-        source: Element | undefined,
         target: Element | undefined
     ): void {
+        const source = transitionSource(transition);
+        if (transition.declaredName !== undefined || !isStateUsage(source)) {
+            return;
+        }
         const text = (node: AstNode | undefined): string => {
             return node?.$cstNode?.text.replace(/\s+/g, " ") ?? "";
         };
         const key = [
             elementPath(owner),
-            source ? elementPath(source) : "",
+            elementPath(source),
             target ? elementPath(target) : "",
             text(transition.accepter),
             text(transition.guard),
@@ -1368,7 +1340,7 @@ export class SemantifyrModelMapper {
         if (this.unnamedTransitions.has(key)) {
             this.report(transition, "unnamedTwins");
         } else {
-            this.unnamedTransitions.set(key, transition);
+            this.unnamedTransitions.add(key);
         }
     }
 
@@ -1482,22 +1454,29 @@ export class SemantifyrModelMapper {
         action: ActionUsage,
         feature?: string
     ): void {
+        const create = (type: string, fallback: string, reserved?: string[]): OxstsNode => {
+            const name = feature ?? parent.scope.claim(action.declaredName, fallback);
+            const header = feature
+                ? `redefine contains ${feature}: ${type}`
+                : `contains ${name}: ${type} subsets subactions`;
+            const node = new OxstsNode(parent, name, () => header, reserved);
+            this.declare(action, node);
+            if (feature === "entryAction") {
+                mapPosition(node, action);
+            }
+            return node;
+        };
         if (
             feature !== undefined &&
             action.$type === "ActionUsage" &&
             ownedElements(action).length === 0
         ) {
+            // an empty entry action is still a source of transitions
+            if (feature === "entryAction") {
+                create("Action", feature);
+            }
             return;
         }
-        const header = (name: string, type: string): (() => string) => {
-            if (feature) {
-                return (): string => `redefine contains ${feature}: ${type}`;
-            }
-            return (): string => `contains ${name}: ${type} subsets subactions`;
-        };
-        const nameOf = (fallback: string): string => {
-            return feature ?? parent.scope.claim(action.declaredName, fallback);
-        };
         if (isSendActionUsage(action)) {
             if (action.receiver) {
                 this.refuse(action.receiver, "sendTo");
@@ -1512,9 +1491,7 @@ export class SemantifyrModelMapper {
             }
             const global = this.itemOf(value, action.payload ?? action, "sendPayload");
             const port = this.ownPort(context, action, this.viaFeature(action.sender, action));
-            const name = nameOf("send");
-            const node = new OxstsNode(parent, name, header(name, "SendItemAction"));
-            this.declare(action, node);
+            const node = create("SendItemAction", "send");
             new OxstsNode(
                 node,
                 "viaPort",
@@ -1536,16 +1513,11 @@ export class SemantifyrModelMapper {
                     isAttributeUsage(target) ? "referenceOtherPart" : "assignmentTarget"
                 );
             }
-            if (this.derived.has(target)) {
-                this.refuse(action, "assignmentToBound");
-            }
             const value = valueOf(action.assignedValue?.target as Element);
             if (!value) {
                 this.refuse(action, "translationFailure");
             }
-            const name = nameOf("assignment");
-            const node = new OxstsNode(parent, name, header(name, "AssignmentAction"));
-            this.declare(action, node);
+            const node = create("AssignmentAction", "assignment");
             const attribute = this.nodeOf(target, action);
             new OxstsNode(
                 node,
@@ -1563,14 +1535,7 @@ export class SemantifyrModelMapper {
             (isPerformActionUsage(action) || action.$type === "ActionUsage") &&
             !action.heritage.some(isReferenceSubsetting)
         ) {
-            const name = nameOf("action");
-            const node = new OxstsNode(
-                parent,
-                name,
-                header(name, "CompositeAction"),
-                compositeMembers
-            );
-            this.declare(action, node);
+            const node = create("CompositeAction", "action", compositeMembers);
             const members = ownedElements(action);
             members.forEach((member, index) => {
                 this.guard(member, () => {
@@ -1695,13 +1660,11 @@ export class SemantifyrModelMapper {
         };
     }
 
-    // `temporal` admits mustAlways and eventually here: at the root of a constraint, below its negations only
     private mapExpression(
         parent: OxstsNode,
         feature: string,
         expression: Expression,
         context: ExpressionContext,
-        temporal = false,
         subsetted?: string
     ): void {
         // a required constraint subsets its collection, every other expression redefines a library feature
@@ -1723,7 +1686,7 @@ export class SemantifyrModelMapper {
             if (!inner) {
                 this.refuse(expression, "translationFailure");
             }
-            return this.mapExpression(parent, feature, inner, context, temporal, subsetted);
+            return this.mapExpression(parent, feature, inner, context, subsetted);
         }
         if (isLiteralNumber(expression)) {
             if (
@@ -1767,13 +1730,7 @@ export class SemantifyrModelMapper {
             const operator = expression.operator ?? "";
             if (expression.operands.length === 1 && unaryOperators.has(operator)) {
                 const operation = node(unaryOperators.get(operator)!);
-                this.mapExpression(
-                    operation,
-                    "operand",
-                    expression.operands[0],
-                    context,
-                    temporal && operator === "not"
-                );
+                this.mapExpression(operation, "operand", expression.operands[0], context);
                 return;
             }
             if (expression.operands.length === 2 && binaryOperators.has(operator)) {
@@ -1791,9 +1748,6 @@ export class SemantifyrModelMapper {
             const invoked = typings(expression)[0];
             const name = isCalculationDefinition(invoked) ? invoked.declaredName : undefined;
             if (name === "mustAlways" || name === "eventually") {
-                if (!temporal) {
-                    this.refuse(expression, "temporalMixed");
-                }
                 const body = this.arguments(expression)[0];
                 if (!body) {
                     this.refuse(expression, "translationFailure");
@@ -1943,61 +1897,54 @@ export class SemantifyrModelMapper {
         if (!subject || !subjectElement) {
             this.refuse(verification, "subjectOther");
         }
-        if (!objective) {
-            this.refuse(verification, "objectiveMissing");
+        if (objective) {
+            this.mapObjective(node, objective, new Map([[subjectElement, subject]]));
         }
-        const subjects = new Map<Element, OxstsNode>([[subjectElement, subject]]);
-        const objectiveNode = new OxstsNode(
-            node,
+    }
+
+    private mapObjective(
+        parent: OxstsNode,
+        objective: RequirementUsage,
+        subjects: Map<Element, OxstsNode>
+    ): void {
+        const node = new OxstsNode(
+            parent,
             "objective",
             () => "redefine contains objective: Requirement[1]",
             requirementMembers
         );
-        const verified = objective.children.filter(isRequirementVerificationMembership);
-        const own = this.requiredConstraints(objective, subjects, subject);
-        for (const extra of verified.slice(1)) {
-            this.report(extra, "verifySecond");
-        }
-        if (verified.length > 0 && own.length > 0) {
-            this.refuse(own[0], "verifyAndRequire");
-        }
-        if (verified.length === 0) {
-            if (own.length === 0) {
-                this.refuse(objective, "objectiveMissing");
-            }
-            this.mapConstraint(objectiveNode, own[0], {
-                kind: "verification",
-                node: objectiveNode,
-                subjects,
+        this.declare(objective, node);
+        this.mapRequirement(node, objective, subjects);
+        for (const membership of objective.children.filter(isRequirementVerificationMembership)) {
+            this.guard(membership, () => {
+                this.mapVerifiedRequirement(node, membership, subjects);
             });
-            return;
         }
-        let requirement = verified[0].target as RequirementUsage;
+    }
+
+    private mapVerifiedRequirement(
+        objective: OxstsNode,
+        membership: Membership,
+        subjects: Map<Element, OxstsNode>
+    ): void {
+        let requirement = membership.target as RequirementUsage;
         const reference = requirement.heritage.find(isReferenceSubsetting);
         if (reference) {
             const target = referenced(reference.targetRef);
             if (!isRequirementUsage(target) || !this.requirements.has(target)) {
-                this.refuse(verified[0], "caseMember");
+                this.refuse(membership, "caseMember");
             }
             requirement = target;
         }
-        const constraints = this.requiredConstraints(requirement, subjects, subject);
-        if (constraints.length === 0) {
-            this.refuse(verified[0], "objectiveMissing");
-        }
-        const requirementName = objectiveNode.scope.claim(requirement.declaredName, "requirement");
-        const verifyNode = new OxstsNode(
-            objectiveNode,
-            requirementName,
-            () => `contains ${requirementName}: Constraint subsets verifiedRequirements`,
+        const name = objective.scope.claim(requirement.declaredName, "requirement");
+        const node = new OxstsNode(
+            objective,
+            name,
+            () => `contains ${name}: Constraint subsets verifiedRequirements`,
             requirementMembers
         );
-        this.declare(requirement, verifyNode);
-        this.mapConstraint(verifyNode, constraints[0], {
-            kind: "verification",
-            node: verifyNode,
-            subjects,
-        });
+        this.declare(requirement, node);
+        this.mapRequirement(node, requirement, subjects);
     }
 
     private mapSubject(parent: OxstsNode, subject: Feature): OxstsNode {
@@ -2017,12 +1964,11 @@ export class SemantifyrModelMapper {
         return node;
     }
 
-    // the require constraints of a requirement; its own subject reads the case's subject
-    private requiredConstraints(
+    private mapRequirement(
+        node: OxstsNode,
         requirement: RequirementUsage,
-        subjects: Map<Element, OxstsNode>,
-        subject: OxstsNode
-    ): ConstraintUsage[] {
+        subjects: Map<Element, OxstsNode>
+    ): void {
         const constraints: ConstraintUsage[] = [];
         for (const membership of requirement.children) {
             const member = (membership as Membership).target as Element | undefined;
@@ -2035,7 +1981,7 @@ export class SemantifyrModelMapper {
                 continue;
             }
             if (isSubjectMembership(membership)) {
-                subjects.set(member, subject);
+                subjects.set(member, this.mapRequirementSubject(node, member as Feature));
                 continue;
             }
             if (isRequirementConstraintMembership(membership)) {
@@ -2047,10 +1993,23 @@ export class SemantifyrModelMapper {
             }
             this.refuse(member, "caseMember");
         }
-        for (const extra of constraints.slice(1)) {
-            this.report(extra, "requireSecond");
+        for (const constraint of constraints) {
+            this.mapConstraint(node, constraint, { kind: "verification", node, subjects });
         }
-        return constraints;
+    }
+
+    // the library binds `subject`, to which the requirement gives a name and a type
+    private mapRequirementSubject(parent: OxstsNode, subject: Feature): OxstsNode {
+        const definition = typings(subject).find(isPartDefinition);
+        const type = definition ? this.className(definition) : "Part";
+        const name = parent.scope.claim(subject.declaredName, "subject");
+        const node = new OxstsNode(
+            parent,
+            name,
+            () => `refers ${name}: ${type} = subject as ${type}`
+        );
+        this.declare(subject, node);
+        return node;
     }
 
     private mapConstraint(
@@ -2063,31 +2022,7 @@ export class SemantifyrModelMapper {
             this.refuse(constraint, "translationFailure");
         }
         const name = parent.scope.claim(constraint.declaredName, "constraint");
-        this.mapExpression(parent, name, expression, context, true, "requiredConstraints");
+        this.mapExpression(parent, name, expression, context, "requiredConstraints");
         this.declare(constraint, parent.children.at(-1)!);
-    }
-
-    private warnRegionsSharingAttributes(): void {
-        for (const parallel of this.parallelStates) {
-            const assigned = new Map<Element, StateUsage>();
-            for (const region of ownedElements(parallel).filter(isStateUsage)) {
-                const seen = new Set<Element>();
-                for (const assignment of AstUtils.streamAst(region).filter(
-                    isAssignmentActionUsage
-                )) {
-                    const attribute = assignment.targetMember?.targetRef?.parts.at(-1)?.ref;
-                    if (!attribute || seen.has(attribute)) {
-                        continue;
-                    }
-                    seen.add(attribute);
-                    const other = assigned.get(attribute);
-                    if (other && other !== region) {
-                        this.report(assignment, "regionsAssignOne");
-                    } else {
-                        assigned.set(attribute, region);
-                    }
-                }
-            }
-        }
     }
 }
